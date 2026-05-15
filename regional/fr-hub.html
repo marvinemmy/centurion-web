@@ -1,0 +1,199 @@
+<!-- MV Regional Hub — Français /fr/ -->
+<script>!function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://vymqilweddwdsqqoyqaq.supabase.co/storage/v1/object/public/public-assets/mv-unified.css";document.head.appendChild(l);var s=document.createElement("script");s.src="https://vymqilweddwdsqqoyqaq.supabase.co/storage/v1/object/public/public-assets/mv-premium.js?v=2";s.defer=true;document.head.appendChild(s)}();document.cookie="mv_region=fr;path=/;max-age=2592000;SameSite=Lax";</script>
+<script defer src="https://vymqilweddwdsqqoyqaq.supabase.co/storage/v1/object/public/public-assets/mv-regional.js?v=1"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+:root{--bg:#000;--bg2:#0a0a0a;--fg:#F2F2F2;--muted:#888;--gold:#C4963A;--gold2:#E8B84B;--bdr:rgba(255,255,255,.07);--max:1200px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+nav.mv-nav{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:70px;background:rgba(0,0,0,.92);border-bottom:1px solid var(--bdr);backdrop-filter:blur(12px)}
+.mv-nav .logo{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.mv-nav .logo span{color:var(--gold)}
+.mv-nav .links{display:flex;gap:28px;font-size:14px;color:#999}
+.mv-nav .links a:hover{color:#fff}
+.mv-nav .nav-cta{padding:9px 22px;background:linear-gradient(135deg,#C4963A,#E8B84B);color:#000;border-radius:8px;font-weight:700;font-size:13px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(196,150,58,.06) 0%,transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(196,150,58,.1);border:1px solid rgba(196,150,58,.25);border-radius:100px;font-size:12px;color:var(--gold2);margin-bottom:28px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.hero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+.hero h1 .gold{background:linear-gradient(135deg,#C4963A,#E8B84B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(16px,2.2vw,20px);color:#999;max-width:620px;margin:0 auto 36px;line-height:1.65}
+.cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:16px 34px;background:linear-gradient(135deg,#C4963A,#E8B84B);color:#000;border-radius:10px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(196,150,58,.3)}
+.btn-secondary{padding:16px 30px;border:1px solid rgba(255,255,255,.2);border-radius:10px;font-size:14px;color:#ccc;transition:border-color .2s,color .2s}
+.btn-secondary:hover{border-color:var(--gold);color:#fff}
+.stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:56px;padding-top:40px;border-top:1px solid var(--bdr)}
+.stat{text-align:center}
+.stat-n{font-family:'Sora',sans-serif;font-size:36px;font-weight:800;color:var(--gold2)}
+.stat-l{font-size:12px;color:#666;margin-top:4px;text-transform:uppercase;letter-spacing:.1em}
+section{padding:80px 24px}
+.container{max-width:var(--max);margin:0 auto}
+.section-tag{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px}
+.section-title{font-family:'Sora',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.section-sub{color:#999;font-size:17px;line-height:1.65;max-width:600px;margin-bottom:48px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#0d0d0d;border:1px solid var(--bdr);border-radius:16px;padding:28px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(196,150,58,.2);transform:translateY(-4px)}
+.card-icon{width:44px;height:44px;background:rgba(196,150,58,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+.card h3{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px}
+.card p{color:#777;font-size:14px;line-height:1.65}
+.pricing-section{background:var(--bg2);border-radius:24px;padding:64px;text-align:center;margin:0 auto;max-width:var(--max)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:48px;max-width:800px;margin-left:auto;margin-right:auto}
+.plan{background:#111;border:1px solid var(--bdr);border-radius:20px;padding:36px 28px;position:relative}
+.plan.featured{border-color:rgba(196,150,58,.4);background:rgba(196,150,58,.03)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 14px;background:linear-gradient(90deg,#C4963A,#E8B84B);color:#000;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.plan h3{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px}
+.plan-desc{color:#777;font-size:13px;margin-bottom:24px}
+.plan-price{font-family:'Sora',sans-serif;font-size:44px;font-weight:800;color:var(--gold2);line-height:1}
+.plan-period{font-size:13px;color:#666;margin-bottom:28px;margin-top:4px}
+.plan-features{text-align:left;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.plan-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:#ccc}
+.plan-feat::before{content:'✓';color:var(--gold);font-weight:800;flex-shrink:0}
+.plan-cta{display:block;padding:14px;background:linear-gradient(135deg,#C4963A,#E8B84B);color:#000;border-radius:10px;font-weight:800;font-size:14px;text-align:center}
+.plan.featured .plan-cta{background:linear-gradient(135deg,#E8B84B,#C4963A)}
+footer{border-top:1px solid var(--bdr);padding:40px 24px;text-align:center;color:#444;font-size:13px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.footer-links a{color:#555;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.lang-switcher{display:inline-flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.lang-switcher a{padding:6px 14px;border:1px solid var(--bdr);border-radius:100px;font-size:12px;color:#666;transition:all .2s}
+.lang-switcher a:hover,.lang-switcher a.active{border-color:var(--gold);color:var(--gold2)}
+</style>
+
+<link rel="alternate" hreflang="en-us" href="https://marcusvance.com/">
+<link rel="alternate" hreflang="en-gb" href="https://marcusvance.com/uk/">
+<link rel="alternate" hreflang="fr-fr" href="https://marcusvance.com/fr/">
+<link rel="alternate" hreflang="es-es" href="https://marcusvance.com/es/">
+<link rel="alternate" hreflang="de-de" href="https://marcusvance.com/de/">
+<link rel="alternate" hreflang="it-it" href="https://marcusvance.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://marcusvance.com/">
+
+<nav class="mv-nav">
+  <a href="/fr/" class="logo">Marcus<span>Vance</span></a>
+  <div class="links">
+    <a href="/fr/cours/">Cours</a>
+    <a href="/fr/tarifs/">Tarifs</a>
+    <a href="/fr/a-propos/">À propos</a>
+    <a href="/fr/contact/">Contact</a>
+  </div>
+  <a href="/fr/tarifs/" class="nav-cta">Commencer →</a>
+</nav>
+
+<div class="hero">
+  <div class="container" style="max-width:820px">
+    <div class="hero-badge">🇫🇷 Version française · Prix en euros</div>
+    <h1>Développez un <span class="gold">Business Rentable</span> grâce aux Compétences qui Comptent</h1>
+    <p>982 cours en ligne sur le marketing, la finance, l'entrepreneuriat et la croissance. Formés par Marcus Vance — consultant business et investisseur.</p>
+    <div class="cta-group">
+      <a href="/fr/tarifs/" class="btn-primary">Voir les tarifs <span>→</span></a>
+      <a href="/formations/" class="btn-secondary">Explorer les cours</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">982</div><div class="stat-l">Cours disponibles</div></div>
+      <div class="stat"><div class="stat-n">44 €</div><div class="stat-l">Par mois</div></div>
+      <div class="stat"><div class="stat-n">30j</div><div class="stat-l">Garantie satisfait</div></div>
+      <div class="stat"><div class="stat-n">★ 4.9</div><div class="stat-l">Note moyenne</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <p class="section-tag">Ce que vous apprenez</p>
+    <h2 class="section-title">Des compétences concrètes,<br>des résultats mesurables</h2>
+    <p class="section-sub">Chaque cours est conçu pour être directement applicable à votre activité.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Marketing Digital</h3>
+        <p>LinkedIn, SEO, publicité payante, email marketing — maîtrisez les canaux qui génèrent le plus de revenus.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>Finance d'Entreprise</h3>
+        <p>Cash-flow, valorisation, comptabilité pour entrepreneurs — comprenez vos chiffres et prenez les bonnes décisions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Lancement & Croissance</h3>
+        <p>Stratégie Go-to-Market, pricing, scaling — transformez votre idée en entreprise qui génère des revenus récurrents.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Vente & Négociation</h3>
+        <p>Techniques de vente éprouvées, closing, gestion des objections — doublez votre taux de conversion.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Leadership & Management</h3>
+        <p>Construire une équipe, déléguer, créer une culture de performance — évoluez de solo à CEO.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Productivité & IA</h3>
+        <p>Automatisation, outils IA, organisation — travaillez moins tout en produisant plus de valeur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="pricing-section">
+      <p class="section-tag">Tarification transparente</p>
+      <h2 class="section-title">Un accès complet, un prix simple</h2>
+      <p style="color:#999;font-size:17px;margin-bottom:0">Accédez à 982 cours pour un forfait mensuel ou à vie.</p>
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Mensuel</h3>
+          <p class="plan-desc">Flexibilité totale, résiliable à tout moment</p>
+          <div class="plan-price" data-mv-price="monthly">44 €</div>
+          <div class="plan-period">par mois · TVA incluse</div>
+          <div class="plan-features">
+            <div class="plan-feat">Accès illimité à 982 cours</div>
+            <div class="plan-feat">Nouveaux cours chaque semaine</div>
+            <div class="plan-feat">Certificats de réussite</div>
+            <div class="plan-feat">Support par email</div>
+          </div>
+          <a href="/lp-checkout/?add-to-cart=monthly&region=fr" class="plan-cta">Commencer maintenant</a>
+        </div>
+        <div class="plan featured">
+          <div class="plan-badge">MEILLEURE VALEUR</div>
+          <h3>À vie</h3>
+          <p class="plan-desc">Un seul paiement, accès permanent</p>
+          <div class="plan-price" data-mv-price="lifetime">279 €</div>
+          <div class="plan-period">paiement unique · TVA incluse</div>
+          <div class="plan-features">
+            <div class="plan-feat">Tout le plan Mensuel inclus</div>
+            <div class="plan-feat">Accès permanent à vie</div>
+            <div class="plan-feat">Tous les futurs cours inclus</div>
+            <div class="plan-feat">Priorité support</div>
+          </div>
+          <a href="/lp-checkout/?add-to-cart=lifetime&region=fr" class="plan-cta">Obtenir l'accès à vie</a>
+        </div>
+      </div>
+      <p style="color:#555;font-size:13px;margin-top:24px">✓ Satisfait ou remboursé 30 jours · ✓ Paiement sécurisé Stripe · ✓ TVA française applicable</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="lang-switcher">
+    <a href="/">🇺🇸 English</a>
+    <a href="/uk/">🇬🇧 UK</a>
+    <a href="/fr/" class="active">🇫🇷 Français</a>
+    <a href="/es/">🇪🇸 Español</a>
+    <a href="/de/">🇩🇪 Deutsch</a>
+    <a href="/it/">🇮🇹 Italiano</a>
+  </div>
+  <div class="footer-links">
+    <a href="/privacy-policy/">Confidentialité</a>
+    <a href="/terms-of-sale/">CGV</a>
+    <a href="/legal-notice/">Mentions légales</a>
+    <a href="/fr/contact/">Contact</a>
+    <a href="/fr/tarifs/">Tarifs</a>
+  </div>
+  <p>© 2026 Marcus Vance / Lucky North Star LLC · Tous droits réservés</p>
+</footer>

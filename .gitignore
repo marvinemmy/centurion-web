@@ -1,0 +1,15 @@
+﻿.env
+node_modules/
+*.log
+
+# Large zip archives
+*.zip
+*.7z
+*.tar.gz
+
+# Temp / generated
+pkg-tmp/
+*.jpg
+*.png
+*.docx
+migration_run.log

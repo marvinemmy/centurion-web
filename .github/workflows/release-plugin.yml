@@ -1,0 +1,49 @@
+name: Release Centurion LP Bridge
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+
+      - name: Build plugin ZIP
+        run: |
+          mkdir -p dist
+          cd centurion-lp-bridge
+          zip -r ../dist/centurion-lp-bridge.zip . \
+            --exclude "*.git*" \
+            --exclude "*/.DS_Store" \
+            --exclude "*/Thumbs.db"
+          echo "ZIP size: $(du -sh ../dist/centurion-lp-bridge.zip | cut -f1)"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "Centurion LP Bridge v${{ steps.version.outputs.VERSION }}"
+          body: |
+            ## Centurion LP Bridge v${{ steps.version.outputs.VERSION }}
+
+            ### Installation
+            WordPress Admin → Extensions → Ajouter → Upload → `centurion-lp-bridge.zip`
+
+            > Cette release est détectée automatiquement par WordPress.
+            > La mise à jour s'applique sans intervention manuelle.
+
+            Voir `centurion-lp-bridge/readme.txt` pour le changelog complet.
+          files: dist/centurion-lp-bridge.zip
+          draft: false
+          prerelease: false

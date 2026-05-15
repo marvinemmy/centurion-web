@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cmd /c \"cd C:\\\\Users\\\\User\\\\Desktop\\\\centurion-next && supabase db query --linked -f supabase/avatars-bucket.sql 2>&1\")",
+      "Read(//c/Users/User/Desktop/centurion-next/**)",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\User\\\\Desktop\\\\centurion-next\\\\lib /s /b\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\User\\Desktop\\centurion-next\\supabase",
+      "C:\\Users\\User\\Desktop\\centurion-next\\app\\(dashboard)",
+      "C:\\Users\\User\\Desktop\\centurion-next\\components\\dashboard",
+      "C:\\Users\\User\\Desktop\\centurion-next\\lib\\analytics",
+      "C:\\Users\\User\\Desktop\\centurion-next\\public",
+      "C:\\Users\\User\\Desktop\\centurion-next"
+    ]
+  }
+}

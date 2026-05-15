@@ -1,0 +1,589 @@
+/* ============================================================
+   mv-unified.css — Marcus Vance Site-Wide Design System
+   Covers: Global reset, LearnPress 4.x, WooCommerce, Blog
+   Theme: Dark (#000) + Gold (#C4963A) + Sora/Inter fonts
+   ============================================================ */
+
+/* ── 1. DESIGN TOKENS ── */
+:root {
+  --mv-bg:       #000;
+  --mv-bg2:      #0d0d0d;
+  --mv-bg3:      #111;
+  --mv-fg:       #F2F2F2;
+  --mv-muted:    #666;
+  --mv-muted2:   #444;
+  --mv-gold:     #C4963A;
+  --mv-gold2:    #E8B84B;
+  --mv-gold-dim: rgba(196,150,58,0.12);
+  --mv-gold-bdr: rgba(196,150,58,0.22);
+  --mv-glass:    rgba(255,255,255,0.025);
+  --mv-border:   rgba(255,255,255,0.07);
+  --mv-radius:   12px;
+  --mv-H:        'Sora', sans-serif;
+  --mv-B:        'Inter', sans-serif;
+}
+
+/* ── 2. GLOBAL WP OVERRIDES ── */
+html, body {
+  background-color: var(--mv-bg) !important;
+  color: var(--mv-fg) !important;
+  font-family: var(--mv-B) !important;
+}
+body.page, body.single, body.archive, body.home,
+body.woocommerce, body.learn-press {
+  background: var(--mv-bg) !important;
+}
+a { color: var(--mv-gold); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--mv-gold2); }
+
+/* Hide WordPress admin bar push on front */
+html.is-admin-bar-showing { margin-top: 0 !important; }
+#wpadminbar { opacity: .85; }
+
+/* ── 3. UNIFIED NAV (for LP / WooCommerce / Blog pages) ── */
+#mv-nav-global {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: background .4s, border-color .4s;
+}
+#mv-nav-global.scrolled {
+  background: rgba(0,0,0,.94);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--mv-border);
+}
+#mv-nav-global .nav-inner {
+  max-width: 1240px; margin: 0 auto; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+}
+#mv-nav-global .nav-logo img { height: 40px; width: auto; display: block; }
+#mv-nav-global .nav-links { display: flex; align-items: center; gap: 32px; }
+#mv-nav-global .nav-links a {
+  font-size: 12px; font-weight: 500; color: var(--mv-muted);
+  transition: color .25s; letter-spacing: .06em; text-transform: uppercase;
+}
+#mv-nav-global .nav-links a:hover { color: var(--mv-fg); }
+#mv-nav-global .nav-gold { color: var(--mv-gold) !important; }
+#mv-nav-global .nav-btn {
+  background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2));
+  color: #000 !important; font-weight: 800 !important; font-size: 11px !important;
+  padding: 9px 22px; border-radius: 100px; letter-spacing: .08em;
+  transition: all .25s !important; box-shadow: 0 0 24px rgba(196,150,58,.2);
+}
+#mv-nav-global .nav-btn:hover { box-shadow: 0 0 40px rgba(196,150,58,.45); transform: translateY(-1px); }
+#mv-nav-global .nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px; background: none; border: none;
+}
+#mv-nav-global .nav-hamburger span { width: 22px; height: 1.5px; background: var(--mv-muted); transition: all .3s; display: block; }
+#mv-mobile-nav {
+  display: none; position: fixed; inset: 0; background: #000;
+  z-index: 990; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+}
+#mv-mobile-nav a { font-family: var(--mv-H); font-size: 28px; font-weight: 700; color: var(--mv-fg); }
+#mv-mobile-nav.open { display: flex; }
+@media(max-width:860px) {
+  #mv-nav-global .nav-links { display: none; }
+  #mv-nav-global .nav-hamburger { display: flex; }
+}
+
+/* Push content below fixed nav */
+body:not(.page-template-fullwidth) .site-content,
+body:not(.page-template-fullwidth) .entry-content,
+body.learn-press .site-main,
+body.woocommerce .site-main {
+  padding-top: 80px !important;
+}
+
+/* ── 4. UNIFIED FOOTER (for LP / WooCommerce / Blog pages) ── */
+#mv-footer-global {
+  background: var(--mv-bg); padding: 64px 32px 40px;
+  border-top: 1px solid var(--mv-border); margin-top: 80px;
+}
+#mv-footer-global .footer-grid {
+  max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 56px; margin-bottom: 48px;
+}
+@media(max-width:900px) { #mv-footer-global .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+@media(max-width:480px) { #mv-footer-global .footer-grid { grid-template-columns: 1fr; } }
+#mv-footer-global .footer-brand img { height: 36px; width: auto; margin-bottom: 16px; opacity: .9; }
+#mv-footer-global .footer-brand p { font-size: 13px; color: var(--mv-muted); line-height: 1.75; max-width: 280px; margin-bottom: 8px; }
+#mv-footer-global .footer-col h4 { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 18px; }
+#mv-footer-global .footer-col a { display: block; font-size: 13px; color: var(--mv-muted); margin-bottom: 11px; transition: color .2s; }
+#mv-footer-global .footer-col a:hover { color: var(--mv-fg); }
+#mv-footer-global .footer-bottom {
+  max-width: 1240px; margin: 0 auto; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.04);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+#mv-footer-global .footer-bottom p,
+#mv-footer-global .footer-bottom a { font-size: 11px; color: var(--mv-muted2); transition: color .2s; }
+#mv-footer-global .footer-bottom a:hover { color: var(--mv-muted); }
+#mv-footer-global .footer-legal-links { display: flex; gap: 20px; }
+
+/* ── 5. LEARNPRESS 4.x OVERRIDES ── */
+
+/* Global LP wrapper */
+.learn-press-content-item-summary,
+.learnpress, .learn-press,
+div.lp-content-area,
+.lp-archive-courses {
+  background: var(--mv-bg) !important;
+  color: var(--mv-fg) !important;
+}
+
+/* Course cards */
+.learn-press-courses .course-item,
+.learn-press-courses .lp-course-item,
+.learn-press-courses .course,
+.lp-list-courses .course,
+.lp-archive-courses .lp-course {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+  overflow: hidden;
+  transition: border-color .25s, transform .25s !important;
+}
+.learn-press-courses .course-item:hover,
+.lp-archive-courses .lp-course:hover {
+  border-color: var(--mv-gold-bdr) !important;
+  transform: translateY(-3px) !important;
+}
+.learn-press-courses .course-item .course-item-meta .price,
+.lp-course .course-price { color: var(--mv-gold) !important; font-family: var(--mv-H) !important; font-weight: 700 !important; }
+
+/* Course title */
+.lp-archive-courses .lp-course .course-title,
+.learn-press-courses .course-item h3 a,
+.lp-course .course-title a {
+  color: var(--mv-fg) !important;
+  font-family: var(--mv-H) !important;
+  font-weight: 700 !important;
+  transition: color .2s !important;
+}
+.lp-course .course-title a:hover { color: var(--mv-gold) !important; }
+
+/* Course thumbnail overlay */
+.lp-course .course-thumbnail::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.8) 100%);
+  pointer-events: none;
+}
+.lp-course .course-thumbnail { position: relative; }
+
+/* Progress bar */
+.learn-press-progress .progress-bar,
+.lp-progress-bar .progress-bar-fill {
+  background: linear-gradient(90deg, var(--mv-gold), var(--mv-gold2)) !important;
+  border-radius: 100px !important;
+}
+.learn-press-progress,
+.lp-progress-bar {
+  background: rgba(255,255,255,.06) !important;
+  border-radius: 100px !important;
+}
+
+/* Course single page */
+.lp-content-item-summary,
+.learn-press-course-info,
+.course-v2 .entry-content {
+  background: var(--mv-bg) !important;
+  color: var(--mv-fg) !important;
+}
+
+/* Curriculum/Sections */
+.course-curriculum {
+  background: var(--mv-bg2) !important;
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+}
+.curriculum-section .curriculum-section-header {
+  background: rgba(196,150,58,.05) !important;
+  border-bottom: 1px solid var(--mv-border) !important;
+  color: var(--mv-fg) !important;
+}
+.curriculum-section .curriculum-section-header h3 {
+  color: var(--mv-fg) !important;
+  font-family: var(--mv-H) !important;
+}
+.curriculum-section-item {
+  border-bottom: 1px solid rgba(255,255,255,.04) !important;
+  color: var(--mv-muted) !important;
+  transition: background .2s !important;
+}
+.curriculum-section-item:hover { background: var(--mv-glass) !important; }
+.curriculum-section-item.complete .item-name { color: var(--mv-gold) !important; }
+.curriculum-section-item .item-name a { color: var(--mv-fg) !important; }
+
+/* Course tabs */
+#learn-press-course-tabs .tabs li a,
+.lp-tabs .tab-title a {
+  color: var(--mv-muted) !important;
+  border-bottom: 2px solid transparent !important;
+  transition: all .2s !important;
+}
+#learn-press-course-tabs .tabs li.active a,
+#learn-press-course-tabs .tabs li a:hover,
+.lp-tabs .tab-title.active a {
+  color: var(--mv-gold) !important;
+  border-bottom-color: var(--mv-gold) !important;
+}
+
+/* LP Buttons */
+.learn-press-button,
+.lp-button, .lp-btn,
+.button.lp-button,
+.learn-press-enroll-button,
+.learn-press-retake-button,
+.learn-press-finish-button {
+  background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2)) !important;
+  color: #000 !important;
+  font-family: var(--mv-H) !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  letter-spacing: .06em !important;
+  border: none !important;
+  border-radius: 100px !important;
+  padding: 12px 32px !important;
+  cursor: pointer !important;
+  transition: all .25s !important;
+  box-shadow: 0 0 24px rgba(196,150,58,.2) !important;
+}
+.learn-press-button:hover,
+.lp-button:hover,
+.learn-press-enroll-button:hover {
+  box-shadow: 0 0 40px rgba(196,150,58,.45) !important;
+  transform: translateY(-2px) !important;
+  opacity: 1 !important;
+}
+
+/* Lesson / Quiz page */
+#lp-lesson-content, #lp-quiz-content,
+.lp-lesson, .lp-quiz {
+  background: var(--mv-bg) !important;
+  color: var(--mv-fg) !important;
+}
+.lp-lesson .entry-title, .lp-quiz .entry-title,
+.learn-press-content-item-summary h1, h2, h3, h4 {
+  color: var(--mv-fg) !important;
+  font-family: var(--mv-H) !important;
+}
+.lp-lesson p, .lp-quiz p, .learn-press-content-item-summary p {
+  color: rgba(242,242,242,.82) !important;
+  line-height: 1.75 !important;
+}
+
+/* Navigation between lessons */
+.learn-press-content-item-nav,
+.lp-item-nav {
+  background: var(--mv-bg2) !important;
+  border-top: 1px solid var(--mv-border) !important;
+}
+.learn-press-content-item-nav .prev-item a,
+.learn-press-content-item-nav .next-item a {
+  color: var(--mv-muted) !important;
+  transition: color .2s !important;
+}
+.learn-press-content-item-nav .next-item a:hover { color: var(--mv-gold) !important; }
+
+/* Quiz */
+.lp-question-content { color: var(--mv-fg) !important; }
+.lp-question-answer { background: var(--mv-glass) !important; border: 1px solid var(--mv-border) !important; border-radius: 8px !important; margin: 4px 0 !important; transition: border-color .2s !important; }
+.lp-question-answer:hover { border-color: var(--mv-gold-bdr) !important; }
+.lp-question-answer.answered { border-color: var(--mv-gold) !important; background: var(--mv-gold-dim) !important; }
+.lp-question-answer label { color: var(--mv-fg) !important; }
+
+/* My Account / Profile */
+#learn-press-profile, .lp-profile {
+  background: var(--mv-bg) !important;
+  color: var(--mv-fg) !important;
+}
+.lp-profile-dashboard .lp-profile-dashboard-item {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+  transition: border-color .25s !important;
+}
+.lp-profile-dashboard .lp-profile-dashboard-item:hover { border-color: var(--mv-gold-bdr) !important; }
+.lp-profile-dashboard .lp-profile-dashboard-item .count { color: var(--mv-gold) !important; font-family: var(--mv-H) !important; font-weight: 800 !important; }
+.lp-profile-tab-nav li a { color: var(--mv-muted) !important; border-bottom: 2px solid transparent !important; }
+.lp-profile-tab-nav li.active a { color: var(--mv-gold) !important; border-bottom-color: var(--mv-gold) !important; }
+
+/* LP Checkout */
+#lp-checkout { background: var(--mv-bg) !important; color: var(--mv-fg) !important; }
+.lp-checkout-form input, .lp-checkout-form textarea, .lp-checkout-form select {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  color: var(--mv-fg) !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+}
+.lp-checkout-form input:focus { border-color: var(--mv-gold-bdr) !important; outline: none !important; }
+
+/* Messages / Notices */
+.learn-press-message, .lp-notice {
+  background: var(--mv-gold-dim) !important;
+  border: 1px solid var(--mv-gold-bdr) !important;
+  color: var(--mv-fg) !important;
+  border-radius: 8px !important;
+}
+.learn-press-message.error { border-color: rgba(220,50,50,.3) !important; background: rgba(220,50,50,.08) !important; }
+
+/* ── 6. WOOCOMMERCE OVERRIDES ── */
+
+/* Global WC page */
+.woocommerce, .woocommerce-page {
+  background: var(--mv-bg) !important;
+}
+.woocommerce .entry-content, .woocommerce-page .entry-content { background: transparent !important; }
+
+/* Product cards */
+.woocommerce ul.products li.product {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+  transition: border-color .25s, transform .25s !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.woocommerce ul.products li.product:hover {
+  border-color: var(--mv-gold-bdr) !important;
+  transform: translateY(-3px) !important;
+}
+.woocommerce ul.products li.product h2,
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  color: var(--mv-fg) !important;
+  font-family: var(--mv-H) !important;
+  font-weight: 700 !important;
+  padding: 12px 16px 4px !important;
+}
+.woocommerce ul.products li.product .price,
+.woocommerce ul.products li.product .amount {
+  color: var(--mv-gold) !important;
+  font-family: var(--mv-H) !important;
+  font-weight: 700 !important;
+}
+
+/* WC Buttons */
+.woocommerce a.button, .woocommerce button.button,
+.woocommerce input.button, .woocommerce #respond input#submit,
+.woocommerce .cart .button, .woocommerce .cart input.button,
+.woocommerce #payment #place_order, .woocommerce-page #payment #place_order {
+  background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2)) !important;
+  color: #000 !important;
+  font-family: var(--mv-H) !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  letter-spacing: .06em !important;
+  border: none !important;
+  border-radius: 100px !important;
+  padding: 12px 28px !important;
+  transition: all .25s !important;
+  box-shadow: 0 0 20px rgba(196,150,58,.2) !important;
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover,
+.woocommerce #payment #place_order:hover {
+  box-shadow: 0 0 36px rgba(196,150,58,.45) !important;
+  transform: translateY(-2px) !important;
+  opacity: 1 !important;
+  background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2)) !important;
+  color: #000 !important;
+}
+
+/* Cart & Checkout */
+.woocommerce-cart table.cart, .woocommerce-checkout form.checkout {
+  background: transparent !important;
+  color: var(--mv-fg) !important;
+}
+.woocommerce table.shop_table {
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+  overflow: hidden;
+}
+.woocommerce table.shop_table th {
+  background: var(--mv-bg2) !important;
+  color: rgba(255,255,255,.5) !important;
+  font-size: 10px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--mv-border) !important;
+}
+.woocommerce table.shop_table td {
+  background: var(--mv-glass) !important;
+  color: var(--mv-fg) !important;
+  border-bottom: 1px solid rgba(255,255,255,.04) !important;
+}
+.woocommerce table.shop_table .amount { color: var(--mv-gold) !important; font-weight: 700 !important; }
+
+/* WC Form inputs */
+.woocommerce-Input, .woocommerce input[type=text], .woocommerce input[type=email],
+.woocommerce input[type=password], .woocommerce textarea, .woocommerce select,
+.woocommerce-checkout input, .woocommerce-checkout select, .woocommerce-checkout textarea {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  color: var(--mv-fg) !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  font-family: var(--mv-B) !important;
+}
+.woocommerce input:focus, .woocommerce-checkout input:focus, .woocommerce-checkout select:focus {
+  border-color: var(--mv-gold-bdr) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(196,150,58,.12) !important;
+}
+
+/* WC Notices */
+.woocommerce-message, .woocommerce-info {
+  background: var(--mv-gold-dim) !important;
+  border-top-color: var(--mv-gold) !important;
+  color: var(--mv-fg) !important;
+}
+.woocommerce-error { background: rgba(220,50,50,.08) !important; border-top-color: #dc3232 !important; color: var(--mv-fg) !important; }
+
+/* WC Price widget */
+.widget_price_filter .price_slider_wrapper .ui-widget-content { background: rgba(255,255,255,.06) !important; }
+.widget_price_filter .price_slider_wrapper .ui-slider-range { background: var(--mv-gold) !important; }
+.widget_price_filter .price_slider_wrapper .ui-slider-handle { background: var(--mv-gold) !important; border-color: var(--mv-gold) !important; }
+
+/* ── 7. BLOG / ARCHIVE OVERRIDES ── */
+.blog, .archive, .single { background: var(--mv-bg) !important; }
+
+/* Blog listing cards */
+article.post, article.hentry {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  border-radius: var(--mv-radius) !important;
+  overflow: hidden; margin-bottom: 28px !important;
+  transition: border-color .25s, transform .25s !important;
+}
+article.post:hover { border-color: var(--mv-gold-bdr) !important; transform: translateY(-2px) !important; }
+article.post .entry-title, .page .entry-title {
+  font-family: var(--mv-H) !important; color: var(--mv-fg) !important; font-weight: 700 !important;
+}
+article.post .entry-title a { color: var(--mv-fg) !important; }
+article.post .entry-title a:hover { color: var(--mv-gold) !important; }
+article.post .entry-meta, article.post .entry-footer { color: var(--mv-muted) !important; font-size: 12px !important; }
+article.post .entry-content, .single .entry-content {
+  color: rgba(242,242,242,.82) !important;
+  line-height: 1.75 !important;
+}
+article.post .entry-content h2, article.post .entry-content h3,
+.single .entry-content h2, .single .entry-content h3 {
+  color: var(--mv-fg) !important; font-family: var(--mv-H) !important; font-weight: 700 !important;
+}
+
+/* Tags & Categories */
+.tag-cloud-link, .cat-item a {
+  background: var(--mv-glass) !important;
+  border: 1px solid var(--mv-border) !important;
+  color: var(--mv-muted) !important;
+  border-radius: 100px !important;
+  padding: 4px 14px !important;
+  font-size: 12px !important;
+  transition: all .2s !important;
+}
+.tag-cloud-link:hover, .cat-item a:hover {
+  border-color: var(--mv-gold-bdr) !important;
+  color: var(--mv-gold) !important;
+}
+
+/* Post navigation */
+.navigation.post-navigation .nav-links a {
+  color: var(--mv-gold) !important;
+  background: var(--mv-gold-dim) !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+}
+
+/* Sidebar widgets */
+.widget { background: var(--mv-glass) !important; border: 1px solid var(--mv-border) !important; border-radius: var(--mv-radius) !important; padding: 20px !important; margin-bottom: 24px !important; }
+.widget-title { color: rgba(255,255,255,.4) !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .14em !important; text-transform: uppercase !important; margin-bottom: 16px !important; }
+.widget ul li a { color: var(--mv-muted) !important; font-size: 13px !important; }
+.widget ul li a:hover { color: var(--mv-fg) !important; }
+
+/* Comments */
+.comment-list .comment .comment-content { color: rgba(242,242,242,.8) !important; }
+.comment-form input, .comment-form textarea {
+  background: var(--mv-glass) !important; border: 1px solid var(--mv-border) !important;
+  color: var(--mv-fg) !important; border-radius: 8px !important;
+}
+
+/* ── 8. PUSH NOTIFICATION PROMPT ── */
+#mv-push-prompt {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: var(--mv-bg2); border: 1px solid var(--mv-gold-bdr);
+  border-radius: 16px; padding: 20px 24px; max-width: 320px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(196,150,58,.1);
+  animation: slideIn .4s cubic-bezier(.16,1,.3,1) forwards;
+  display: none;
+}
+#mv-push-prompt.visible { display: block; }
+@keyframes slideIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+#mv-push-prompt h4 { font-family: var(--mv-H); font-size: 14px; font-weight: 700; color: var(--mv-fg); margin-bottom: 6px; }
+#mv-push-prompt p { font-size: 12px; color: var(--mv-muted); line-height: 1.5; margin-bottom: 16px; }
+#mv-push-prompt .push-actions { display: flex; gap: 8px; }
+.mv-push-accept {
+  flex: 1; background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2));
+  color: #000 !important; font-weight: 700; font-size: 12px; border: none;
+  border-radius: 100px; padding: 9px 16px; cursor: pointer; transition: all .2s;
+}
+.mv-push-accept:hover { box-shadow: 0 0 20px rgba(196,150,58,.4); transform: translateY(-1px); }
+.mv-push-decline {
+  background: transparent; border: 1px solid var(--mv-border);
+  color: var(--mv-muted); font-size: 12px; border-radius: 100px;
+  padding: 9px 16px; cursor: pointer; transition: all .2s;
+}
+.mv-push-decline:hover { border-color: var(--mv-muted2); color: var(--mv-fg); }
+#mv-push-prompt .push-close {
+  position: absolute; top: 10px; right: 14px; background: none; border: none;
+  color: var(--mv-muted2); font-size: 18px; cursor: pointer; line-height: 1;
+}
+
+/* ── 9. LANGUAGE/CURRENCY SWITCHER ── */
+#mv-geo-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9990;
+  background: rgba(0,0,0,.96); border-top: 1px solid var(--mv-border);
+  padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; color: var(--mv-muted); gap: 16px; flex-wrap: wrap;
+  transform: translateY(100%); transition: transform .4s cubic-bezier(.16,1,.3,1);
+}
+#mv-geo-bar.visible { transform: translateY(0); }
+#mv-geo-bar .geo-msg { flex: 1; }
+#mv-geo-bar .geo-msg strong { color: var(--mv-fg); }
+#mv-geo-bar .geo-actions { display: flex; gap: 8px; }
+.geo-btn-accept {
+  background: linear-gradient(135deg, var(--mv-gold), var(--mv-gold2));
+  color: #000; font-weight: 700; font-size: 11px; border: none;
+  border-radius: 100px; padding: 7px 18px; cursor: pointer;
+}
+.geo-btn-dismiss {
+  background: transparent; border: 1px solid var(--mv-border);
+  color: var(--mv-muted); font-size: 11px; border-radius: 100px;
+  padding: 7px 14px; cursor: pointer; transition: color .2s;
+}
+
+/* ── 10. SEARCH ── */
+.search-form input[type=search] {
+  background: var(--mv-glass) !important; border: 1px solid var(--mv-border) !important;
+  color: var(--mv-fg) !important; border-radius: 100px !important; padding: 8px 18px !important;
+}
+.search-form input[type=search]:focus { border-color: var(--mv-gold-bdr) !important; outline: none !important; }
+.search-form .search-submit {
+  background: var(--mv-gold) !important; color: #000 !important;
+  border-radius: 100px !important; border: none !important; padding: 8px 20px !important;
+}
+
+/* ── 11. 404 PAGE ── */
+.error404 .page-title { font-family: var(--mv-H) !important; color: var(--mv-gold) !important; font-size: clamp(80px,15vw,180px) !important; font-weight: 800 !important; line-height: 1 !important; }
+.error404 .page-content { color: var(--mv-muted) !important; text-align: center; }
+
+/* ── 12. SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--mv-bg); }
+::-webkit-scrollbar-thumb { background: var(--mv-muted2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mv-muted); }
+
+/* ── 13. SELECTION ── */
+::selection { background: rgba(196,150,58,.25); color: var(--mv-fg); }
