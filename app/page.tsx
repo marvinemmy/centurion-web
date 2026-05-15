@@ -9,7 +9,7 @@ import AnimatedCounter from '@/components/AnimatedCounter'
 import NewsletterForm from '@/components/NewsletterForm'
 import FeaturedGrid from '@/components/FeaturedGrid'
 import SplitWipe from '@/components/SplitWipe'
-import { getPosts } from '@/lib/wordpress'
+import { getPosts, getCourses, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 import { getCourseList } from '@/lib/lms'
 import { getSiteStats } from '@/lib/site-stats'
 
@@ -22,8 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [courses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl] = await Promise.all([
+  const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl] = await Promise.all([
     getCourseList().catch(() => []),
+    getCourses(200).catch(() => []),
     getPosts(1, 6).catch(() => []),
     getSiteStats(),
     getMessages(),
@@ -46,10 +47,16 @@ export default async function HomePage() {
   ]
   const phases = (rawPhases && rawPhases.length > 0) ? rawPhases : enFallbackPhases
 
+  const courses = supabaseCourses.length > 0
+    ? supabaseCourses.map(c => ({ id: c.id, slug: c.slug, title: c.title, category: c.category, thumbnail_url: c.thumbnail_url ?? null }))
+    : wpCourses.map(c => ({ id: String(c.id), slug: c.slug, title: stripHtml(c.title.rendered), category: categorizeCourseName(c.title.rendered), thumbnail_url: c._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null }))
+
   const featuredCourses = courses.slice(0, 9).map(c => ({
-    ...c,
+    id: c.id,
+    slug: c.slug,
+    title: c.title,
     cat: c.category,
-    imgUrl: `/images/cat-${c.category}.jpg`,
+    imgUrl: c.thumbnail_url,
   }))
 
   const CATS = [

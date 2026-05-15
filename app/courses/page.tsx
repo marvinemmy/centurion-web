@@ -24,7 +24,12 @@ const CATS = [
   { key: 'mindset',   label: 'Mindset',      code: '05' },
 ]
 
-export default async function CoursesPage() {
+interface PageProps {
+  searchParams: Promise<{ cat?: string }>
+}
+
+export default async function CoursesPage({ searchParams }: PageProps) {
+  const { cat } = await searchParams
   const [supabaseCourses, wpCourses, t] = await Promise.all([
     getCourseList().catch(() => []),
     getCourses(200).catch(() => []),
@@ -68,7 +73,7 @@ export default async function CoursesPage() {
         </div>
       </section>
 
-      <FormationsClient courses={coursesWithCat} cats={CATS} counts={counts} />
+      <FormationsClient courses={coursesWithCat} cats={CATS} counts={counts} initialCat={cat || 'all'} />
 
       <style>{`
         .f-hero { background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,150,58,0.09) 0%, transparent 70%); }

@@ -28,6 +28,9 @@ export default function AnimatedCounter({ value, suffix = '', prefix = '', decim
         duration,
         ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onStart() {
+          el.textContent = `${prefix}0${suffix}`
+        },
         onUpdate() {
           el.textContent = `${prefix}${obj.val.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}${suffix}`
         },
@@ -38,7 +41,7 @@ export default function AnimatedCounter({ value, suffix = '', prefix = '', decim
 
   return (
     <span ref={ref} className={className}>
-      {prefix}0{suffix}
+      {prefix}{value.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}{suffix}
     </span>
   )
 }

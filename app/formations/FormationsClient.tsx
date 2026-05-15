@@ -63,12 +63,14 @@ export default function FormationsClient({
   courses,
   cats,
   counts,
+  initialCat = 'all',
 }: {
   courses: Course[]
   cats: Cat[]
   counts: Record<string, number>
+  initialCat?: string
 }) {
-  const [activeCat, setActiveCat] = useState('all')
+  const [activeCat, setActiveCat] = useState(initialCat)
   const [search, setSearch] = useState('')
 
   const filtered = useMemo(() => {

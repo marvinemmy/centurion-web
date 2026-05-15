@@ -11,7 +11,7 @@ interface Course {
   slug: string
   title: string
   cat: string
-  imgUrl: string
+  imgUrl: string | null
 }
 
 const CAT_COLORS: Record<string, string> = {
@@ -91,14 +91,16 @@ function CourseCard({
       style={{ '--accent': accent } as React.CSSProperties}
     >
       <SplitWipe className="fg-img-wrap" speed={1.1} delay={(index % 3) * 0.1} start="top 94%">
-        <Image
-          src={course.imgUrl}
-          alt={title}
-          fill
-          sizes={size === 'large' ? '(max-width:768px) 100vw, 50vw' : '(max-width:768px) 100vw, 33vw'}
-          className="fg-img"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-        />
+        {course.imgUrl && (
+          <Image
+            src={course.imgUrl}
+            alt={title}
+            fill
+            sizes={size === 'large' ? '(max-width:768px) 100vw, 50vw' : '(max-width:768px) 100vw, 33vw'}
+            className="fg-img"
+            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+          />
+        )}
         {/* gradient fallback (always visible, image overlays it) */}
         <div className="fg-img-bg" />
         <div className="fg-img-overlay" />

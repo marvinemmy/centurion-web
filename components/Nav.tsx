@@ -180,7 +180,7 @@ export default function Nav() {
               <Link href={buildLocaleUrl('/login', currentLocale, DEFAULT_LOCALE)} className="v-nav-signin">
                 {t('signIn')}
               </Link>
-              <Link href={buildLocaleUrl('/courses', currentLocale, DEFAULT_LOCALE)} className="v-nav-cta">
+              <Link href={buildLocaleUrl('/pricing', currentLocale, DEFAULT_LOCALE)} className="v-nav-cta">
                 {t('start')}
               </Link>
             </>
@@ -217,7 +217,7 @@ export default function Nav() {
                 <Link href={buildLocaleUrl('/login', currentLocale, DEFAULT_LOCALE)} className="btn-outline" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('signIn')}
                 </Link>
-                <Link href={buildLocaleUrl('/courses', currentLocale, DEFAULT_LOCALE)} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
+                <Link href={buildLocaleUrl('/pricing', currentLocale, DEFAULT_LOCALE)} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('getStarted')}
                 </Link>
               </div>

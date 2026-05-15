@@ -58,6 +58,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const readTime = Math.ceil(post.content.replace(/<[^>]+>/g, '').length / 1000)
 
+  function sanitizeContent(html: string): string {
+    return html
+      .replace(/https?:\/\/orchid-cassowary-140406\.hostingersite\.com/g, '')
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/\son\w+="[^"]*"/gi, '')
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldArticle) }} />
@@ -87,7 +94,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <div className="container post-layout">
           <div>
-            <div className="post-content" dangerouslySetInnerHTML={{ __html: post.content.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, '') }} />
+            <div className="post-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(post.content) }} />
             <ShareButtons title={post.title} />
           </div>
           <aside className="post-sidebar">
