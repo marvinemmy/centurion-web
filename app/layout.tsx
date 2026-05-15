@@ -12,10 +12,11 @@ import CookieBanner from "@/components/CookieBanner"
 import { CurrencyProvider } from "@/components/CurrencyProvider"
 import { getDefaultCurrency } from "@/lib/currency"
 import { getSiteStats }       from "@/lib/site-stats"
-import GTMLoader          from "@/components/GTMLoader"
-import TrackingProvider   from "@/components/TrackingProvider"
-import { orgAndWebsite }  from "@/lib/seo/structuredData"
-import { rtlLocales }     from "@/i18n/config"
+import GTMLoader              from "@/components/GTMLoader"
+import TrackingProvider       from "@/components/TrackingProvider"
+import NavigationProgress     from "@/components/NavigationProgress"
+import { orgAndWebsite }      from "@/lib/seo/structuredData"
+import { rtlLocales }         from "@/i18n/config"
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
 const SITE   = 'https://marcusvance.com'
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     title:       "Marcus Vance — Build Skills That Generate Income",
     description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
     url:         SITE,
-    images: [{ url: `${SITE}/images/og-default.jpg`, width: 1200, height: 630, alt: "Marcus Vance" }],
+    images: [{ url: `${SITE}/opengraph-image`, width: 1200, height: 630, alt: "Marcus Vance — Build Skills That Generate Income" }],
   },
   twitter: {
     card:        "summary_large_image",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     creator:     "@marcusvance",
     title:       "Marcus Vance — Build Skills That Generate Income",
     description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
-    images:      [`${SITE}/images/og-default.jpg`],
+    images:      [`${SITE}/opengraph-image`],
   },
   robots: {
     index:  true,
@@ -99,7 +100,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Preconnects for Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+
+        {/* Google Fonts — preconnect first, then non-blocking stylesheet */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"
+        />
 
         {/* GTM noscript fallback — rendered in body via GTMLoader */}
         {GTM_ID && (
@@ -133,6 +141,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </noscript>
         )}
 
+        <NavigationProgress />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <NextIntlClientProvider locale={locale} messages={messages}>
         <CurrencyProvider defaultCurrency={defaultCurrency}>

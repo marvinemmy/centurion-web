@@ -16,10 +16,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
+  compress: true,
   turbopack: {
     root: __dirname,
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'marcusvance.com' },
       { protocol: 'https', hostname: '*.hostingersite.com' },

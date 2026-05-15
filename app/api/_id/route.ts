@@ -17,6 +17,7 @@ interface Body {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  try {
   let body: Body = {}
   try { body = (await req.json()) as Body } catch { /* empty body OK */ }
 
@@ -91,6 +92,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   res.headers.set('Set-Cookie', cookieParts.join('; '))
   res.headers.set('Cache-Control', 'no-store')
   return res
+  } catch {
+    return NextResponse.json({ visitorId: null }, { status: 500 })
+  }
 }
 
 // GET: just refresh the cookie without a body (beacon-compatible)

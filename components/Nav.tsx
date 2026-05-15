@@ -113,7 +113,7 @@ export default function Nav() {
             <button
               className="v-lang-btn"
               onClick={() => setOpenDropdown(o => o === 'curr' ? null : 'curr')}
-              aria-label="Currency"
+              aria-label={`${currency} — change currency`}
             >
               <span className="v-curr-sym">{symbol}</span>
               <span>{currency}</span>
@@ -140,7 +140,7 @@ export default function Nav() {
             <button
               className="v-lang-btn"
               onClick={() => setOpenDropdown(o => o === 'lang' ? null : 'lang')}
-              aria-label="Language"
+              aria-label={`${currentLocale.toUpperCase()} — change language`}
             >
               <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
                 <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" strokeWidth="1.1"/>

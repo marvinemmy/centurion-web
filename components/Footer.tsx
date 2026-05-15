@@ -22,7 +22,7 @@ export default async function Footer() {
           </div>
           <div className="footer-cols">
             <div className="footer-col">
-              <h4>{t('formations')}</h4>
+              <p className="footer-col-heading">{t('formations')}</p>
               <Link href="/courses">{t('allFormations')}</Link>
               <Link href="/courses?cat=marketing">Digital Marketing</Link>
               <Link href="/courses?cat=funnels">Funnels &amp; Conversion</Link>
@@ -30,7 +30,7 @@ export default async function Footer() {
               <Link href="/pricing">{tNav('pricing')}</Link>
             </div>
             <div className="footer-col">
-              <h4>{t('resources')}</h4>
+              <p className="footer-col-heading">{t('resources')}</p>
               <Link href="/blog">{tNav('blog')}</Link>
               <Link href="/podcasts">{tNav('podcast')}</Link>
               <Link href="/results">{tNav('results')}</Link>
@@ -40,13 +40,13 @@ export default async function Footer() {
               <Link href="/contact">{tNav('contact')}</Link>
             </div>
             <div className="footer-col">
-              <h4>{t('legal')}</h4>
+              <p className="footer-col-heading">{t('legal')}</p>
               <Link href="/privacy">{t('privacy')}</Link>
               <Link href="/terms">{t('terms')}</Link>
               <Link href="/refund">{t('refund')}</Link>
             </div>
             <div className="footer-col">
-              <h4>Company</h4>
+              <p className="footer-col-heading">Company</p>
               <Link href="/intelligence" style={{ color: 'var(--gold2)' }}>✦ Marcus Intelligence</Link>
               <Link href="/team">The Team — 18 Agents</Link>
             </div>
@@ -55,9 +55,9 @@ export default async function Footer() {
         <div className="footer-bottom">
           <span>&copy; {year} Lucky North Star LLC &mdash; {t('rights')}</span>
           <div className="footer-socials">
-            <a href="https://www.instagram.com/marcusvanceofficial" aria-label="Instagram" target="_blank" rel="noopener noreferrer">IG</a>
-            <a href="https://www.youtube.com/@marcusvanceofficial" aria-label="YouTube" target="_blank" rel="noopener noreferrer">YT</a>
-            <a href="https://www.linkedin.com/in/marcusvance" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LI</a>
+            <a href="https://www.instagram.com/marcusvanceofficial" aria-label="IG — Instagram" target="_blank" rel="noopener noreferrer">IG</a>
+            <a href="https://www.youtube.com/@marcusvanceofficial" aria-label="YT — YouTube" target="_blank" rel="noopener noreferrer">YT</a>
+            <a href="https://www.linkedin.com/in/marcusvance" aria-label="LI — LinkedIn" target="_blank" rel="noopener noreferrer">LI</a>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ export default async function Footer() {
           gap: 40px;
         }
         .footer-col { display: flex; flex-direction: column; gap: 12px; }
-        .footer-col h4 {
+        .footer-col-heading {
           font-family: var(--H);
           font-size: 13px;
           font-weight: 700;
