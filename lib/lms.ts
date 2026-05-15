@@ -122,9 +122,27 @@ export async function getUserProgress(userId: string, courseId: string): Promise
 
 // ── BLOG ─────────────────────────────────────────────────────────────────────
 
-export async function getBlogList(page = 1, perPage = 12): Promise<BlogPost[]> {
+export async function getBlogList(page = 1, perPage = 12, categorySlug?: string): Promise<BlogPost[]> {
   const supabase = await createClient()
   const from = (page - 1) * perPage
+
+  if (categorySlug) {
+    const { data: cat } = await supabase
+      .from('blog_categories')
+      .select('id')
+      .eq('slug', categorySlug)
+      .single()
+    if (!cat) return []
+    const { data } = await supabase
+      .from('blog_posts')
+      .select('*, category:blog_categories(*)')
+      .eq('is_published', true)
+      .eq('category_id', cat.id)
+      .order('published_at', { ascending: false })
+      .range(from, from + perPage - 1)
+    return data ?? []
+  }
+
   const { data } = await supabase
     .from('blog_posts')
     .select('*, category:blog_categories(*)')

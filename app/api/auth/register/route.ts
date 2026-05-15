@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/server'
 
 // Normalise phone: keep digits + leading +
 function normalisePhone(raw: string): string {
@@ -13,6 +12,7 @@ function validPhone(p: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  try {
   const { fullName, email, password, phoneNumber } = await req.json()
 
   if (!fullName || !email || !password || !phoneNumber) {
@@ -83,9 +83,8 @@ export async function POST(req: NextRequest) {
     })
     .eq('id', authData.user.id)
 
-  // Send confirmation email via standard Supabase flow
-  const supabase = await createClient()
-  await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } })
-
   return NextResponse.json({ ok: true })
+  } catch {
+    return NextResponse.json({ error: 'Unable to create account. Please try again.' }, { status: 500 })
+  }
 }

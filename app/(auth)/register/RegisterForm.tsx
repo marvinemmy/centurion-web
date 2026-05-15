@@ -18,25 +18,31 @@ export default function RegisterForm() {
     setLoading(true)
     setError('')
 
-    const res = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fullName:    form.fullName.trim(),
-        email:       form.email.trim(),
-        password:    form.password,
-        phoneNumber: form.phone.trim(),
-      }),
-    })
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName:    form.fullName.trim(),
+          email:       form.email.trim(),
+          password:    form.password,
+          phoneNumber: form.phone.trim(),
+        }),
+      })
 
-    const json = await res.json()
-    setLoading(false)
+      let json: { error?: string; ok?: boolean } = {}
+      try { json = await res.json() } catch { /* non-JSON body */ }
 
-    if (!res.ok) {
-      setError(json.error || 'Unable to create account. Please try again.')
-      return
+      if (!res.ok) {
+        setError(json.error || 'Unable to create account. Please try again.')
+        return
+      }
+      setSent(true)
+    } catch {
+      setError('Network error. Check your connection and try again.')
+    } finally {
+      setLoading(false)
     }
-    setSent(true)
   }
 
   if (sent) {
