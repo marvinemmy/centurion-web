@@ -24,7 +24,7 @@ export default function Nav() {
   function switchLocale(locale: string) {
     document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`
     setOpenDropdown(null)
-    router.refresh()
+    window.location.reload()
   }
 
   useEffect(() => {
