@@ -3,30 +3,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { usePathname, useRouter } from 'next/navigation'
+import { useTranslations, useLocale } from 'next-intl'
 import { locales, localeNames } from '@/i18n/config'
 import { currencies, type CurrencyCode } from '@/lib/currency'
 import { useCurrency } from './CurrencyProvider'
 import { createClient } from '@/lib/supabase/client'
-
-const DEFAULT_LOCALE = 'en'
-
-function getLocaleFromPath(pathname: string): string {
-  const seg = pathname.split('/')[1]
-  return (locales as readonly string[]).includes(seg) ? seg : DEFAULT_LOCALE
-}
-
-function buildLocaleUrl(pathname: string, targetLocale: string, currentLocale: string): string {
-  let path = pathname
-  if (currentLocale !== DEFAULT_LOCALE) {
-    const prefix = `/${currentLocale}`
-    if (path.startsWith(prefix + '/')) path = path.slice(prefix.length)
-    else if (path === prefix) path = '/'
-  }
-  if (targetLocale === DEFAULT_LOCALE) return path || '/'
-  return `/${targetLocale}${path === '/' ? '' : path}`
-}
 
 export default function Nav() {
   const t = useTranslations('nav')
@@ -35,8 +17,15 @@ export default function Nav() {
   const [openDropdown, setOpenDropdown] = useState<'lang' | 'curr' | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const pathname = usePathname()
-  const currentLocale = getLocaleFromPath(pathname)
+  const router = useRouter()
+  const currentLocale = useLocale()
   const { currency, setCurrency, symbol } = useCurrency()
+
+  function switchLocale(locale: string) {
+    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`
+    setOpenDropdown(null)
+    router.refresh()
+  }
 
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return
@@ -68,7 +57,7 @@ export default function Nav() {
     { href: '/blog',      label: t('blog') },
     { href: '/results',   label: t('results') },
     { href: '/pricing',   label: t('pricing') },
-  ].map(l => ({ ...l, href: buildLocaleUrl(l.href, currentLocale, DEFAULT_LOCALE) }))
+  ]
 
   const featuredLocales = ['en', 'fr', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko']
   const otherLocales = (locales as unknown as string[]).filter(l => !featuredLocales.includes(l))
@@ -80,7 +69,7 @@ export default function Nav() {
     <>
       <nav className={`v-nav${scrolled ? ' scrolled' : ''}${menuOpen ? ' open' : ''}`}>
         {/* Logo */}
-        <Link href={buildLocaleUrl('/', currentLocale, DEFAULT_LOCALE)} className="v-nav-logo">
+        <Link href={'/'} className="v-nav-logo">
           <Image
             src="/logo.png"
             alt="Marcus Vance"
@@ -153,22 +142,21 @@ export default function Nav() {
               <div className="v-lang-drop">
                 <div className="v-lang-grid">
                   {orderedLocales.map(loc => (
-                    <a
+                    <button
                       key={loc}
-                      href={buildLocaleUrl(pathname, loc, currentLocale)}
                       className={`v-lang-opt${loc === currentLocale ? ' active' : ''}`}
-                      onClick={() => setOpenDropdown(null)}
+                      onClick={() => switchLocale(loc)}
                     >
                       <span className="v-lang-code">{loc.toUpperCase()}</span>
                       <span className="v-lang-name">{localeNames[loc as keyof typeof localeNames]}</span>
-                    </a>
+                    </button>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
-          <Link href={buildLocaleUrl('/contact', currentLocale, DEFAULT_LOCALE)} className="v-nav-contact">
+          <Link href={'/contact'} className="v-nav-contact">
             <span className="mono" style={{ fontSize: '10px' }}>CONTACT</span>
           </Link>
           {isLoggedIn ? (
@@ -177,10 +165,10 @@ export default function Nav() {
             </Link>
           ) : (
             <>
-              <Link href={buildLocaleUrl('/login', currentLocale, DEFAULT_LOCALE)} className="v-nav-signin">
+              <Link href={'/login'} className="v-nav-signin">
                 {t('signIn')}
               </Link>
-              <Link href={buildLocaleUrl('/pricing', currentLocale, DEFAULT_LOCALE)} className="v-nav-cta">
+              <Link href={'/pricing'} className="v-nav-cta">
                 {t('start')}
               </Link>
             </>
@@ -199,13 +187,13 @@ export default function Nav() {
       <div className={`v-mobile-menu${menuOpen ? ' open' : ''}`}>
         <div className="v-mm-inner">
           <div className="v-mm-links">
-            <Link href={buildLocaleUrl('/', currentLocale, DEFAULT_LOCALE)} className="v-mm-link">{t('home')}</Link>
+            <Link href={'/'} className="v-mm-link">{t('home')}</Link>
             {links.map(l => (
               <Link key={l.href} href={l.href} className="v-mm-link">
                 {l.label}
               </Link>
             ))}
-            <Link href={buildLocaleUrl('/contact', currentLocale, DEFAULT_LOCALE)} className="v-mm-link">Contact</Link>
+            <Link href={'/contact'} className="v-mm-link">Contact</Link>
           </div>
           <div className="v-mm-footer">
             {isLoggedIn ? (
@@ -214,10 +202,10 @@ export default function Nav() {
               </Link>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
-                <Link href={buildLocaleUrl('/login', currentLocale, DEFAULT_LOCALE)} className="btn-outline" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
+                <Link href={'/login'} className="btn-outline" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('signIn')}
                 </Link>
-                <Link href={buildLocaleUrl('/pricing', currentLocale, DEFAULT_LOCALE)} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
+                <Link href={'/pricing'} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('getStarted')}
                 </Link>
               </div>

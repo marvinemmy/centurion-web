@@ -25,45 +25,39 @@ const COUNTRY_TO_LOCALE: Record<string, string> = {
   SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', SD: 'ar', IQ: 'ar', SY: 'ar', JO: 'ar', KW: 'ar', QA: 'ar', BH: 'ar', OM: 'ar', YE: 'ar', LB: 'ar',
 }
 
+// localePrefix: 'never' — locale is determined by cookie/header only, never in the URL.
+// This avoids 404s from missing [locale] folder segments in the app directory.
 const intlMiddleware = createMiddleware({
   locales,
   defaultLocale,
-  localePrefix: 'as-needed',
+  localePrefix: 'never',
 })
 
 export function middleware(request: NextRequest) {
-  // Block visitors that hit the honeypot trap
   if (request.cookies.get('__ban')?.value === '1') {
     return new NextResponse('Forbidden', { status: 403 })
   }
 
   const { pathname } = request.nextUrl
-
-  const hasLocaleCookie = !!request.cookies.get('NEXT_LOCALE')?.value
-  const hasLocaleInPath = (locales as readonly string[]).some(
-    l => pathname.startsWith(`/${l}/`) || pathname === `/${l}`
-  )
-
   const country = request.headers.get('x-vercel-ip-country') ?? ''
 
-  if (!hasLocaleCookie && !hasLocaleInPath) {
+  // On first visit (no cookie), set locale cookie from geo — no redirect.
+  if (!request.cookies.get('NEXT_LOCALE')?.value) {
     const geoLocale = COUNTRY_TO_LOCALE[country]
-    if (geoLocale && geoLocale !== defaultLocale) {
-      const url = request.nextUrl.clone()
-      url.pathname = `/${geoLocale}${pathname === '/' ? '' : pathname}`
-      const res = NextResponse.redirect(url, { status: 302 })
-      res.cookies.set('NEXT_LOCALE', geoLocale, { path: '/', maxAge: 2592000 })
-      if (country) {
-        res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000 })
-      }
-      return res
+    const res = intlMiddleware(request)
+    if (geoLocale) {
+      res.cookies.set('NEXT_LOCALE', geoLocale, { path: '/', maxAge: 2592000, sameSite: 'lax' })
     }
+    if (country && !request.cookies.get('currency')?.value) {
+      res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
+    }
+    return res
   }
 
   const res = intlMiddleware(request)
 
   if (!request.cookies.get('currency')?.value && country) {
-    res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000 })
+    res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
   return res
