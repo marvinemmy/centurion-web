@@ -1,0 +1,207 @@
+{
+    "meta": {
+        "siteTitle": "Marcus Vance — Build Skills That Generate Income",
+        "siteDesc": "12 400+ entrepreneurs formés. 75 formations premium en marketing digital, funnels, business en ligne."
+    },
+    "nav": {
+        "formations": "Formations",
+        "blog": "Insights",
+        "results": "Résultats",
+        "pricing": "Tarifs",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "cta": "COMMENCER →",
+        "tag": "ÉDITION 2026",
+        "podcast": "Podcast",
+        "about": "À propos",
+        "start": "COMMENCER →",
+        "signIn": "CONNEXION",
+        "getStarted": "Commencer →",
+        "myDashboard": "TABLEAU DE BORD →",
+        "home": "Accueil"
+    },
+    "hero": {
+        "phase": "PHASE — 001",
+        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
+        "line1main": "BUILD",
+        "line1alt": " SKILLS",
+        "line2em": "THAT",
+        "line2main": " GENERATE",
+        "line3": "INCOME.",
+        "sub": "Plus de 12 400 entrepreneurs ont transformé leur vie. Marketing digital, funnels, mindset — tout ce qu'il faut pour passer au niveau supérieur.",
+        "ctaPrimary": "Accéder aux formations",
+        "ctaSecondary": "Voir les résultats",
+        "stat1": "Étudiants formés",
+        "stat2": "Taux de satisfaction",
+        "stat3": "Formations premium",
+        "stat4": "Revenu multiplié",
+        "scroll": "DÉFILER"
+    },
+    "phases": [
+        {
+            "phase": "PHASE/LEARN",
+            "num": "001",
+            "title": "Maîtrise les\nfondamentaux.",
+            "desc": "Chaque formation part des bases solides jusqu'aux stratégies avancées. Pas de contenu vague — que des systèmes actionnables.",
+            "tag": "FOUNDATIONS"
+        },
+        {
+            "phase": "PHASE/EXECUTE",
+            "num": "002",
+            "title": "Applique.\nImmédiatement.",
+            "desc": "Chaque module se termine par une action concrète. Tu sors avec un plan en main, pas juste des notes.",
+            "tag": "ACTION"
+        },
+        {
+            "phase": "PHASE/SCALE",
+            "num": "003",
+            "title": "Multiplie\nles résultats.",
+            "desc": "Une fois le système en place, tu comprends comment le scaler. Plus de clients, plus de revenus, moins d'efforts.",
+            "tag": "GROWTH"
+        },
+        {
+            "phase": "PHASE/PROFIT",
+            "num": "004",
+            "title": "Construis\nton empire.",
+            "desc": "Le but final : une machine à revenus qui tourne. Business en ligne pérenne, liberté financière réelle.",
+            "tag": "RESULTS"
+        }
+    ],
+    "courses": {
+        "sectionLabel": "ARTIFACT — SELECTED WORK",
+        "sectionTitle": "75 formations.",
+        "sectionTitleEm": "Des résultats réels.",
+        "sectionSub": "Chaque formation est conçue pour des résultats mesurables. Marketing, funnels, mindset — tout ce dont tu as besoin.",
+        "exploreAll": "EXPLORER LES 75 FORMATIONS →",
+        "access": "ACCÉDER →",
+        "cats": {
+            "marketing": "MARKETING",
+            "funnels": "FUNNELS",
+            "business": "BUSINESS",
+            "content": "CONTENU",
+            "mindset": "MINDSET"
+        }
+    },
+    "modules": {
+        "sectionLabel": "MODULES — CATALOGUE COMPLET",
+        "sectionTitle": "Tout ce qu'il faut\npour réussir en ligne."
+    },
+    "statement": {
+        "catNum": "CAT — 1.07",
+        "line1": "KNOWLEDGE",
+        "line2": "CONVERTS TO",
+        "line3": "INCOME.",
+        "sub": "Nous ne vendons pas des formations. Nous vendons des systèmes qui génèrent des revenus. La différence est fondamentale."
+    },
+    "testimonials": {
+        "sectionLabel": "FIELD NOTES — STUDENT RESULTS",
+        "sectionTitle": "Ils ont bâti",
+        "sectionTitleEm": "leur empire.",
+        "seeAll": "VOIR TOUS LES RÉSULTATS →"
+    },
+    "blog": {
+        "sectionLabel": "WRITTEN FRAGMENTS — INSIGHTS",
+        "sectionTitle": "Derniers",
+        "sectionTitleEm": "articles.",
+        "readAll": "TOUT LIRE →",
+        "read": "LIRE →",
+        "relatedArticles": "Articles similaires"
+    },
+    "cta": {
+        "storage": "VERTICAL STORAGE — 2026",
+        "line1": "START LEARNING.",
+        "line2": "STOP WAITING.",
+        "sub": "Chaque jour sans agir est un jour de revenus perdus. Rejoins les 12 400 entrepreneurs qui ont fait le choix de construire.",
+        "primary": "Accéder aux formations →",
+        "secondary": "Voir les tarifs",
+        "note": "GARANTIE 30 JOURS · ACCÈS IMMÉDIAT · SANS ENGAGEMENT"
+    },
+    "formations": {
+        "heroLabel": "FORMATIONS PREMIUM",
+        "heroTitle": "formations.",
+        "heroTitleEm": "Pour tout changer.",
+        "heroSub": "Du marketing au mindset — chaque compétence dont tu as besoin pour construire un business en ligne rentable.",
+        "all": "Tous",
+        "search": "Rechercher une formation...",
+        "count": "{n} formation",
+        "countPlural": "{n} formations",
+        "access": "ACCÉDER →",
+        "empty": "Aucune formation trouvée",
+        "reset": "Réinitialiser"
+    },
+    "footer": {
+        "tagline": "Transforme ta vie grâce à l'entrepreneuriat digital. Formations premium, résultats réels.",
+        "formations": "Formations",
+        "allFormations": "Toutes les formations",
+        "resources": "Ressources",
+        "legal": "Légal",
+        "privacy": "Confidentialité",
+        "terms": "CGU",
+        "refund": "Remboursement",
+        "rights": "Tous droits réservés"
+    },
+    "faq": {
+        "heroLabel": "FAQ",
+        "heroTitle": "Toutes tes",
+        "heroTitleEm": "réponses.",
+        "heroSub": "Les questions les plus fréquentes sur nos formations, notre méthode et nos garanties.",
+        "otherQ": "Tu as d'autres questions ?",
+        "teamReply": "Notre équipe répond dans les 24h ouvrées.",
+        "contactCta": "Contacter le support →"
+    },
+    "contact": {
+        "heroLabel": "CONTACT",
+        "heroTitle": "On est là",
+        "heroTitleEm": "pour toi.",
+        "heroSub": "Une question, un problème technique, ou simplement envie d'en savoir plus ? Notre équipe répond dans les 24h.",
+        "nameLabel": "Ton prénom & nom",
+        "emailLabel": "Ton email",
+        "subjectLabel": "Sujet",
+        "messageLabel": "Ton message",
+        "send": "Envoyer le message →",
+        "sending": "Envoi en cours...",
+        "successTitle": "Message envoyé !",
+        "successSub": "On reviendra vers toi dans les 24h. En attendant, explore nos formations."
+    },
+    "newsletter": {
+        "eyebrow": "STRATÉGIES — NEWSLETTER",
+        "title": "La méthode,",
+        "titleEm": "livrée chaque semaine.",
+        "sub": "Stratégies marketing, modèles business et hacks de croissance — directement dans votre boîte mail. Zéro spam. Désinscription à tout moment.",
+        "legal": "SANS SPAM · DÉSINSCRIPTION · HEBDOMADAIRE"
+    },
+    "pricing": {
+        "heroLabel": "TARIFS — 2026",
+        "heroTitle": "Deux formules.",
+        "heroTitleEm": "Une décision.",
+        "heroSub": "Accès complet à plus de 75 cours. Choisissez votre engagement.",
+        "monthlyName": "Mensuel",
+        "monthlyPeriod": "par mois",
+        "monthlyBilling": "Facturé mensuellement — résiliable à tout moment",
+        "monthlyDesc": "Accès complet à tous les cours, mis à jour en continu. Arrêtez quand vous voulez.",
+        "monthlyCta": "Commencer mensuellement",
+        "lifetimeName": "À vie",
+        "lifetimePeriod": "paiement unique",
+        "lifetimeBilling": "Payez une fois, accédez pour toujours",
+        "lifetimeDesc": "Payez une fois. Accédez à tout pour toujours — y compris tous les cours futurs. Le meilleur investissement.",
+        "lifetimeCta": "Obtenir l'accès à vie",
+        "lifetimeBadge": "Meilleur rapport qualité-prix",
+        "guaranteeTitle": "Garantie 30 jours — Formule à vie uniquement",
+        "guaranteeBody": "Si vous n'êtes pas entièrement satisfait dans les 30 jours suivant votre achat à vie, nous vous remboursons intégralement. Cette garantie s'applique exclusivement à la formule Accès à Vie. L'abonnement mensuel ne comprend pas de garantie de remboursement ; vous pouvez à la place résilier à tout moment.",
+        "guaranteeNote": "La garantie est nulle si plus de 5 cours ont été consultés pendant la période de 30 jours — une consommation substantielle du contenu constitue une acceptation de l'achat.",
+        "guaranteePlanNote": "Garantie de remboursement 30 jours incluse",
+        "noGuaranteePlanNote": "Sans garantie — résiliation à tout moment",
+        "faqQ1": "Puis-je passer du mensuel à la formule à vie ?",
+        "faqA1": "Oui. Contactez le support et nous appliquons vos mois restants en crédit sur le prix à vie.",
+        "faqQ2": "Que se passe-t-il si j'annule l'abonnement mensuel ?",
+        "faqA2": "Votre accès se termine à la fin de la période de facturation en cours. Aucune pénalité, aucune question.",
+        "faqQ3": "Les futurs cours sont-ils inclus ?",
+        "faqA3": "Tous les futurs cours sont inclus dans la formule à vie. Les abonnés mensuels y ont également accès pendant la durée de leur abonnement.",
+        "faqQ4": "Quels moyens de paiement sont acceptés ?",
+        "faqA4": "Carte bancaire via Stripe et cryptomonnaie via Coinbase Commerce.",
+        "stillQuestions": "Vous avez encore des questions ?",
+        "contactCta": "Contacter le support →",
+        "valueBar": "À VIE VS MENSUEL",
+        "valueNote": "L'accès à vie est rentabilisé après {n} mois"
+    }
+}

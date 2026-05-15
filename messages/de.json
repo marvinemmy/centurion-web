@@ -1,0 +1,207 @@
+{
+    "meta": {
+        "siteTitle": "Marcus Vance — Baue Fähigkeiten auf die Einkommen generieren",
+        "siteDesc": "12400+ entrepreneurs. 75 premium courses."
+    },
+    "nav": {
+        "formations": "Kurse",
+        "blog": "Einblicke",
+        "results": "Ergebnisse",
+        "pricing": "Preise",
+        "faq": "FAQ",
+        "contact": "Kontakt",
+        "cta": "LOSLEGEN →",
+        "tag": "EDITION 2026",
+        "podcast": "Podcast",
+        "about": "Über uns",
+        "start": "LOSLEGEN →",
+        "signIn": "ANMELDEN",
+        "getStarted": "Loslegen →",
+        "myDashboard": "DASHBOARD →",
+        "home": "Startseite"
+    },
+    "hero": {
+        "phase": "PHASE — 001",
+        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
+        "line1main": "BUILD",
+        "line1alt": " SKILLS",
+        "line2em": "THAT",
+        "line2main": " GENERATE",
+        "line3": "INCOME.",
+        "sub": "Über 12.400 Unternehmer haben ihr Leben transformiert. Digitales Marketing, Funnels, Mindset — alles was du brauchst.",
+        "ctaPrimary": "Kurse erkunden",
+        "ctaSecondary": "Ergebnisse sehen",
+        "stat1": "Ausgebildete Studenten",
+        "stat2": "Zufriedenheitsrate",
+        "stat3": "Premium-Kurse",
+        "stat4": "Einkommen multipliziert",
+        "scroll": "SCROLL"
+    },
+    "courses": {
+        "sectionLabel": "ARTIFACT — SELECTED WORK",
+        "sectionTitle": "",
+        "sectionTitleEm": "",
+        "sectionSub": "",
+        "exploreAll": "→",
+        "access": "ACCESS →",
+        "cats": {
+            "marketing": "MARKETING",
+            "funnels": "FUNNELS",
+            "business": "BUSINESS",
+            "content": "CONTENT",
+            "mindset": "MINDSET"
+        }
+    },
+    "statement": {
+        "catNum": "CAT — 1.07",
+        "line1": "KNOWLEDGE",
+        "line2": "CONVERTS TO",
+        "line3": "INCOME.",
+        "sub": ""
+    },
+    "cta": {
+        "storage": "VERTICAL STORAGE — 2026",
+        "line1": "START LEARNING.",
+        "line2": "STOP WAITING.",
+        "sub": "",
+        "primary": "Kurse erkunden →",
+        "secondary": "",
+        "note": ""
+    },
+    "formations": {
+        "heroLabel": "PREMIUM COURSES",
+        "heroTitle": "",
+        "heroTitleEm": "",
+        "heroSub": "",
+        "all": "All",
+        "search": "Search...",
+        "count": "{n}",
+        "countPlural": "{n}",
+        "access": "ACCESS →",
+        "empty": "",
+        "reset": "Reset"
+    },
+    "footer": {
+        "tagline": "",
+        "formations": "Kurse",
+        "allFormations": "",
+        "resources": "",
+        "legal": "",
+        "privacy": "",
+        "terms": "",
+        "refund": "",
+        "rights": ""
+    },
+    "faq": {
+        "heroLabel": "FAQ",
+        "heroTitle": "",
+        "heroTitleEm": "",
+        "heroSub": "",
+        "otherQ": "",
+        "teamReply": "",
+        "contactCta": ""
+    },
+    "contact": {
+        "heroLabel": "CONTACT",
+        "heroTitle": "",
+        "heroTitleEm": "",
+        "heroSub": "",
+        "nameLabel": "",
+        "emailLabel": "",
+        "subjectLabel": "",
+        "messageLabel": "",
+        "send": "",
+        "sending": "",
+        "successTitle": "",
+        "successSub": ""
+    },
+    "modules": {
+        "sectionLabel": "MODULES",
+        "sectionTitle": ""
+    },
+    "testimonials": {
+        "sectionLabel": "FIELD NOTES",
+        "sectionTitle": "",
+        "sectionTitleEm": "",
+        "seeAll": "→"
+    },
+    "blog": {
+        "sectionLabel": "WRITTEN FRAGMENTS",
+        "sectionTitle": "",
+        "sectionTitleEm": "",
+        "readAll": "→",
+        "read": "→",
+        "relatedArticles": "Ähnliche Artikel"
+    },
+    "phases": [
+        {
+            "phase": "PHASE/LEARN",
+            "title": "Lerne die\\nGrundlagen.",
+            "num": "001",
+            "desc": "Jeder Kurs geht von soliden Grundlagen bis hin zu fortgeschrittenen Strategien. Kein vager Inhalt — nur umsetzbare Systeme.",
+            "tag": "FOUNDATIONS"
+        },
+        {
+            "phase": "PHASE/EXECUTE",
+            "title": "Anwenden.\\nSofort.",
+            "num": "002",
+            "desc": "Jedes Modul endet mit einem konkreten Aktionsplan. Du gehst mit einer Strategie heraus, nicht nur mit Theorie.",
+            "tag": "ACTION"
+        },
+        {
+            "phase": "PHASE/SCALE",
+            "title": "Ergebnisse\\nverdoppeln.",
+            "num": "003",
+            "desc": "Sobald das System steht, lernst du es zu skalieren. Mehr Kunden, mehr Umsatz, weniger Aufwand.",
+            "tag": "GROWTH"
+        },
+        {
+            "phase": "PHASE/PROFIT",
+            "title": "Dein Imperium\\naufbauen.",
+            "num": "004",
+            "desc": "Das Ziel: eine Einnahmemaschine, die von selbst läuft. Nachhaltiges Online-Business, echte finanzielle Freiheit.",
+            "tag": "RESULTS"
+        }
+    ],
+    "newsletter": {
+        "eyebrow": "WÖCHENTLICHE EINBLICKE — NEWSLETTER",
+        "title": "Das Playbook,",
+        "titleEm": "jede Woche geliefert.",
+        "sub": "Marketing-Strategien, Geschäftsmodelle und Wachstums-Hacks — direkt in Ihren Posteingang. Kein Spam. Jederzeit abmelden.",
+        "legal": "KEIN SPAM · ABMELDEN · WÖCHENTLICH"
+    },
+    "pricing": {
+        "heroLabel": "PREISE — 2026",
+        "heroTitle": "Zwei Pläne.",
+        "heroTitleEm": "Eine Entscheidung.",
+        "heroSub": "Vollständiger Zugang zu allen 75+ Kursen. Wählen Sie Ihr Engagement-Level.",
+        "monthlyName": "Monatlich",
+        "monthlyPeriod": "pro Monat",
+        "monthlyBilling": "Monatlich abgerechnet — jederzeit kündbar",
+        "monthlyDesc": "Vollständiger Zugang zu allen Kursen, laufend aktualisiert. Jederzeit aufhören.",
+        "monthlyCta": "Monatlich starten",
+        "lifetimeName": "Lebenslang",
+        "lifetimePeriod": "Einmalzahlung",
+        "lifetimeBilling": "Einmal bezahlen, für immer zugreifen",
+        "lifetimeDesc": "Einmal bezahlen. Für immer auf alles zugreifen — einschließlich aller zukünftigen Kurse. Die beste Investition.",
+        "lifetimeCta": "Lebenslangen Zugang erhalten",
+        "lifetimeBadge": "Bestes Preis-Leistungs-Verhältnis",
+        "guaranteeTitle": "30-Tage-Garantie — Nur für den lebenslangen Plan",
+        "guaranteeBody": "Wenn Sie nicht vollständig zufrieden sind innerhalb von 30 Tagen nach Ihrem lebenslangen Kauf, erstatten wir Ihnen vollständig. Diese Garantie gilt ausschließlich für den Lebenslangen Zugangsplan.",
+        "guaranteeNote": "Die Garantie erlischt, wenn innerhalb der 30-Tage-Frist mehr als 5 Kurse aufgerufen wurden.",
+        "guaranteePlanNote": "30-Tage-Geld-zurück-Garantie inbegriffen",
+        "noGuaranteePlanNote": "Keine Garantie — jederzeit kündbar",
+        "faqQ1": "Kann ich von monatlich auf lebenslang wechseln?",
+        "faqA1": "Ja. Kontaktieren Sie den Support und wir rechnen Ihre verbleibenden Monate als Guthaben auf den lebenslangen Preis an.",
+        "faqQ2": "Was passiert, wenn ich den monatlichen Plan kündige?",
+        "faqA2": "Ihr Zugang endet am Ende des aktuellen Abrechnungszeitraums. Keine Strafe, keine Fragen.",
+        "faqQ3": "Sind zukünftige Kurse inbegriffen?",
+        "faqA3": "Alle zukünftigen Kurse sind im lebenslangen Plan enthalten. Monatliche Abonnenten haben ebenfalls Zugang, solange ihr Abonnement aktiv ist.",
+        "faqQ4": "Welche Zahlungsmethoden werden akzeptiert?",
+        "faqA4": "Kreditkarte über Stripe und Kryptowährung über Coinbase Commerce.",
+        "stillQuestions": "Noch Fragen?",
+        "contactCta": "Support kontaktieren →",
+        "valueBar": "LEBENSLANG VS MONATLICH",
+        "valueNote": "Lebenslang lohnt sich nach {n} Monaten"
+    }
+}

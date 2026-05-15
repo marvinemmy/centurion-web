@@ -1,0 +1,207 @@
+{
+    "meta": {
+        "siteTitle": "Marcus Vance — Build Skills That Generate Income",
+        "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
+    },
+    "nav": {
+        "formations": "Courses",
+        "blog": "Insights",
+        "results": "Results",
+        "pricing": "Pricing",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "cta": "GET STARTED →",
+        "tag": "EDITION 2026",
+        "podcast": "Podcast",
+        "about": "About",
+        "start": "START →",
+        "signIn": "SIGN IN",
+        "getStarted": "Get started →",
+        "myDashboard": "DASHBOARD →",
+        "home": "Home"
+    },
+    "hero": {
+        "phase": "PHASE — 001",
+        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
+        "line1main": "BUILD",
+        "line1alt": " SKILLS",
+        "line2em": "THAT",
+        "line2main": " GENERATE",
+        "line3": "INCOME.",
+        "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset — everything you need to level up.",
+        "ctaPrimary": "Explore courses",
+        "ctaSecondary": "See results",
+        "stat1": "Trained students",
+        "stat2": "Satisfaction rate",
+        "stat3": "Premium courses",
+        "stat4": "Revenue multiplied",
+        "scroll": "SCROLL"
+    },
+    "phases": [
+        {
+            "phase": "PHASE/LEARN",
+            "num": "001",
+            "title": "Master the\nfundamentals.",
+            "desc": "Each course goes from solid basics to advanced strategies. No vague content — only actionable systems.",
+            "tag": "FOUNDATIONS"
+        },
+        {
+            "phase": "PHASE/EXECUTE",
+            "num": "002",
+            "title": "Apply.\nImmediately.",
+            "desc": "Each module ends with a concrete action. You leave with a plan in hand, not just notes.",
+            "tag": "ACTION"
+        },
+        {
+            "phase": "PHASE/SCALE",
+            "num": "003",
+            "title": "Multiply\nyour results.",
+            "desc": "Once the system is in place, you know how to scale it. More clients, more revenue, less effort.",
+            "tag": "GROWTH"
+        },
+        {
+            "phase": "PHASE/PROFIT",
+            "num": "004",
+            "title": "Build\nyour empire.",
+            "desc": "The final goal: a revenue machine that runs itself. Sustainable online business, real financial freedom.",
+            "tag": "RESULTS"
+        }
+    ],
+    "courses": {
+        "sectionLabel": "ARTIFACT — SELECTED WORK",
+        "sectionTitle": "75 courses.",
+        "sectionTitleEm": "Real results.",
+        "sectionSub": "Each course is designed for measurable results. Marketing, funnels, mindset — everything you need.",
+        "exploreAll": "EXPLORE ALL 75 COURSES →",
+        "access": "ACCESS →",
+        "cats": {
+            "marketing": "MARKETING",
+            "funnels": "FUNNELS",
+            "business": "BUSINESS",
+            "content": "CONTENT",
+            "mindset": "MINDSET"
+        }
+    },
+    "modules": {
+        "sectionLabel": "MODULES — FULL CATALOGUE",
+        "sectionTitle": "Everything you need\nto succeed online."
+    },
+    "statement": {
+        "catNum": "CAT — 1.07",
+        "line1": "KNOWLEDGE",
+        "line2": "CONVERTS TO",
+        "line3": "INCOME.",
+        "sub": "We don't sell courses. We sell systems that generate revenue. The difference is fundamental."
+    },
+    "testimonials": {
+        "sectionLabel": "FIELD NOTES — STUDENT RESULTS",
+        "sectionTitle": "They built",
+        "sectionTitleEm": "their empire.",
+        "seeAll": "SEE ALL RESULTS →"
+    },
+    "blog": {
+        "sectionLabel": "WRITTEN FRAGMENTS — INSIGHTS",
+        "sectionTitle": "Latest",
+        "sectionTitleEm": "articles.",
+        "readAll": "READ ALL →",
+        "read": "READ →",
+        "relatedArticles": "Related articles"
+    },
+    "cta": {
+        "storage": "VERTICAL STORAGE — 2026",
+        "line1": "START LEARNING.",
+        "line2": "STOP WAITING.",
+        "sub": "Every day without action is a day of lost revenue. Join the 12,400 entrepreneurs who chose to build.",
+        "primary": "Access courses →",
+        "secondary": "See pricing",
+        "note": "30-DAY GUARANTEE · IMMEDIATE ACCESS · NO COMMITMENT"
+    },
+    "formations": {
+        "heroLabel": "PREMIUM COURSES",
+        "heroTitle": "courses.",
+        "heroTitleEm": "To change everything.",
+        "heroSub": "From marketing to mindset — every skill you need to build a profitable online business.",
+        "all": "All",
+        "search": "Search a course...",
+        "count": "{n} course",
+        "countPlural": "{n} courses",
+        "access": "ACCESS →",
+        "empty": "No courses found",
+        "reset": "Reset"
+    },
+    "footer": {
+        "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
+        "formations": "Courses",
+        "allFormations": "All courses",
+        "resources": "Resources",
+        "legal": "Legal",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "refund": "Refund",
+        "rights": "All rights reserved"
+    },
+    "faq": {
+        "heroLabel": "FAQ",
+        "heroTitle": "All your",
+        "heroTitleEm": "answers.",
+        "heroSub": "The most frequently asked questions about our courses, our method, and our guarantees.",
+        "otherQ": "Have more questions?",
+        "teamReply": "Our team responds within 24 business hours.",
+        "contactCta": "Contact support →"
+    },
+    "contact": {
+        "heroLabel": "CONTACT",
+        "heroTitle": "We're here",
+        "heroTitleEm": "for you.",
+        "heroSub": "A question, a technical problem, or just want to know more? Our team responds within 24 hours.",
+        "nameLabel": "Your name",
+        "emailLabel": "Your email",
+        "subjectLabel": "Subject",
+        "messageLabel": "Your message",
+        "send": "Send message →",
+        "sending": "Sending...",
+        "successTitle": "Message sent!",
+        "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses."
+    },
+    "newsletter": {
+        "eyebrow": "WEEKLY INSIGHTS — NEWSLETTER",
+        "title": "The playbook,",
+        "titleEm": "delivered weekly.",
+        "sub": "Marketing strategies, business models, and growth hacks — straight to your inbox. No spam. Unsubscribe anytime.",
+        "legal": "NO SPAM · UNSUBSCRIBE ANYTIME · WEEKLY"
+    },
+    "pricing": {
+        "heroLabel": "PRICING — 2026",
+        "heroTitle": "Two plans.",
+        "heroTitleEm": "One decision.",
+        "heroSub": "Full access to all 75+ courses. Choose your commitment level.",
+        "monthlyName": "Monthly",
+        "monthlyPeriod": "per month",
+        "monthlyBilling": "Billed monthly — cancel anytime",
+        "monthlyDesc": "Full access to every course, updated continuously. Stop whenever you want.",
+        "monthlyCta": "Start monthly",
+        "lifetimeName": "Lifetime",
+        "lifetimePeriod": "one-time payment",
+        "lifetimeBilling": "Pay once, access forever",
+        "lifetimeDesc": "Pay once. Access everything forever — including all future courses. The best investment.",
+        "lifetimeCta": "Get lifetime access",
+        "lifetimeBadge": "Best value",
+        "guaranteeTitle": "30-day guarantee — Lifetime plan only",
+        "guaranteeBody": "If you're not fully satisfied within 30 days of your lifetime purchase, we refund you completely. This guarantee applies exclusively to the Lifetime Access plan. The monthly subscription does not include a refund guarantee; you may cancel at any time instead.",
+        "guaranteeNote": "The guarantee is void if more than 5 courses have been accessed during the 30-day window — substantial consumption of the content constitutes acceptance of the purchase.",
+        "guaranteePlanNote": "30-day money-back guarantee included",
+        "noGuaranteePlanNote": "No guarantee — cancel anytime instead",
+        "faqQ1": "Can I switch from monthly to lifetime?",
+        "faqA1": "Yes. Contact support and we apply your remaining months as credit toward the lifetime price.",
+        "faqQ2": "What happens if I cancel the monthly plan?",
+        "faqA2": "Your access ends at the end of the current billing period. No penalty, no questions asked.",
+        "faqQ3": "Are future courses included?",
+        "faqA3": "All future courses are included in the Lifetime plan. Monthly subscribers also get access while their subscription is active.",
+        "faqQ4": "What payment methods are accepted?",
+        "faqA4": "Credit card via Stripe, and cryptocurrency via Coinbase Commerce.",
+        "stillQuestions": "Still have questions?",
+        "contactCta": "Contact support →",
+        "valueBar": "LIFETIME VS MONTHLY",
+        "valueNote": "Lifetime pays off after {n} months"
+    }
+}

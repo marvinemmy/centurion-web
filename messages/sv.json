@@ -1,0 +1,207 @@
+{
+    "meta": {
+        "siteTitle": "Marcus Vance â€” Build Skills That Generate Income",
+        "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
+    },
+    "nav": {
+        "formations": "Courses",
+        "blog": "Insights",
+        "results": "Results",
+        "pricing": "Pricing",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "cta": "GET STARTED â†’",
+        "tag": "EDITION 2026",
+        "podcast": "Podcast",
+        "about": "Om oss",
+        "start": "BÖRJA →",
+        "signIn": "LOGGA IN",
+        "getStarted": "Börja →",
+        "myDashboard": "DASHBOARD →",
+        "home": "Hem"
+    },
+    "hero": {
+        "phase": "PHASE â€” 001",
+        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
+        "line1main": "BUILD",
+        "line1alt": " SKILLS",
+        "line2em": "THAT",
+        "line2main": " GENERATE",
+        "line3": "INCOME.",
+        "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset â€” everything you need to level up.",
+        "ctaPrimary": "Explore courses",
+        "ctaSecondary": "See results",
+        "stat1": "Trained students",
+        "stat2": "Satisfaction rate",
+        "stat3": "Premium courses",
+        "stat4": "Revenue multiplied",
+        "scroll": "SCROLL"
+    },
+    "phases": [
+        {
+            "phase": "PHASE/LEARN",
+            "num": "001",
+            "title": "Master the\nfundamentals.",
+            "desc": "Each course goes from solid basics to advanced strategies. No vague content â€” only actionable systems.",
+            "tag": "FOUNDATIONS"
+        },
+        {
+            "phase": "PHASE/EXECUTE",
+            "num": "002",
+            "title": "Apply.\nImmediately.",
+            "desc": "Each module ends with a concrete action. You leave with a plan in hand, not just notes.",
+            "tag": "ACTION"
+        },
+        {
+            "phase": "PHASE/SCALE",
+            "num": "003",
+            "title": "Multiply\nyour results.",
+            "desc": "Once the system is in place, you know how to scale it. More clients, more revenue, less effort.",
+            "tag": "GROWTH"
+        },
+        {
+            "phase": "PHASE/PROFIT",
+            "num": "004",
+            "title": "Build\nyour empire.",
+            "desc": "The final goal: a revenue machine that runs itself. Sustainable online business, real financial freedom.",
+            "tag": "RESULTS"
+        }
+    ],
+    "courses": {
+        "sectionLabel": "ARTIFACT â€” SELECTED WORK",
+        "sectionTitle": "75 courses.",
+        "sectionTitleEm": "Real results.",
+        "sectionSub": "Each course is designed for measurable results. Marketing, funnels, mindset â€” everything you need.",
+        "exploreAll": "EXPLORE ALL 75 COURSES â†’",
+        "access": "ACCESS â†’",
+        "cats": {
+            "marketing": "MARKETING",
+            "funnels": "FUNNELS",
+            "business": "BUSINESS",
+            "content": "CONTENT",
+            "mindset": "MINDSET"
+        }
+    },
+    "modules": {
+        "sectionLabel": "MODULES â€” FULL CATALOGUE",
+        "sectionTitle": "Everything you need\nto succeed online."
+    },
+    "statement": {
+        "catNum": "CAT â€” 1.07",
+        "line1": "KNOWLEDGE",
+        "line2": "CONVERTS TO",
+        "line3": "INCOME.",
+        "sub": "We don't sell courses. We sell systems that generate revenue. The difference is fundamental."
+    },
+    "testimonials": {
+        "sectionLabel": "FIELD NOTES â€” STUDENT RESULTS",
+        "sectionTitle": "They built",
+        "sectionTitleEm": "their empire.",
+        "seeAll": "SEE ALL RESULTS â†’"
+    },
+    "blog": {
+        "sectionLabel": "WRITTEN FRAGMENTS â€” INSIGHTS",
+        "sectionTitle": "Latest",
+        "sectionTitleEm": "articles.",
+        "readAll": "READ ALL â†’",
+        "read": "READ â†’",
+        "relatedArticles": "Relaterade artiklar"
+    },
+    "cta": {
+        "storage": "VERTICAL STORAGE â€” 2026",
+        "line1": "START LEARNING.",
+        "line2": "STOP WAITING.",
+        "sub": "Every day without action is a day of lost revenue. Join the 12,400 entrepreneurs who chose to build.",
+        "primary": "Access courses â†’",
+        "secondary": "See pricing",
+        "note": "30-DAY GUARANTEE Â· IMMEDIATE ACCESS Â· NO COMMITMENT"
+    },
+    "formations": {
+        "heroLabel": "PREMIUM COURSES",
+        "heroTitle": "courses.",
+        "heroTitleEm": "To change everything.",
+        "heroSub": "From marketing to mindset â€” every skill you need to build a profitable online business.",
+        "all": "All",
+        "search": "Search a course...",
+        "count": "{n} course",
+        "countPlural": "{n} courses",
+        "access": "ACCESS â†’",
+        "empty": "No courses found",
+        "reset": "Reset"
+    },
+    "footer": {
+        "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
+        "formations": "Courses",
+        "allFormations": "All courses",
+        "resources": "Resources",
+        "legal": "Legal",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "refund": "Refund",
+        "rights": "All rights reserved"
+    },
+    "faq": {
+        "heroLabel": "FAQ",
+        "heroTitle": "All your",
+        "heroTitleEm": "answers.",
+        "heroSub": "The most frequently asked questions about our courses, our method, and our guarantees.",
+        "otherQ": "Have more questions?",
+        "teamReply": "Our team responds within 24 business hours.",
+        "contactCta": "Contact support â†’"
+    },
+    "contact": {
+        "heroLabel": "CONTACT",
+        "heroTitle": "We're here",
+        "heroTitleEm": "for you.",
+        "heroSub": "A question, a technical problem, or just want to know more? Our team responds within 24 hours.",
+        "nameLabel": "Your name",
+        "emailLabel": "Your email",
+        "subjectLabel": "Subject",
+        "messageLabel": "Your message",
+        "send": "Send message â†’",
+        "sending": "Sending...",
+        "successTitle": "Message sent!",
+        "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses."
+    },
+    "newsletter": {
+        "eyebrow": "VECKOVISA INSIKTER — NYHETSBREV",
+        "title": "Spelboken,",
+        "titleEm": "levereras varje vecka.",
+        "sub": "Marknadsföringsstrategier, affärsmodeller och tillväxthacks — direkt till din inkorg. Ingen spam. Avsluta prenumerationen när som helst.",
+        "legal": "INGEN SPAM · AVSLUTA PRENUMERATION · VECKOVIS"
+    },
+    "pricing": {
+        "heroLabel": "PRISER — 2026",
+        "heroTitle": "Två planer.",
+        "heroTitleEm": "Ett beslut.",
+        "heroSub": "Fullständig åtkomst till alla 75+ kurser. Välj din engagemangsnivå.",
+        "monthlyName": "Månadsvis",
+        "monthlyPeriod": "per månad",
+        "monthlyBilling": "Faktureras månadsvis — avsluta när som helst",
+        "monthlyDesc": "Fullständig åtkomst till alla kurser, kontinuerligt uppdaterade. Sluta när du vill.",
+        "monthlyCta": "Starta månadsvis",
+        "lifetimeName": "Livstid",
+        "lifetimePeriod": "engångsbetalning",
+        "lifetimeBilling": "Betala en gång, tillgång för alltid",
+        "lifetimeDesc": "Betala en gång. Tillgång till allt för alltid — inklusive alla framtida kurser. Den bästa investeringen.",
+        "lifetimeCta": "Få livstidsåtkomst",
+        "lifetimeBadge": "Bästa värde",
+        "guaranteeTitle": "30-dagarsgaranti — Endast livstidsplan",
+        "guaranteeBody": "Om du inte är helt nöjd inom 30 dagar efter ditt livstidsköp, återbetalar vi dig helt.",
+        "guaranteeNote": "Garantin är ogiltig om mer än 5 kurser har nåtts under 30-dagarsperioden.",
+        "guaranteePlanNote": "30 dagars pengarna-tillbaka-garanti ingår",
+        "noGuaranteePlanNote": "Ingen garanti — avsluta när som helst",
+        "faqQ1": "Kan jag byta från månadsvis till livstid?",
+        "faqA1": "Ja. Kontakta support och vi tillämpar dina återstående månader som kredit mot livstidspriset.",
+        "faqQ2": "Vad händer om jag avbryter den månatliga planen?",
+        "faqA2": "Din åtkomst upphör i slutet av den aktuella faktureringsperioden. Ingen straffavgift, inga frågor.",
+        "faqQ3": "Ingår framtida kurser?",
+        "faqA3": "Alla framtida kurser ingår i livstidsplanen. Månadsabonnenter får också åtkomst medan deras prenumeration är aktiv.",
+        "faqQ4": "Vilka betalningsmetoder accepteras?",
+        "faqA4": "Kreditkort via Stripe och kryptovaluta via Coinbase Commerce.",
+        "stillQuestions": "Har du fortfarande frågor?",
+        "contactCta": "Kontakta support →",
+        "valueBar": "LIVSTID VS MÅNADSVIS",
+        "valueNote": "Livstid lönar sig efter {n} månader"
+    }
+}

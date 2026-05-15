@@ -1,0 +1,207 @@
+{
+    "meta": {
+        "siteTitle": "Marcus Vance â€” Build Skills That Generate Income",
+        "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
+    },
+    "nav": {
+        "formations": "Courses",
+        "blog": "Insights",
+        "results": "Results",
+        "pricing": "Pricing",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "cta": "GET STARTED â†’",
+        "tag": "EDITION 2026",
+        "podcast": "播客",
+        "about": "关于我们",
+        "start": "开始 →",
+        "signIn": "登录",
+        "getStarted": "立即开始 →",
+        "myDashboard": "控制台 →",
+        "home": "首页"
+    },
+    "hero": {
+        "phase": "PHASE â€” 001",
+        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
+        "line1main": "BUILD",
+        "line1alt": " SKILLS",
+        "line2em": "THAT",
+        "line2main": " GENERATE",
+        "line3": "INCOME.",
+        "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset â€” everything you need to level up.",
+        "ctaPrimary": "Explore courses",
+        "ctaSecondary": "See results",
+        "stat1": "Trained students",
+        "stat2": "Satisfaction rate",
+        "stat3": "Premium courses",
+        "stat4": "Revenue multiplied",
+        "scroll": "SCROLL"
+    },
+    "phases": [
+        {
+            "phase": "PHASE/LEARN",
+            "num": "001",
+            "title": "Master the\nfundamentals.",
+            "desc": "Each course goes from solid basics to advanced strategies. No vague content â€” only actionable systems.",
+            "tag": "FOUNDATIONS"
+        },
+        {
+            "phase": "PHASE/EXECUTE",
+            "num": "002",
+            "title": "Apply.\nImmediately.",
+            "desc": "Each module ends with a concrete action. You leave with a plan in hand, not just notes.",
+            "tag": "ACTION"
+        },
+        {
+            "phase": "PHASE/SCALE",
+            "num": "003",
+            "title": "Multiply\nyour results.",
+            "desc": "Once the system is in place, you know how to scale it. More clients, more revenue, less effort.",
+            "tag": "GROWTH"
+        },
+        {
+            "phase": "PHASE/PROFIT",
+            "num": "004",
+            "title": "Build\nyour empire.",
+            "desc": "The final goal: a revenue machine that runs itself. Sustainable online business, real financial freedom.",
+            "tag": "RESULTS"
+        }
+    ],
+    "courses": {
+        "sectionLabel": "ARTIFACT â€” SELECTED WORK",
+        "sectionTitle": "75 courses.",
+        "sectionTitleEm": "Real results.",
+        "sectionSub": "Each course is designed for measurable results. Marketing, funnels, mindset â€” everything you need.",
+        "exploreAll": "EXPLORE ALL 75 COURSES â†’",
+        "access": "ACCESS â†’",
+        "cats": {
+            "marketing": "MARKETING",
+            "funnels": "FUNNELS",
+            "business": "BUSINESS",
+            "content": "CONTENT",
+            "mindset": "MINDSET"
+        }
+    },
+    "modules": {
+        "sectionLabel": "MODULES â€” FULL CATALOGUE",
+        "sectionTitle": "Everything you need\nto succeed online."
+    },
+    "statement": {
+        "catNum": "CAT â€” 1.07",
+        "line1": "KNOWLEDGE",
+        "line2": "CONVERTS TO",
+        "line3": "INCOME.",
+        "sub": "We don't sell courses. We sell systems that generate revenue. The difference is fundamental."
+    },
+    "testimonials": {
+        "sectionLabel": "FIELD NOTES â€” STUDENT RESULTS",
+        "sectionTitle": "They built",
+        "sectionTitleEm": "their empire.",
+        "seeAll": "SEE ALL RESULTS â†’"
+    },
+    "blog": {
+        "sectionLabel": "WRITTEN FRAGMENTS â€” INSIGHTS",
+        "sectionTitle": "Latest",
+        "sectionTitleEm": "articles.",
+        "readAll": "READ ALL â†’",
+        "read": "READ â†’",
+        "relatedArticles": "相关文章"
+    },
+    "cta": {
+        "storage": "VERTICAL STORAGE â€” 2026",
+        "line1": "START LEARNING.",
+        "line2": "STOP WAITING.",
+        "sub": "Every day without action is a day of lost revenue. Join the 12,400 entrepreneurs who chose to build.",
+        "primary": "Access courses â†’",
+        "secondary": "See pricing",
+        "note": "30-DAY GUARANTEE Â· IMMEDIATE ACCESS Â· NO COMMITMENT"
+    },
+    "formations": {
+        "heroLabel": "PREMIUM COURSES",
+        "heroTitle": "courses.",
+        "heroTitleEm": "To change everything.",
+        "heroSub": "From marketing to mindset â€” every skill you need to build a profitable online business.",
+        "all": "All",
+        "search": "Search a course...",
+        "count": "{n} course",
+        "countPlural": "{n} courses",
+        "access": "ACCESS â†’",
+        "empty": "No courses found",
+        "reset": "Reset"
+    },
+    "footer": {
+        "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
+        "formations": "Courses",
+        "allFormations": "All courses",
+        "resources": "Resources",
+        "legal": "Legal",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "refund": "Refund",
+        "rights": "All rights reserved"
+    },
+    "faq": {
+        "heroLabel": "FAQ",
+        "heroTitle": "All your",
+        "heroTitleEm": "answers.",
+        "heroSub": "The most frequently asked questions about our courses, our method, and our guarantees.",
+        "otherQ": "Have more questions?",
+        "teamReply": "Our team responds within 24 business hours.",
+        "contactCta": "Contact support â†’"
+    },
+    "contact": {
+        "heroLabel": "CONTACT",
+        "heroTitle": "We're here",
+        "heroTitleEm": "for you.",
+        "heroSub": "A question, a technical problem, or just want to know more? Our team responds within 24 hours.",
+        "nameLabel": "Your name",
+        "emailLabel": "Your email",
+        "subjectLabel": "Subject",
+        "messageLabel": "Your message",
+        "send": "Send message â†’",
+        "sending": "Sending...",
+        "successTitle": "Message sent!",
+        "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses."
+    },
+    "newsletter": {
+        "eyebrow": "每周洞察 — 新闻通讯",
+        "title": "实战手册，",
+        "titleEm": "每周送达。",
+        "sub": "营销策略、商业模式和增长技巧——直接发送到您的收件箱。无垃圾邮件，随时取消订阅。",
+        "legal": "无垃圾邮件 · 随时退订 · 每周"
+    },
+    "pricing": {
+        "heroLabel": "定价 — 2026",
+        "heroTitle": "两种方案。",
+        "heroTitleEm": "一个决定。",
+        "heroSub": "完整访问75+门课程。选择您的承诺级别。",
+        "monthlyName": "月度",
+        "monthlyPeriod": "每月",
+        "monthlyBilling": "按月计费 — 随时取消",
+        "monthlyDesc": "完整访问所有课程，持续更新。随时停止。",
+        "monthlyCta": "开始月度订阅",
+        "lifetimeName": "终身",
+        "lifetimePeriod": "一次性付款",
+        "lifetimeBilling": "一次付款，永久访问",
+        "lifetimeDesc": "一次付款。永久访问一切——包括所有未来课程。最佳投资。",
+        "lifetimeCta": "获取终身访问",
+        "lifetimeBadge": "最佳性价比",
+        "guaranteeTitle": "30天保证 — 仅限终身计划",
+        "guaranteeBody": "如果您在终身购买后30天内不完全满意，我们全额退款。",
+        "guaranteeNote": "如果在30天内访问了超过5门课程，保证无效。",
+        "guaranteePlanNote": "含30天退款保证",
+        "noGuaranteePlanNote": "无保证 — 随时取消",
+        "faqQ1": "我可以从月度升级到终身吗？",
+        "faqA1": "可以。联系客服，我们将您剩余的月份作为终身价格的抵扣。",
+        "faqQ2": "取消月度计划后会怎样？",
+        "faqA2": "您的访问权限在当前计费周期结束时终止。无罚款，无需解释。",
+        "faqQ3": "未来课程包含在内吗？",
+        "faqA3": "所有未来课程都包含在终身计划中。月度订阅者在订阅有效期间也可访问。",
+        "faqQ4": "接受哪些支付方式？",
+        "faqA4": "通过Stripe的信用卡和通过Coinbase Commerce的加密货币。",
+        "stillQuestions": "还有问题？",
+        "contactCta": "联系客服 →",
+        "valueBar": "终身 VS 月度",
+        "valueNote": "终身计划在{n}个月后回本"
+    }
+}

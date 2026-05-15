@@ -1,0 +1,156 @@
+import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { getLocale, getMessages } from 'next-intl/server'
+import { NextIntlClientProvider } from 'next-intl'
+import "./globals.css"
+import Nav from "@/components/Nav"
+import Footer from "@/components/Footer"
+import SmoothScroll from "@/components/SmoothScroll"
+import Cursor from "@/components/Cursor"
+import StickyBar from "@/components/StickyBar"
+import CookieBanner from "@/components/CookieBanner"
+import { CurrencyProvider } from "@/components/CurrencyProvider"
+import { getDefaultCurrency } from "@/lib/currency"
+import { getSiteStats }       from "@/lib/site-stats"
+import GTMLoader          from "@/components/GTMLoader"
+import TrackingProvider   from "@/components/TrackingProvider"
+import { orgAndWebsite }  from "@/lib/seo/structuredData"
+import { rtlLocales }     from "@/i18n/config"
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
+const SITE   = 'https://marcusvance.com'
+
+export const metadata: Metadata = {
+  title: { default: "Marcus Vance — Build Skills That Generate Income", template: "%s | Marcus Vance" },
+  description: "Join 12,400+ entrepreneurs who built real revenue with Marcus Vance. 75 premium courses in digital marketing, funnels & online business. Start today.",
+  metadataBase: new URL(SITE),
+  alternates:   { canonical: SITE },
+  openGraph: {
+    siteName:    "Marcus Vance",
+    type:        "website",
+    title:       "Marcus Vance — Build Skills That Generate Income",
+    description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
+    url:         SITE,
+    images: [{ url: `${SITE}/images/og-default.jpg`, width: 1200, height: 630, alt: "Marcus Vance" }],
+  },
+  twitter: {
+    card:        "summary_large_image",
+    site:        "@marcusvance",
+    creator:     "@marcusvance",
+    title:       "Marcus Vance — Build Skills That Generate Income",
+    description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
+    images:      [`${SITE}/images/og-default.jpg`],
+  },
+  robots: {
+    index:  true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
+}
+
+const jsonLd = orgAndWebsite()
+
+// Inline Consent Mode v2 init — runs BEFORE any GTM/analytics script
+// All defaults denied until user consents
+const consentInitScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{
+  analytics_storage:'denied',
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  functionality_storage:'denied',
+  personalization_storage:'denied',
+  wait_for_update:2000,
+  region:['EEA','CH','GB']
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+`
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const headersList     = await headers()
+  const country         = headersList.get('x-vercel-ip-country') ?? 'US'
+  const defaultCurrency = getDefaultCurrency(country)
+  const siteStats       = await getSiteStats()
+  const locale          = await getLocale()
+  const messages        = await getMessages()
+  const dir             = (rtlLocales as string[]).includes(locale) ? 'rtl' : 'ltr'
+
+  // Map locale codes to BCP 47 for OpenGraph (e.g. fr → fr_FR)
+  const OG_LOCALES: Record<string, string> = {
+    en: 'en_US', fr: 'fr_FR', es: 'es_ES', de: 'de_DE', it: 'it_IT',
+    pt: 'pt_BR', ar: 'ar_SA', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR',
+    ru: 'ru_RU', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', vi: 'vi_VN',
+    id: 'id_ID', hi: 'hi_IN', sv: 'sv_SE', da: 'da_DK', nb: 'nb_NO',
+  }
+  const ogLocale = OG_LOCALES[locale] ?? 'en_US'
+
+  return (
+    <html lang={locale} dir={dir}>
+      <head>
+        {/* Consent Mode v2 — MUST be first, before any tracking script */}
+        <script dangerouslySetInnerHTML={{ __html: consentInitScript }} />
+
+        {/* Preconnects for Google services */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+
+        {/* GTM noscript fallback — rendered in body via GTMLoader */}
+        {GTM_ID && (
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          />
+        )}
+
+        {/* Schema.org structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
+        {/* Dynamic OG locale per language */}
+        <meta property="og:locale" content={ogLocale} />
+        {/* Source maps disabled in production via next.config */}
+        <meta name="robots" content="index, follow, noai, noimageai" />
+      </head>
+      <body>
+        {/* GTM noscript iframe */}
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            />
+          </noscript>
+        )}
+
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+        <CurrencyProvider defaultCurrency={defaultCurrency}>
+          <SmoothScroll>
+            <Cursor />
+            <Nav />
+            <main id="main-content">{children}</main>
+            <Footer />
+            <StickyBar courseCount={siteStats.courseCount} monthlyPrice={siteStats.monthlyPrice} />
+            <CookieBanner />
+            {/* GTM + attribution init (client-side, after consent) */}
+            <GTMLoader gtmId={GTM_ID} />
+            {/* Visitor ID init + consent-gated pixel loader */}
+            <TrackingProvider />
+          </SmoothScroll>
+        </CurrencyProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  )
+}
