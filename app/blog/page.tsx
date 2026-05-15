@@ -4,6 +4,7 @@ import Image from 'next/image'
 import RevealSection from '@/components/RevealSection'
 import { getBlogList, getBlogCategories } from '@/lib/lms'
 import type { BlogPost } from '@/lib/lms'
+import { getPosts, stripHtml } from '@/lib/wordpress'
 
 export const metadata: Metadata = {
   title: 'Blog — Strategies & Business Insights',
@@ -37,10 +38,34 @@ interface PageProps {
 export default async function BlogPage({ searchParams }: PageProps) {
   const { cat } = await searchParams
 
-  const [posts, categories] = await Promise.all([
+  const [supabasePosts, categories] = await Promise.all([
     getBlogList(1, 20, cat || undefined).catch(() => []),
     getBlogCategories().catch(() => []),
   ])
+
+  // Fall back to live WordPress API when Supabase blog_posts table is empty
+  let posts: BlogPost[] = supabasePosts
+  if (posts.length === 0 && !cat) {
+    const wpPosts = await getPosts(1, 20).catch(() => [])
+    posts = wpPosts.map(wp => ({
+      id:           String(wp.id),
+      slug:         wp.slug,
+      title:        stripHtml(wp.title.rendered),
+      excerpt:      stripHtml(wp.excerpt.rendered) || null,
+      content:      '',
+      thumbnail_url: wp._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null,
+      published_at: wp.date,
+      wp_id:        wp.id,
+      category_id:  null,
+      author_name:  'Marcus Vance',
+      is_published: true,
+      created_at:   wp.date,
+      updated_at:   wp.date,
+      category: (wp._embedded?.['wp:term']?.[0]?.[0])
+        ? { id: String(wp._embedded['wp:term'][0][0].id), slug: wp._embedded['wp:term'][0][0].slug, name: wp._embedded['wp:term'][0][0].name, description: null }
+        : undefined,
+    }))
+  }
 
   return (
     <>

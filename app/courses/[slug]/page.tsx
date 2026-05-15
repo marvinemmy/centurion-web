@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
-import { getCourseBySlug, getCourseList, getUserProgress } from '@/lib/lms'
+import { getCourseBySlug, getUserProgress } from '@/lib/lms'
 import { buildMeta } from '@/lib/seo/metadata'
 import { courseSchema, breadcrumbSchema } from '@/lib/seo/structuredData'
 import type { CourseSection, Lesson } from '@/lib/lms'
@@ -153,7 +153,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                         <div className="sec-header">
                           <span className="sec-num cat-num">{String(si + 1).padStart(2, '0')}</span>
                           <div className="sec-info">
-                            <h3 className="sec-title">{sec.title}</h3>
+                            <h3 className="sec-title">{sec.title || `Section ${si + 1}`}</h3>
                             {sec.description && <p className="sec-desc">{sec.description}</p>}
                           </div>
                           <span className="sec-count cat-num">{sec.lessons?.length ?? 0} lessons</span>

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import RevealSection from '@/components/RevealSection'
 import FormationsClient from '../formations/FormationsClient'
 import { getCourseList } from '@/lib/lms'
+import { getCourses, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,20 +25,33 @@ const CATS = [
 ]
 
 export default async function CoursesPage() {
-  const [courses, t] = await Promise.all([
+  const [supabaseCourses, wpCourses, t] = await Promise.all([
     getCourseList().catch(() => []),
+    getCourses(200).catch(() => []),
     getTranslations('formations'),
   ])
 
-  const coursesWithCat = courses.map(c => ({
-    ...c,
-    cat: c.category,
-    imgUrl: `/images/cat-${c.category}.jpg`,
-    excerptText: (c.excerpt ?? '').slice(0, 110),
-  }))
+  // Prefer Supabase courses (migrated + structured); fall back to live WordPress if empty
+  const coursesWithCat = supabaseCourses.length > 0
+    ? supabaseCourses.map(c => ({
+        id: c.id,
+        slug: c.slug,
+        title: c.title,
+        cat: c.category,
+        imgUrl: c.thumbnail_url ?? null,
+        excerptText: (c.excerpt ?? '').slice(0, 110),
+      }))
+    : wpCourses.map(c => ({
+        id: String(c.id),
+        slug: c.slug,
+        title: stripHtml(c.title.rendered),
+        cat: categorizeCourseName(c.title.rendered),
+        imgUrl: c._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null,
+        excerptText: stripHtml(c.excerpt.rendered).slice(0, 110),
+      }))
 
-  const counts: Record<string, number> = { all: courses.length }
-  courses.forEach(c => { counts[c.category] = (counts[c.category] || 0) + 1 })
+  const counts: Record<string, number> = { all: coursesWithCat.length }
+  coursesWithCat.forEach(c => { counts[c.cat] = (counts[c.cat] || 0) + 1 })
 
   return (
     <>
@@ -46,7 +60,7 @@ export default async function CoursesPage() {
           <RevealSection>
             <span className="eyebrow">{t('heroLabel')}</span>
             <h1>
-              <span className="grad-text">{courses.length}</span> {t('heroTitle')}<br />
+              <span className="grad-text">{coursesWithCat.length}</span> {t('heroTitle')}<br />
               <em>{t('heroTitleEm')}</em>
             </h1>
             <p>{t('heroSub')}</p>
