@@ -6,6 +6,8 @@ import { getSiteStats } from '@/lib/site-stats'
 import RevealSection from '@/components/RevealSection'
 import PodcastsGrid from '@/components/PodcastsGrid'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const series = await getAllPodcastSeries()
   const count = series.reduce((acc, s) => acc + s.episode_count, 0)

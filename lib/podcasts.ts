@@ -1,5 +1,4 @@
 import { createClient } from '@supabase/supabase-js'
-import { unstable_cache } from 'next/cache'
 
 function getClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
@@ -31,70 +30,58 @@ export interface PodcastSeries {
   episodes: Podcast[]
 }
 
-export const getAllPodcastSeries = unstable_cache(
-  async (): Promise<PodcastSeries[]> => {
-    const supabase = getClient()
-    const { data, error } = await supabase
-      .from('podcasts')
-      .select('*')
-      .order('series_title', { ascending: true })
-      .order('episode_number', { ascending: true })
+export async function getAllPodcastSeries(): Promise<PodcastSeries[]> {
+  const supabase = getClient()
+  const { data, error } = await supabase
+    .from('podcasts')
+    .select('*')
+    .order('series_title', { ascending: true })
+    .order('episode_number', { ascending: true })
 
-    if (error || !data) return []
+  if (error || !data) return []
 
-    const map = new Map<string, PodcastSeries>()
-    for (const ep of data as Podcast[]) {
-      if (!map.has(ep.series_title)) {
-        const slugPrefix = ep.slug.replace(/-ep\d+$/, '')
-        map.set(ep.series_title, {
-          series_title: ep.series_title,
-          slug_prefix: slugPrefix,
-          artwork_url: ep.artwork_url,
-          category: ep.category,
-          episode_count: 0,
-          episodes: [],
-        })
-      }
-      const series = map.get(ep.series_title)!
-      series.episodes.push(ep)
-      series.episode_count++
+  const map = new Map<string, PodcastSeries>()
+  for (const ep of data as Podcast[]) {
+    if (!map.has(ep.series_title)) {
+      const slugPrefix = ep.slug.replace(/-ep\d+$/, '')
+      map.set(ep.series_title, {
+        series_title: ep.series_title,
+        slug_prefix: slugPrefix,
+        artwork_url: ep.artwork_url,
+        category: ep.category,
+        episode_count: 0,
+        episodes: [],
+      })
     }
+    const series = map.get(ep.series_title)!
+    series.episodes.push(ep)
+    series.episode_count++
+  }
 
-    return Array.from(map.values())
-  },
-  ['podcasts-series'],
-  { revalidate: 3600, tags: ['podcasts'] }
-)
+  return Array.from(map.values())
+}
 
-export const getPodcastEpisode = unstable_cache(
-  async (slug: string): Promise<Podcast | null> => {
-    const supabase = getClient()
-    const { data, error } = await supabase
-      .from('podcasts')
-      .select('*')
-      .eq('slug', slug)
-      .single()
-    if (error || !data) return null
-    return data as Podcast
-  },
-  ['podcast-episode'],
-  { revalidate: 3600, tags: ['podcasts'] }
-)
+export async function getPodcastEpisode(slug: string): Promise<Podcast | null> {
+  const supabase = getClient()
+  const { data, error } = await supabase
+    .from('podcasts')
+    .select('*')
+    .eq('slug', slug)
+    .single()
+  if (error || !data) return null
+  return data as Podcast
+}
 
-export const getSeriesEpisodes = unstable_cache(
-  async (seriesTitle: string): Promise<Podcast[]> => {
-    const supabase = getClient()
-    const { data, error } = await supabase
-      .from('podcasts')
-      .select('*')
-      .eq('series_title', seriesTitle)
-      .order('episode_number', { ascending: true })
-    if (error || !data) return []
-    return data as Podcast[]
-  },
-  ['podcast-series-episodes'],
-  { revalidate: 3600, tags: ['podcasts'] }
-)
+export async function getSeriesEpisodes(seriesTitle: string): Promise<Podcast[]> {
+  const supabase = getClient()
+  const { data, error } = await supabase
+    .from('podcasts')
+    .select('*')
+    .eq('series_title', seriesTitle)
+    .order('episode_number', { ascending: true })
+  if (error || !data) return []
+  return data as Podcast[]
+}
 
 export function formatDuration(sec: number | null): string {
   if (!sec) return ''
