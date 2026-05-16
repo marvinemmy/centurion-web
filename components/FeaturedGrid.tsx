@@ -116,7 +116,7 @@ function CourseCard({
           </div>
         )}
         {/* gradient overlay */}
-        <div className="fg-img-bg" style={course.imgUrl && !imgErr ? {} : { background: 'none' }} />
+        <div className="fg-img-bg" style={course.imgUrl && !imgErr ? { background: 'none' } : {}} />
         <div className="fg-img-overlay" />
 
         {/* Index label on image */}
