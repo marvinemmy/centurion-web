@@ -147,7 +147,25 @@
         "heroSub": "The most frequently asked questions about our courses, our method, and our guarantees.",
         "otherQ": "Have more questions?",
         "teamReply": "Our team responds within 24 business hours.",
-        "contactCta": "Contact support →"
+        "contactCta": "Contact support →",
+        "cat1": "Courses & Access",
+        "cat2": "Payment & Pricing",
+        "cat3": "Guarantees",
+        "cat4": "Results",
+        "items": [
+            { "cat": 1, "q": "How do I access courses after purchase?", "a": "As soon as your order is confirmed, you receive an email with your login credentials. You can start immediately from any device — computer, tablet, or mobile." },
+            { "cat": 1, "q": "Is lifetime access really included?", "a": "Yes, absolutely. Once you purchase, you have lifetime access to the course and all future updates at no extra cost." },
+            { "cat": 1, "q": "Are courses updated regularly?", "a": "Yes. Digital marketing evolves constantly. Our courses are updated at least twice a year to stay aligned with the latest strategies that work." },
+            { "cat": 1, "q": "Can I access courses from multiple devices?", "a": "Yes, your access is personal but multi-device. You can log in from your computer, tablet, and smartphone simultaneously." },
+            { "cat": 2, "q": "What payment methods do you accept?", "a": "Credit card (Visa, Mastercard, Amex), Apple Pay, Google Pay. All transactions are SSL secured via Stripe." },
+            { "cat": 2, "q": "Are there hidden fees?", "a": "None. The displayed price is the final price. No subscription, no monthly fees, no surprises." },
+            { "cat": 2, "q": "Is installment payment available?", "a": "The monthly plan lets you spread the cost over time. You can cancel anytime — no penalty, no questions." },
+            { "cat": 3, "q": "What is your refund policy?", "a": "We offer an unconditional 30-day money-back guarantee on the Lifetime plan. If you are not satisfied within 30 days, you are fully refunded, no questions asked." },
+            { "cat": 3, "q": "Does the guarantee apply to all plans?", "a": "The 30-day guarantee applies to the Lifetime plan. The monthly subscription has no refund guarantee — you can cancel anytime instead." },
+            { "cat": 4, "q": "How quickly can I see results?", "a": "73% of our students report their first measurable results within the first 90 days. This depends on application and time invested." },
+            { "cat": 4, "q": "Do these courses work if I start from zero?", "a": "Absolutely. Many of our best testimonials come from students who started with no experience or audience. Every course starts from the basics." },
+            { "cat": 4, "q": "Is there support if I have questions?", "a": "Yes, every plan includes access to our support team. A human agent reviews every ticket and escalates complex issues within 24h." }
+        ]
     },
     "contact": {
         "heroLabel": "CONTACT",
@@ -161,7 +179,13 @@
         "send": "Send message →",
         "sending": "Sending...",
         "successTitle": "Message sent!",
-        "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses."
+        "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses.",
+        "info1Title": "Self-serve first",
+        "info1Desc": "Most issues — refunds, billing, access — resolve in under 60 seconds using the knowledge base. No wait.",
+        "info2Title": "AI response",
+        "info2Desc": "If you open a ticket, Marcus AI reviews it within minutes and provides a personalised answer.",
+        "info3Title": "Human follow-up",
+        "info3Desc": "A human agent reviews every open ticket. Complex issues are escalated within 24h."
     },
     "newsletter": {
         "eyebrow": "WEEKLY INSIGHTS — NEWSLETTER",
@@ -198,10 +222,53 @@
         "faqQ3": "Are future courses included?",
         "faqA3": "All future courses are included in the Lifetime plan. Monthly subscribers also get access while their subscription is active.",
         "faqQ4": "What payment methods are accepted?",
-        "faqA4": "Credit card via Stripe, and cryptocurrency via Coinbase Commerce.",
+        "faqA4": "Credit card (Visa, Mastercard, Amex), Apple Pay, and Google Pay via Stripe.",
         "stillQuestions": "Still have questions?",
         "contactCta": "Contact support →",
         "valueBar": "LIFETIME VS MONTHLY",
         "valueNote": "Lifetime pays off after {n} months"
+    },
+    "results": {
+        "heroLabel": "RESULTS — TESTIMONIALS",
+        "heroTitle": "lives",
+        "heroTitleSuffix": "transformed.",
+        "heroSub": "Measurable results. Entrepreneurs who succeed. Not marketing — reality.",
+        "statStudents": "Active students",
+        "statSatisfaction": "Satisfaction",
+        "statRating": "Avg rating",
+        "statResults": "Results in <90 days",
+        "filterAll": "All",
+        "filterMarketing": "Marketing",
+        "filterFunnels": "Funnels",
+        "filterBusiness": "Business",
+        "filterContent": "Content",
+        "filterMindset": "Mindset",
+        "yourStory": "Your success story starts here.",
+        "yourStorySub": "Join 12,400+ entrepreneurs who chose to build.",
+        "ctaPrimary": "Get access →",
+        "ctaSecondary": "See pricing"
+    },
+    "about": {
+        "heroLabel": "ABOUT — MARCUS VANCE",
+        "heroTitle": "The",
+        "heroTitleEm": "Method.",
+        "heroSub": "A framework built on 15 years of digital marketing, tested on 12,400+ entrepreneurs.",
+        "missionLabel": "MISSION",
+        "missionTitle": "Knowledge that generates income.",
+        "missionBody": "Most business education teaches theory. We teach systems — tested frameworks that generate real, measurable revenue. Every course is built from field experience, not academic research."
+    },
+    "podcast": {
+        "heroLabel": "PODCAST — MARCUS VANCE",
+        "heroTitle": "Business",
+        "heroTitleEm": "intelligence.",
+        "heroSub": "Weekly conversations on marketing, mindset, and building a profitable online business.",
+        "listenOn": "LISTEN ON",
+        "latestEpisode": "Latest episode",
+        "allEpisodes": "All episodes →",
+        "minutes": "min",
+        "episode": "EP.",
+        "save": "Save",
+        "saved": "Saved",
+        "noEpisodes": "No episodes yet — check back soon."
     }
 }

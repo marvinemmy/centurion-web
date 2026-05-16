@@ -2,82 +2,59 @@ import { NextResponse } from 'next/server'
 import { z, ZodError } from 'zod'
 import Stripe from 'stripe'
 import { getStripe, PLANS, type PlanKey } from '@/lib/stripe'
-import { createClient } from '@/lib/supabase/server'
 
 const schema = z.object({
   plan: z.enum(['monthly', 'lifetime']),
-  currency: z.string().default('USD'),
+  email: z.string().email('Please enter a valid email address'),
 })
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json()
-    const { plan, currency } = schema.parse(body)
-    const planConfig = PLANS[plan as PlanKey]
+    const { plan, email } = schema.parse(await request.json())
+    const stripe = getStripe()
 
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    // Find or create Stripe customer by email
+    const existing = await stripe.customers.list({ email, limit: 1 })
+    const customer = existing.data[0] ?? await stripe.customers.create({ email, metadata: { plan } })
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || new URL(request.url).origin
-
-    let stripeCustomerId: string | undefined
-
-    if (user) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('stripe_customer_id, email')
-        .eq('id', user.id)
-        .single()
-
-      if (profile?.stripe_customer_id) {
-        stripeCustomerId = profile.stripe_customer_id
-      } else {
-        const customer = await getStripe().customers.create({
-          email: user.email ?? undefined,
-          metadata: { user_id: user.id },
-        })
-        stripeCustomerId = customer.id
-        await supabase.from('profiles')
-          .update({ stripe_customer_id: customer.id })
-          .eq('id', user.id)
-      }
+    if (plan === 'lifetime') {
+      const pi = await stripe.paymentIntents.create({
+        amount: PLANS.lifetime.price * 100,
+        currency: 'usd',
+        customer: customer.id,
+        metadata: { plan, email },
+        automatic_payment_methods: { enabled: true },
+      })
+      return NextResponse.json({ clientSecret: pi.client_secret })
     }
 
-    const isRecurring = PLANS[plan as PlanKey].recurring
-    const session = await getStripe().checkout.sessions.create({
-      mode: isRecurring ? 'subscription' : 'payment',
-      customer: stripeCustomerId,
-      line_items: [{
-        price: planConfig.priceId,
-        quantity: 1,
-      }],
-      success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${baseUrl}/pricing`,
-      metadata: {
-        plan,
-        user_id: user?.id || '',
-      },
-      ...(isRecurring ? {
-        subscription_data: { metadata: { plan, user_id: user?.id || '' } },
-      } : {
-        payment_intent_data: { metadata: { plan, user_id: user?.id || '' } },
-      }),
+    // Monthly — resolve price ID (auto-convert product ID if misconfigured)
+    let monthlyPriceId = PLANS.monthly.priceId
+    if (monthlyPriceId.startsWith('prod_')) {
+      const product = await stripe.products.retrieve(monthlyPriceId, { expand: ['default_price'] })
+      const defaultPrice = product.default_price as Stripe.Price | null
+      if (!defaultPrice?.id) throw new Error('Product has no default price configured in Stripe')
+      monthlyPriceId = defaultPrice.id
+    }
+
+    const sub = await stripe.subscriptions.create({
+      customer: customer.id,
+      items: [{ price: monthlyPriceId }],
+      payment_behavior: 'default_incomplete',
+      payment_settings: { save_default_payment_method: 'on_subscription' },
+      expand: ['latest_invoice.payment_intent'],
+      metadata: { plan, email },
     })
+    const invoice = sub.latest_invoice as Stripe.Invoice & { payment_intent: Stripe.PaymentIntent | null }
+    const pi = invoice.payment_intent
+    if (!pi?.client_secret) throw new Error('No payment intent on invoice')
+    return NextResponse.json({ clientSecret: pi.client_secret })
 
-    return NextResponse.json({ url: session.url })
   } catch (err) {
-    if (err instanceof ZodError) {
-      return NextResponse.json({ error: 'Invalid request data' }, { status: 400 })
-    }
-    if (err instanceof Stripe.errors.StripeError) {
-      console.error('Stripe error:', err.type, err.message)
-      return NextResponse.json({ error: err.message }, { status: 502 })
-    }
-    if (err instanceof Error && err.message.includes('not set')) {
-      console.error('Stripe config error:', err.message)
-      return NextResponse.json({ error: 'Payment service unavailable. Please contact support.' }, { status: 503 })
-    }
+    if (err instanceof ZodError) return NextResponse.json({ error: err.issues[0]?.message ?? 'Invalid data' }, { status: 400 })
+    if (err instanceof Stripe.errors.StripeError) return NextResponse.json({ error: err.message }, { status: 502 })
+    if (err instanceof Error && err.message.includes('not set')) return NextResponse.json({ error: 'Payment service unavailable. Contact support.' }, { status: 503 })
     console.error('Checkout error:', err)
-    return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to initialise payment. Please try again.' }, { status: 500 })
   }
 }

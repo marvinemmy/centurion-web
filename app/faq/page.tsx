@@ -1,60 +1,46 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 import RevealSection from '@/components/RevealSection'
 import FaqAccordion from './FaqAccordion'
 
-export const metadata: Metadata = {
-  title: 'FAQ — Frequently asked questions',
-  description: 'All your questions about Marcus Vance courses, access, guarantees, and results.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('faq')
+  return {
+    title: 'FAQ — Marcus Vance',
+    description: t('heroSub'),
+  }
 }
 
-const FAQS = [
-  {
-    cat: 'Courses & Access',
-    items: [
-      { q: 'How do I access courses after purchase?', a: 'As soon as your order is confirmed, you receive an email with your login credentials. You can start immediately from any device — computer, tablet, or mobile.' },
-      { q: 'Is lifetime access really included?', a: 'Yes, absolutely. Once you purchase, you have lifetime access to the course and all future updates at no extra cost.' },
-      { q: 'Are courses updated regularly?', a: 'Yes. Digital marketing evolves constantly. Our courses are updated at least twice a year to stay aligned with the latest strategies that work.' },
-      { q: 'Can I access courses from multiple devices?', a: 'Yes, your access is personal but multi-device. You can log in from your computer, tablet, and smartphone simultaneously.' },
-    ]
-  },
-  {
-    cat: 'Payment & Pricing',
-    items: [
-      { q: 'What payment methods do you accept?', a: 'Credit card (Visa, Mastercard, Amex), PayPal, and 3–4 installment payment on select offers. All transactions are SSL secured.' },
-      { q: 'Are there hidden fees?', a: 'None. The displayed price is the final price. No subscription, no monthly fees, no surprises.' },
-      { q: 'Is installment payment available?', a: 'Yes, depending on the offer and amount, 3-installment payment with no fees is available. Details are shown on each course page.' },
-    ]
-  },
-  {
-    cat: 'Guarantees',
-    items: [
-      { q: 'What is your refund policy?', a: 'We offer an unconditional 30-day money-back guarantee. If you are not satisfied within 30 days of purchase, you are fully refunded, no questions asked.' },
-      { q: 'Does the guarantee apply to all courses?', a: 'Yes, all individual courses benefit from the 30-day guarantee. Bundles may have specific conditions noted on their page.' },
-    ]
-  },
-  {
-    cat: 'Results',
-    items: [
-      { q: 'How quickly can I see results?', a: '73% of our students report their first measurable results within the first 90 days. This of course depends on application and time invested.' },
-      { q: 'Do these courses work if I start from zero?', a: 'Absolutely. Many of our best testimonials come from students who started with no experience or audience. Every course starts from the basics and builds up progressively.' },
-      { q: 'Is there support if I have questions?', a: 'Yes, every course includes access to our private community where you can ask questions, interact with other students, and receive feedback. A support team is also available by email.' },
-    ]
-  },
-]
+export default async function FaqPage() {
+  const t = await getTranslations('faq')
 
-export default function FaqPage() {
+  type FaqItem = { q: string; a: string }
+  type FaqCategory = { cat: string; items: FaqItem[] }
+
+  const rawItems = t.raw('items') as { cat: number; q: string; a: string }[]
+  const cats: Record<number, string> = { 1: t('cat1'), 2: t('cat2'), 3: t('cat3'), 4: t('cat4') }
+
+  const faqsByCat = new Map<string, FaqItem[]>()
+  for (const item of rawItems) {
+    const label = cats[item.cat] ?? cats[1]
+    if (!faqsByCat.has(label)) faqsByCat.set(label, [])
+    faqsByCat.get(label)!.push({ q: item.q, a: item.a })
+  }
+
+  const FAQS: FaqCategory[] = Array.from(faqsByCat.entries()).map(([cat, items]) => ({ cat, items }))
+
   return (
     <>
       <section className="page-hero faq-hero">
         <div className="container">
           <RevealSection>
-            <span className="eyebrow">FAQ — SUPPORT</span>
+            <span className="eyebrow">{t('heroLabel')}</span>
             <h1>
-              All your<br />
-              <em className="grad-text">answers.</em>
+              {t('heroTitle')}<br />
+              <em className="grad-text">{t('heroTitleEm')}</em>
             </h1>
-            <p>The most frequently asked questions about our courses, our method, and our guarantees.</p>
+            <p>{t('heroSub')}</p>
           </RevealSection>
         </div>
       </section>
@@ -66,10 +52,10 @@ export default function FaqPage() {
           <RevealSection>
             <div className="faq-cta glass-card">
               <div>
-                <h3>Still have questions?</h3>
-                <p>Our team responds within 24 business hours.</p>
+                <h3>{t('otherQ')}</h3>
+                <p>{t('teamReply')}</p>
               </div>
-              <Link href="/contact" className="btn-gold">Contact support →</Link>
+              <Link href="/contact" className="btn-gold">{t('contactCta')}</Link>
             </div>
           </RevealSection>
         </div>

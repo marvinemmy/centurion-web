@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Script from 'next/script'
 import { headers } from "next/headers"
 import { getLocale, getMessages } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
@@ -54,6 +55,9 @@ export const metadata: Metadata = {
 
 const jsonLd = orgAndWebsite()
 
+const GADS_ID = 'AW-17344143222'
+const GA4_ID  = 'G-6GH8EPE9MX'
+
 // Inline Consent Mode v2 init — runs BEFORE any GTM/analytics script
 // All defaults denied until user consents
 const consentInitScript = `
@@ -100,6 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Preconnects for Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net" />
 
         {/* Google Fonts — preconnect first, then non-blocking stylesheet */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -126,7 +131,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Dynamic OG locale per language */}
         <meta property="og:locale" content={ogLocale} />
         {/* Source maps disabled in production via next.config */}
-        <meta name="robots" content="index, follow, noai, noimageai" />
       </head>
       <body>
         {/* GTM noscript iframe */}
@@ -140,6 +144,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             />
           </noscript>
         )}
+
+        {/* Google Ads — afterInteractive so Next.js handles injection correctly */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-tags-config" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');gtag('config','${GADS_ID}');`}
+        </Script>
 
         <NavigationProgress />
         <a href="#main-content" className="skip-link">Skip to content</a>

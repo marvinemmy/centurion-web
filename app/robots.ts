@@ -9,22 +9,24 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ['Googlebot', 'Bingbot', 'Slurp', 'DuckDuckBot'],
         allow:     '/',
-        disallow:  ['/api/', '/admin/', '/dashboard/', '/trap/', '/checkout/', '/login', '/register'],
+        disallow:  ['/api/', '/admin/', '/dashboard/', '/trap/', '/checkout/', '/login'],
       },
-      // AI content scrapers — blocked entirely
+      // AI-powered search engines — allow discovery (Perplexity, ChatGPT search, Google AI Overviews)
       {
-        userAgent: [
-          'GPTBot', 'ChatGPT-User', 'ClaudeBot', 'anthropic-ai',
-          'CCBot', 'Google-Extended', 'Omgilibot', 'Bytespider',
-          'PerplexityBot', 'YouBot', 'Diffbot', 'img2dataset',
-        ],
-        disallow: '/',
+        userAgent: ['GPTBot', 'ChatGPT-User', 'PerplexityBot', 'YouBot', 'Google-Extended'],
+        allow:     '/',
+        disallow:  ['/api/', '/admin/', '/dashboard/', '/trap/', '/checkout/'],
+      },
+      // Pure data scrapers / training crawlers — blocked
+      {
+        userAgent: ['CCBot', 'ClaudeBot', 'anthropic-ai', 'Omgilibot', 'Bytespider', 'Diffbot', 'img2dataset'],
+        disallow:  '/',
       },
       // All other crawlers — public pages only
       {
         userAgent: '*',
         allow:     '/',
-        disallow:  ['/api/', '/admin/', '/dashboard/', '/trap/', '/checkout/', '/login', '/register'],
+        disallow:  ['/api/', '/admin/', '/dashboard/', '/trap/', '/checkout/', '/login'],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

@@ -2,8 +2,100 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { loadStripe, type Appearance } from '@stripe/stripe-js'
+import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import { type PlanKey, PLANS } from '@/lib/stripe'
 import PriceDisplay from '@/components/PriceDisplay'
+
+const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
+  : null
+
+const appearance: Appearance = {
+  theme: 'night',
+  variables: {
+    colorPrimary: '#C4963A',
+    colorBackground: '#0f1014',
+    colorText: '#f2f2f2',
+    colorDanger: '#f87171',
+    borderRadius: '10px',
+    fontFamily: 'system-ui, -apple-system, sans-serif',
+    spacingUnit: '4px',
+  },
+  rules: {
+    '.Input': { borderColor: '#1e2026', backgroundColor: '#0a0c0f' },
+    '.Input:focus': { borderColor: 'rgba(196,150,58,.4)', boxShadow: '0 0 0 2px rgba(196,150,58,.08)' },
+    '.Label': { color: '#797d82', fontSize: '11px', letterSpacing: '.08em', textTransform: 'uppercase' },
+  },
+}
+
+// ── Inner payment form (must be inside <Elements>) ───────────────────────────
+
+interface PaymentFormProps {
+  plan: PlanKey
+  email: string
+  onBack: () => void
+}
+
+function PaymentForm({ plan, email, onBack }: PaymentFormProps) {
+  const stripe = useStripe()
+  const elements = useElements()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!stripe || !elements) return
+    setLoading(true)
+    setError(null)
+
+    const { error: stripeError } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {
+        return_url: `${window.location.origin}/checkout/success`,
+        receipt_email: email,
+      },
+    })
+
+    // Only reaches here on error — success redirects automatically
+    if (stripeError) {
+      setError(stripeError.message ?? 'Payment failed. Please try again.')
+      setLoading(false)
+    }
+  }
+
+  const label = plan === 'monthly' ? 'Subscribe — $47 / month' : 'Pay $597 — Lifetime Access'
+
+  return (
+    <form onSubmit={handleSubmit} className="co-payment-form">
+      <div className="co-email-row">
+        <span className="co-email-label">Paying as</span>
+        <span className="co-email-val">{email}</span>
+        <button type="button" className="co-email-change" onClick={onBack}>Change</button>
+      </div>
+
+      <PaymentElement options={{ layout: 'tabs' }} />
+
+      {error && <div className="co-error">{error}</div>}
+
+      <button type="submit" disabled={!stripe || loading} className="co-pay-btn">
+        {loading ? <span className="co-loading" /> : label}
+      </button>
+
+      <div className="co-secure">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ flexShrink: 0 }}>
+          <rect x="2" y="5" width="8" height="6" rx="1.5" stroke="#797d82" strokeWidth="1.1"/>
+          <path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="#797d82" strokeWidth="1.1"/>
+        </svg>
+        <span>Paiement 100% sécurisé via Stripe</span>
+        <Image src="/powered-by-stripe.svg" alt="Powered by Stripe" width={70} height={22} style={{ opacity: .65 }} />
+      </div>
+    </form>
+  )
+}
+
+// ── Main checkout component ───────────────────────────────────────────────────
 
 interface Props {
   plan: PlanKey
@@ -11,44 +103,47 @@ interface Props {
 }
 
 export default function CheckoutClient({ plan, planConfig }: Props) {
-  const [loading, setLoading] = useState<'stripe' | 'crypto' | null>(null)
-  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [stage, setStage] = useState<'email' | 'payment'>('email')
+  const [email, setEmail] = useState('')
+  const [clientSecret, setClientSecret] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  async function handleStripe() {
-    setLoading('stripe')
-    setErrorMsg(null)
+  async function handleEmailSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ plan, email }),
       })
-      const { url, error } = await res.json()
-      if (error) { setErrorMsg(error); setLoading(null); return }
-      window.location.href = url
+      const data = await res.json() as { clientSecret?: string; error?: string }
+      if (data.error) { setError(data.error); setLoading(false); return }
+      setClientSecret(data.clientSecret!)
+      setStage('payment')
     } catch {
-      setErrorMsg('Network error. Please try again.')
-      setLoading(null)
+      setError('Network error. Please try again.')
     }
+    setLoading(false)
   }
 
-  async function handleCrypto() {
-    setLoading('crypto')
-    setErrorMsg(null)
-    try {
-      const res = await fetch('/api/crypto-checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan }),
-      })
-      const { url, error } = await res.json()
-      if (error) { setErrorMsg(error); setLoading(null); return }
-      window.location.href = url
-    } catch {
-      setErrorMsg('Network error. Please try again.')
-      setLoading(null)
-    }
-  }
+  const monthlyFeatures = [
+    'All 1,000+ courses, unlimited access',
+    'New courses added regularly',
+    'Community access',
+    'Cancel anytime — no commitment',
+    'Instant activation',
+  ]
+  const lifetimeFeatures = [
+    'All 1,000+ courses, forever',
+    'All future courses included',
+    'Lifetime updates',
+    'Priority support + Elite community',
+    '30-day money-back guarantee',
+  ]
+  const features = plan === 'monthly' ? monthlyFeatures : lifetimeFeatures
 
   return (
     <>
@@ -57,8 +152,9 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
           <div className="checkout-bg-grad" />
         </div>
         <div className="checkout-panel">
-          <Link href="/pricing" className="back-link" style={{ marginBottom: 32 }}>← Back to pricing</Link>
+          <Link href="/pricing" className="back-link">← Back to pricing</Link>
 
+          {/* Plan summary card */}
           <div className="co-plan glass-card">
             <div className="co-plan-head">
               <span className="co-plan-name cat-num">{plan.toUpperCase()} PLAN</span>
@@ -66,68 +162,58 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
               <p className="co-plan-desc">{planConfig.description}</p>
             </div>
             <div className="co-plan-features">
-              {plan === 'monthly' && ['All 1,000+ courses, unlimited access', 'New courses added regularly', 'Community access', 'Cancel anytime — no commitment', 'Instant activation'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
-              {plan === 'lifetime' && ['All 1,000+ courses, forever', 'All future courses included', 'Lifetime updates', 'Priority support + Elite community', '30-day money-back guarantee'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
+              {features.map(f => (
+                <div key={f} className="co-feat"><span>✓</span>{f}</div>
+              ))}
             </div>
           </div>
 
+          {/* Payment area */}
           <div className="co-methods glass-card">
-            <h3 className="co-methods-title">Choose payment method</h3>
-            {errorMsg && (
-              <div className="co-error">{errorMsg}</div>
+            {stage === 'email' && (
+              <>
+                <h3 className="co-methods-title">Your email address</h3>
+                <p className="co-methods-sub">Used to create your account and send your access link.</p>
+                {error && <div className="co-error">{error}</div>}
+                <form onSubmit={handleEmailSubmit} className="co-email-form">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    required
+                    className="co-email-input"
+                    autoFocus
+                    autoComplete="email"
+                  />
+                  <button type="submit" disabled={loading} className="co-continue-btn">
+                    {loading ? <span className="co-loading" /> : 'Continue to payment →'}
+                  </button>
+                </form>
+              </>
             )}
 
-            <button
-              className="co-method-btn co-stripe"
-              onClick={handleStripe}
-              disabled={!!loading}
-            >
-              {loading === 'stripe' ? (
-                <span className="co-loading" />
-              ) : (
-                <>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <rect x="1" y="4" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.4"/>
-                    <path d="M1 8h18" stroke="currentColor" strokeWidth="1.4"/>
-                  </svg>
-                  <span>Pay with card</span>
-                  <span className="co-method-sub">Visa, Mastercard, Amex, Apple Pay</span>
-                </>
-              )}
-            </button>
+            {stage === 'payment' && clientSecret && stripePromise && (
+              <Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
+                <PaymentForm plan={plan} email={email} onBack={() => { setStage('email'); setClientSecret(null) }} />
+              </Elements>
+            )}
 
-            <div className="co-divider"><span>or</span></div>
-
-            <button
-              className="co-method-btn co-crypto"
-              onClick={handleCrypto}
-              disabled={!!loading}
-            >
-              {loading === 'crypto' ? (
-                <span className="co-loading" />
-              ) : (
-                <>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.4"/>
-                    <path d="M7 10h6M10 7v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-                  </svg>
-                  <span>Pay with crypto</span>
-                  <span className="co-method-sub">BTC, ETH, USDT, USDC and more</span>
-                </>
-              )}
-            </button>
+            {stage === 'payment' && !stripePromise && (
+              <div className="co-error">Payment service is not configured. Please contact support.</div>
+            )}
           </div>
 
           {plan === 'lifetime' && (
             <p className="co-guarantee">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{flexShrink:0}}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
                 <path d="M7 1L1 3.5v5c0 3.3 2.5 6.3 6 7 3.5-.7 6-3.7 6-7v-5L7 1z" stroke="var(--gold2)" strokeWidth="1.1" fill="rgba(196,150,58,0.06)"/>
               </svg>
               30-day money-back guarantee — lifetime plan only.
             </p>
           )}
           {plan === 'monthly' && (
-            <p className="co-guarantee" style={{color:'var(--dim)'}}>
+            <p className="co-guarantee" style={{ color: 'var(--dim)' }}>
               Monthly plan — cancel anytime from your dashboard.
             </p>
           )}
@@ -139,6 +225,7 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
         .checkout-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
         .checkout-bg-grad { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(196,150,58,0.07) 0%, transparent 60%); }
         .checkout-panel { position: relative; z-index: 1; width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; padding-top: 80px; }
+
         .co-plan { padding: 32px; }
         .co-plan-head { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
         .co-plan-name { letter-spacing: .12em; color: var(--gold2); margin-bottom: 8px; display: block; }
@@ -147,27 +234,56 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
         .co-plan-features { display: flex; flex-direction: column; gap: 10px; }
         .co-feat { display: flex; gap: 10px; font-size: 13px; color: var(--muted); align-items: center; }
         .co-feat span { color: var(--gold2); font-weight: 700; flex-shrink: 0; }
-        .co-methods { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
-        .co-methods-title { font-family: var(--H); font-size: 15px; font-weight: 800; margin: 0 0 4px; }
-        .co-method-btn {
-          display: flex; align-items: center; gap: 12px;
-          background: var(--glass); border: 1px solid var(--border);
-          border-radius: 10px; padding: 16px 20px;
-          cursor: pointer; transition: border-color .2s, background .2s;
-          color: var(--fg); text-align: left; width: 100%;
-          position: relative;
+
+        .co-methods { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+        .co-methods-title { font-family: var(--H); font-size: 15px; font-weight: 800; margin: 0; }
+        .co-methods-sub { font-size: 13px; color: var(--muted); margin: -4px 0 0; line-height: 1.5; }
+
+        /* Email stage */
+        .co-email-form { display: flex; flex-direction: column; gap: 10px; }
+        .co-email-input {
+          width: 100%; background: #0a0c0f; border: 1px solid #1e2026;
+          border-radius: 10px; padding: 14px 16px;
+          font-size: 15px; color: var(--fg); outline: none;
+          transition: border-color .2s, box-shadow .2s;
+          font-family: inherit;
         }
-        .co-method-btn:hover { border-color: rgba(196,150,58,.3); background: var(--glass2); }
-        .co-method-btn:disabled { opacity: .6; cursor: not-allowed; }
-        .co-stripe { }
-        .co-crypto { }
-        .co-method-btn span:not(.co-method-sub):not(.co-loading) { font-family: var(--H); font-size: 14px; font-weight: 700; }
-        .co-method-sub { font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap; }
-        .co-loading { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--gold2); border-radius: 50%; animation: spin .7s linear infinite; margin: 0 auto; }
+        .co-email-input::placeholder { color: var(--dim); }
+        .co-email-input:focus { border-color: rgba(196,150,58,.4); box-shadow: 0 0 0 2px rgba(196,150,58,.08); }
+        .co-continue-btn {
+          width: 100%; background: linear-gradient(135deg,#C4963A,#E8B84B); color: #000;
+          border: none; border-radius: 10px; padding: 16px;
+          font-family: var(--H); font-size: 15px; font-weight: 800;
+          cursor: pointer; transition: opacity .2s; letter-spacing: -.01em;
+          display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .co-continue-btn:hover { opacity: .9; }
+        .co-continue-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+        /* Payment stage */
+        .co-payment-form { display: flex; flex-direction: column; gap: 16px; }
+        .co-email-row { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 8px; }
+        .co-email-label { font-family: var(--MONO); font-size: 9px; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
+        .co-email-val { font-size: 13px; color: var(--fg); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .co-email-change { background: none; border: none; font-family: var(--MONO); font-size: 9px; letter-spacing: .1em; color: var(--gold2); cursor: pointer; text-transform: uppercase; padding: 0; }
+
+        .co-pay-btn {
+          width: 100%; background: linear-gradient(135deg,#C4963A,#E8B84B); color: #000;
+          border: none; border-radius: 10px; padding: 18px;
+          font-family: var(--H); font-size: 16px; font-weight: 800;
+          cursor: pointer; transition: opacity .2s; letter-spacing: -.01em;
+          display: flex; align-items: center; justify-content: center; min-height: 56px;
+        }
+        .co-pay-btn:hover { opacity: .9; }
+        .co-pay-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+        /* Secure badge */
+        .co-secure { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .co-secure span { font-family: var(--MONO); font-size: 9px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+
+        .co-loading { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(0,0,0,.3); border-top-color: #000; border-radius: 50%; animation: spin .7s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .co-divider { display: flex; align-items: center; gap: 12px; }
-        .co-divider::before, .co-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-        .co-divider span { font-family: var(--MONO); font-size: 9px; letter-spacing: .12em; color: var(--dim); }
+
         .co-error { font-size: 13px; color: #f87171; background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.2); border-radius: 8px; padding: 10px 14px; line-height: 1.4; }
         .co-guarantee { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); text-align: center; justify-content: center; }
         .back-link { display: inline-block; font-family: var(--MONO); font-size: 10px; letter-spacing: .12em; color: var(--muted); text-decoration: none; transition: color .2s; }

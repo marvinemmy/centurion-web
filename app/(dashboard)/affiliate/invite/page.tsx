@@ -145,12 +145,13 @@ function InvitePageInner() {
       setError('This email is already in the list.')
       return
     }
-    setContacts(prev => [...prev, { email: em, firstName: manualName.trim() || undefined, selected: false }])
+    const updated = [...contacts, { email: em, firstName: manualName.trim() || undefined, selected: true }]
+    setContacts(updated)
     setManualEmail('')
     setManualName('')
     setError('')
     setSource('manual')
-    setStage('contact-list')
+    setStage('confirm')
   }
 
   const toggleContact = useCallback((idx: number) => {

@@ -16,11 +16,14 @@ export default function CheckoutSuccess() {
           </div>
           <span className="eyebrow">PAYMENT CONFIRMED</span>
           <h1>Welcome to<br /><em className="grad-text">Marcus Vance.</em></h1>
-          <p>Your access has been activated. Start learning immediately — your courses are waiting for you.</p>
-          <div className="success-actions">
-            <Link href="/dashboard/courses" className="btn-gold">Go to courses →</Link>
-            <Link href="/dashboard" className="btn-text">View dashboard</Link>
-          </div>
+          <p>
+            Your payment was successful. We&apos;ve sent a <strong>magic link</strong> to your inbox —
+            click it to set your password and access your courses instantly.
+          </p>
+          <p className="success-hint">
+            Can&apos;t find it? Check your spam folder. Already have an account?{' '}
+            <Link href="/login" className="success-link">Sign in here →</Link>
+          </p>
         </div>
       </div>
       <style>{`
@@ -28,9 +31,10 @@ export default function CheckoutSuccess() {
         .success-card { max-width: 500px; width: 100%; padding: 60px 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
         .success-icon { width: 80px; height: 80px; border-radius: 50%; background: rgba(196,150,58,.06); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
         .success-card h1 { font-family: var(--H); font-size: clamp(32px,5vw,52px); font-weight: 900; letter-spacing: -.04em; line-height: .95; margin: 0; }
-        .success-card p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 360px; margin: 0; }
-        .success-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px; width: 100%; }
-        .success-actions .btn-gold { width: 100%; justify-content: center; font-size: 15px; }
+        .success-card p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 380px; margin: 0; }
+        .success-hint { font-size: 13px; }
+        .success-link { color: var(--gold2); text-decoration: none; font-weight: 600; }
+        .success-link:hover { text-decoration: underline; }
       `}</style>
     </>
   )

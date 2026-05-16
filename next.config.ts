@@ -58,8 +58,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/formations',       destination: '/courses',           permanent: true },
-      { source: '/formations/:path*', destination: '/courses/:path*',   permanent: true },
+      { source: '/formations',        destination: '/courses',          permanent: true },
+      { source: '/formations/:path*', destination: '/courses/:path*',  permanent: true },
+      { source: '/register',          destination: '/pricing',          permanent: true },
     ]
   },
 };

@@ -9,6 +9,7 @@ import { getCourseBySlug, getUserProgress } from '@/lib/lms'
 import { buildMeta } from '@/lib/seo/metadata'
 import { courseSchema, breadcrumbSchema } from '@/lib/seo/structuredData'
 import type { CourseSection, Lesson } from '@/lib/lms'
+import CourseFavoriteButton from '@/components/CourseFavoriteButton'
 
 const CAT_LABELS: Record<string, string> = {
   marketing: 'Digital Marketing', funnels: 'Funnels & Conversion',
@@ -44,9 +45,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   let userPlan = 'free'
   let completedLessons = new Set<string>()
 
+  let isFavorited = false
   if (user) {
-    const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single()
-    userPlan = profile?.plan ?? 'free'
+    const [profileRes, favRes] = await Promise.all([
+      supabase.from('profiles').select('plan').eq('id', user.id).single(),
+      supabase.from('course_favorites').select('id').eq('user_id', user.id).eq('course_slug', slug).maybeSingle(),
+    ])
+    userPlan    = profileRes.data?.plan ?? 'free'
+    isFavorited = !!favRes.data
     if (hasAccess(userPlan)) {
       completedLessons = await getUserProgress(user.id, course.id)
     }
@@ -112,10 +118,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                     </>
                   ) : (
                     <>
-                      <Link href="/register" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>Get access →</Link>
+                      <Link href="/pricing" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>Get access →</Link>
                       <Link href="/pricing" className="btn-outline" style={{ fontSize: '14px', padding: '17px 36px' }}>See pricing</Link>
                     </>
                   )}
+                  {user && <CourseFavoriteButton slug={slug} initialFavorited={isFavorited} />}
                 </div>
               </div>
               <div className="ch-image">

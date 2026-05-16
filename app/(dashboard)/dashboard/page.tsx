@@ -9,34 +9,36 @@ export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const [profileRes, enrollRes, lessonProgressRes, ticketsRes] = await Promise.all([
+  const [profileRes, enrollRes, courseProgressRes, ticketsRes] = await Promise.all([
     supabase.from('profiles').select('full_name, plan').eq('id', user!.id).single(),
     supabase.from('enrollments').select('*').eq('user_id', user!.id),
-    supabase.from('lesson_progress').select('lesson_id').eq('user_id', user!.id),
+    supabase.from('course_progress').select('course_slug, progress_percent').eq('user_id', user!.id),
     supabase.from('tickets').select('id, status').eq('user_id', user!.id),
   ])
 
   const profile = profileRes.data
   const enrollments = enrollRes.data || []
-  const lessonsCompleted = lessonProgressRes.data?.length || 0
-  const completedIds = new Set((lessonProgressRes.data || []).map((p: { lesson_id: string }) => p.lesson_id))
   const tickets = ticketsRes.data || []
   const openTickets = tickets.filter(t => t.status === 'open' || t.status === 'in_progress').length
 
-  // Compute per-course progress for the course cards
+  // Build progress map from course_progress table
   const progressMap = new Map<string, number>()
-  const slugs = enrollments.map((e: { course_slug: string }) => e.course_slug)
-  if (slugs.length > 0) {
-    const { data: coursesWithLessons } = await supabase
-      .from('courses')
-      .select('slug, course_sections(lessons(id))')
-      .in('slug', slugs)
-    for (const c of (coursesWithLessons || [])) {
-      const allLessons = ((c as any).course_sections || []).flatMap((s: any) => s.lessons || [])
-      const total = allLessons.length
-      const done = allLessons.filter((l: any) => completedIds.has(l.id)).length
-      progressMap.set((c as any).slug, total > 0 ? Math.round(done / total * 100) : 0)
-    }
+  for (const p of (courseProgressRes.data || [])) {
+    progressMap.set(p.course_slug, p.progress_percent ?? 0)
+  }
+  const lessonsCompleted = (courseProgressRes.data || []).filter(p => (p.progress_percent ?? 0) > 0).length
+
+  // Fetch titles from courses_cache for any enrollment missing course_title
+  const slugsMissingTitle = enrollments
+    .filter((e: { course_slug: string; course_title?: string }) => !e.course_title)
+    .map((e: { course_slug: string }) => e.course_slug)
+  const titleMap = new Map<string, string>()
+  if (slugsMissingTitle.length > 0) {
+    const { data: cached } = await supabase
+      .from('courses_cache')
+      .select('slug, title')
+      .in('slug', slugsMissingTitle)
+    for (const c of (cached || [])) titleMap.set(c.slug, c.title)
   }
 
   const name = profile?.full_name?.split(' ')[0] || 'there'
@@ -67,7 +69,7 @@ export default async function DashboardPage() {
       <div className="db-stats">
         {[
           { label: 'Enrolled courses',  value: enrollments.length,  sub: PLAN_FEATURES[plan] },
-          { label: 'Lessons completed', value: lessonsCompleted,    sub: 'Total lessons done' },
+          { label: 'Courses started',   value: lessonsCompleted,    sub: 'In-progress courses' },
           { label: 'Open tickets',      value: openTickets,        sub: 'Support requests' },
           { label: 'Current plan',      value: plan.toUpperCase(), sub: 'Active membership' },
         ].map((s, i) => (
@@ -95,14 +97,15 @@ export default async function DashboardPage() {
           <div className="db-course-grid">
             {enrollments.slice(0, 6).map((e: { course_slug: string; course_title?: string }) => {
               const pct = progressMap.get(e.course_slug) ?? 0
+              const title = e.course_title || titleMap.get(e.course_slug) || e.course_slug
               return (
                 <Link key={e.course_slug} href={`/courses/${e.course_slug}`} className="db-course-card glass-card">
                   <div className="db-cc-bar">
                     <div className="db-cc-progress" style={{ width: `${pct}%` }} />
                   </div>
                   <div className="db-cc-body">
-                    <div className="db-cc-title">{e.course_title || e.course_slug}</div>
-                    <div className="db-cc-pct cat-num">{pct}% complete</div>
+                    <div className="db-cc-title">{title}</div>
+                    <div className="db-cc-pct cat-num">{pct > 0 ? `${pct}% complete` : 'Not started'}</div>
                   </div>
                 </Link>
               )

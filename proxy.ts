@@ -97,7 +97,7 @@ export async function proxy(request: NextRequest) {
       loginUrl.searchParams.set('redirect', pathname)
       return NextResponse.redirect(loginUrl)
     }
-    if (user && (pathname === '/login' || pathname === '/register')) {
+    if (user && (pathname === '/login')) {
       return NextResponse.redirect(new URL('/dashboard', request.url))
     }
   }

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
-const HIDDEN_PATHS = ['/dashboard', '/checkout', '/login', '/register', '/forgot-password']
+const HIDDEN_PATHS = ['/dashboard', '/checkout', '/login', '/forgot-password']
 
 interface Props {
   courseCount?:  number

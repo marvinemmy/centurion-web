@@ -147,7 +147,25 @@
         "heroSub": "Les questions les plus fréquentes sur nos formations, notre méthode et nos garanties.",
         "otherQ": "Tu as d'autres questions ?",
         "teamReply": "Notre équipe répond dans les 24h ouvrées.",
-        "contactCta": "Contacter le support →"
+        "contactCta": "Contacter le support →",
+        "cat1": "Formations & Accès",
+        "cat2": "Paiement & Tarifs",
+        "cat3": "Garanties",
+        "cat4": "Résultats",
+        "items": [
+            { "cat": 1, "q": "Comment accéder aux formations après l'achat ?", "a": "Dès que ta commande est confirmée, tu reçois un email avec tes identifiants. Tu peux commencer immédiatement depuis n'importe quel appareil — ordinateur, tablette ou mobile." },
+            { "cat": 1, "q": "L'accès à vie est-il vraiment inclus ?", "a": "Oui, absolument. Une fois ton achat effectué, tu as un accès à vie à la formation et à toutes les mises à jour futures, sans frais supplémentaires." },
+            { "cat": 1, "q": "Les formations sont-elles mises à jour régulièrement ?", "a": "Oui. Le marketing digital évolue constamment. Nos formations sont mises à jour au moins deux fois par an pour rester en phase avec les stratégies qui fonctionnent." },
+            { "cat": 1, "q": "Puis-je accéder aux formations depuis plusieurs appareils ?", "a": "Oui, ton accès est personnel mais multi-appareils. Tu peux te connecter depuis ton ordinateur, ta tablette et ton smartphone simultanément." },
+            { "cat": 2, "q": "Quels moyens de paiement acceptez-vous ?", "a": "Carte bancaire (Visa, Mastercard, Amex), Apple Pay, Google Pay. Toutes les transactions sont sécurisées SSL via Stripe." },
+            { "cat": 2, "q": "Y a-t-il des frais cachés ?", "a": "Aucun. Le prix affiché est le prix final. Pas d'abonnement, pas de frais mensuels, pas de surprises." },
+            { "cat": 2, "q": "Le paiement en plusieurs fois est-il disponible ?", "a": "L'abonnement mensuel permet d'étaler le coût dans le temps. Tu peux résilier à tout moment — sans pénalité ni justification." },
+            { "cat": 3, "q": "Quelle est votre politique de remboursement ?", "a": "Nous offrons une garantie satisfait ou remboursé de 30 jours sur la formule À Vie. Si tu n'es pas satisfait dans les 30 jours, tu es intégralement remboursé, sans question." },
+            { "cat": 3, "q": "La garantie s'applique-t-elle à toutes les formules ?", "a": "La garantie 30 jours s'applique uniquement à la formule À Vie. L'abonnement mensuel n'inclut pas de garantie de remboursement — tu peux à la place résilier à tout moment." },
+            { "cat": 4, "q": "Combien de temps pour voir des résultats ?", "a": "73% de nos étudiants rapportent leurs premiers résultats mesurables dans les 90 premiers jours. Cela dépend bien sûr de l'application et du temps investi." },
+            { "cat": 4, "q": "Ces formations fonctionnent-elles si je pars de zéro ?", "a": "Absolument. Beaucoup de nos meilleurs témoignages viennent d'étudiants qui ont commencé sans expérience ni audience. Chaque formation part des bases." },
+            { "cat": 4, "q": "Y a-t-il un support si j'ai des questions ?", "a": "Oui, chaque formule inclut l'accès à notre équipe de support. Un agent humain examine chaque ticket et escalade les problèmes complexes sous 24h." }
+        ]
     },
     "contact": {
         "heroLabel": "CONTACT",
@@ -161,7 +179,13 @@
         "send": "Envoyer le message →",
         "sending": "Envoi en cours...",
         "successTitle": "Message envoyé !",
-        "successSub": "On reviendra vers toi dans les 24h. En attendant, explore nos formations."
+        "successSub": "On reviendra vers toi dans les 24h. En attendant, explore nos formations.",
+        "info1Title": "Résolution immédiate",
+        "info1Desc": "La plupart des problèmes — remboursements, facturation, accès — se règlent en moins de 60 secondes avec la base de connaissances. Sans attente.",
+        "info2Title": "Réponse IA",
+        "info2Desc": "Si tu ouvres un ticket, Marcus AI l'examine en quelques minutes et fournit une réponse personnalisée.",
+        "info3Title": "Suivi humain",
+        "info3Desc": "Un agent humain examine chaque ticket ouvert. Les problèmes complexes sont traités sous 24h."
     },
     "newsletter": {
         "eyebrow": "STRATÉGIES — NEWSLETTER",
@@ -198,10 +222,53 @@
         "faqQ3": "Les futurs cours sont-ils inclus ?",
         "faqA3": "Tous les futurs cours sont inclus dans la formule à vie. Les abonnés mensuels y ont également accès pendant la durée de leur abonnement.",
         "faqQ4": "Quels moyens de paiement sont acceptés ?",
-        "faqA4": "Carte bancaire via Stripe et cryptomonnaie via Coinbase Commerce.",
+        "faqA4": "Carte bancaire (Visa, Mastercard, Amex), Apple Pay et Google Pay via Stripe.",
         "stillQuestions": "Vous avez encore des questions ?",
         "contactCta": "Contacter le support →",
         "valueBar": "À VIE VS MENSUEL",
         "valueNote": "L'accès à vie est rentabilisé après {n} mois"
+    },
+    "results": {
+        "heroLabel": "RÉSULTATS — TÉMOIGNAGES",
+        "heroTitle": "vies",
+        "heroTitleSuffix": "transformées.",
+        "heroSub": "Des résultats mesurables. Des entrepreneurs qui réussissent. Pas du marketing — la réalité.",
+        "statStudents": "Étudiants actifs",
+        "statSatisfaction": "Satisfaction",
+        "statRating": "Note moyenne",
+        "statResults": "Résultats en <90 jours",
+        "filterAll": "Tous",
+        "filterMarketing": "Marketing",
+        "filterFunnels": "Funnels",
+        "filterBusiness": "Business",
+        "filterContent": "Contenu",
+        "filterMindset": "Mindset",
+        "yourStory": "Ton histoire à succès commence ici.",
+        "yourStorySub": "Rejoins 12 400+ entrepreneurs qui ont choisi de construire.",
+        "ctaPrimary": "Accéder aux formations →",
+        "ctaSecondary": "Voir les tarifs"
+    },
+    "about": {
+        "heroLabel": "À PROPOS — MARCUS VANCE",
+        "heroTitle": "La",
+        "heroTitleEm": "Méthode.",
+        "heroSub": "Un système construit sur 15 ans de marketing digital, testé sur 12 400+ entrepreneurs.",
+        "missionLabel": "MISSION",
+        "missionTitle": "La connaissance qui génère des revenus.",
+        "missionBody": "La plupart des formations enseignent la théorie. Nous enseignons des systèmes — des frameworks éprouvés qui génèrent des revenus réels et mesurables. Chaque cours est construit à partir de l'expérience terrain, pas de la recherche académique."
+    },
+    "podcast": {
+        "heroLabel": "PODCAST — MARCUS VANCE",
+        "heroTitle": "Intelligence",
+        "heroTitleEm": "business.",
+        "heroSub": "Des conversations hebdomadaires sur le marketing, le mindset et la construction d'un business en ligne rentable.",
+        "listenOn": "ÉCOUTER SUR",
+        "latestEpisode": "Dernier épisode",
+        "allEpisodes": "Tous les épisodes →",
+        "minutes": "min",
+        "episode": "ÉP.",
+        "save": "Sauvegarder",
+        "saved": "Sauvegardé",
+        "noEpisodes": "Aucun épisode pour le moment — revenez bientôt."
     }
 }

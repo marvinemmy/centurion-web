@@ -8,31 +8,34 @@ export default async function MyCourses() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const [enrollRes, profileRes, lessonProgressRes] = await Promise.all([
+  const [enrollRes, profileRes, courseProgressRes, favoritesRes] = await Promise.all([
     supabase.from('enrollments').select('*').eq('user_id', user!.id).order('created_at', { ascending: false }),
     supabase.from('profiles').select('plan').eq('id', user!.id).single(),
-    supabase.from('lesson_progress').select('lesson_id').eq('user_id', user!.id),
+    supabase.from('course_progress').select('course_slug, progress_percent, completed').eq('user_id', user!.id),
+    supabase.from('course_favorites').select('course_slug').eq('user_id', user!.id),
   ])
 
   const enrollments = enrollRes.data || []
   const plan = profileRes.data?.plan || 'free'
-  const completedIds = new Set((lessonProgressRes.data || []).map((p: { lesson_id: string }) => p.lesson_id))
+  const favorites = new Set((favoritesRes.data || []).map((f: { course_slug: string }) => f.course_slug))
 
-  // Compute progress per course from lesson_progress + lessons
+  // Progress from course_progress table
   const progressMap = new Map<string, { pct: number; done: boolean }>()
-  const slugs = enrollments.map((e: { course_slug: string }) => e.course_slug)
-  if (slugs.length > 0) {
-    const { data: coursesWithLessons } = await supabase
-      .from('courses')
-      .select('slug, course_sections(lessons(id))')
-      .in('slug', slugs)
-    for (const c of (coursesWithLessons || [])) {
-      const allLessons = ((c as any).course_sections || []).flatMap((s: any) => s.lessons || [])
-      const total = allLessons.length
-      const done = allLessons.filter((l: any) => completedIds.has(l.id)).length
-      const pct = total > 0 ? Math.round(done / total * 100) : 0
-      progressMap.set((c as any).slug, { pct, done: pct === 100 && total > 0 })
-    }
+  for (const p of (courseProgressRes.data || [])) {
+    progressMap.set(p.course_slug, { pct: p.progress_percent ?? 0, done: p.completed ?? false })
+  }
+
+  // Fetch titles from courses_cache for enrollments missing course_title
+  const slugsMissingTitle = enrollments
+    .filter((e: { course_slug: string; course_title?: string }) => !e.course_title)
+    .map((e: { course_slug: string }) => e.course_slug)
+  const titleMap = new Map<string, string>()
+  if (slugsMissingTitle.length > 0) {
+    const { data: cached } = await supabase
+      .from('courses_cache')
+      .select('slug, title')
+      .in('slug', slugsMissingTitle)
+    for (const c of (cached || [])) titleMap.set(c.slug, c.title)
   }
 
   return (
@@ -55,6 +58,41 @@ export default async function MyCourses() {
         </div>
       )}
 
+      {favorites.size > 0 && (
+        <div className="db-section" style={{ marginBottom: 40 }}>
+          <div className="db-section-head">
+            <h2>Saved courses</h2>
+            <span className="cat-num" style={{ fontSize: 11, color: 'var(--muted)' }}>{favorites.size} saved</span>
+          </div>
+          <div className="mc-grid">
+            {enrollments
+              .filter((e: { course_slug: string }) => favorites.has(e.course_slug))
+              .map((e: { course_slug: string; course_title?: string; created_at: string }) => {
+                const prog = progressMap.get(e.course_slug)
+                const pct = prog?.pct ?? 0
+                const done = prog?.done ?? false
+                const title = e.course_title || titleMap.get(e.course_slug) || e.course_slug
+                return (
+                  <Link key={e.course_slug} href={`/courses/${e.course_slug}`} className="mc-card glass-card mc-fav">
+                    <div className="mc-progress-bar"><div className="mc-progress-fill" style={{ width: `${pct}%` }} /></div>
+                    <div className="mc-body">
+                      <div className="mc-status">
+                        <span className={`mc-badge ${done ? 'done' : pct > 0 ? 'progress' : 'new'}`}>
+                          {done ? 'Completed' : pct > 0 ? 'In progress' : 'Not started'}
+                        </span>
+                        <span className="mc-fav-star">★</span>
+                      </div>
+                      <h3 className="mc-title">{title}</h3>
+                      <div className="mc-enrolled cat-num">{pct}% complete</div>
+                    </div>
+                    <div className="mc-footer"><span className="mc-cta cat-num">CONTINUE →</span></div>
+                  </Link>
+                )
+              })}
+          </div>
+        </div>
+      )}
+
       {enrollments.length === 0 ? (
         <div className="db-empty glass-card">
           <div className="db-empty-icon">▦</div>
@@ -63,33 +101,39 @@ export default async function MyCourses() {
           <Link href="/courses" className="btn-gold" style={{ fontSize: 14, marginTop: 8 }}>Explore courses →</Link>
         </div>
       ) : (
-        <div className="mc-grid">
-          {enrollments.map((e: { course_slug: string; course_title?: string; created_at: string }) => {
-            const prog = progressMap.get(e.course_slug)
-            const pct = prog?.pct ?? 0
-            const done = prog?.done ?? false
-            return (
-              <Link key={e.course_slug} href={`/courses/${e.course_slug}`} className="mc-card glass-card">
-                <div className="mc-progress-bar">
-                  <div className="mc-progress-fill" style={{ width: `${pct}%` }} />
-                </div>
-                <div className="mc-body">
-                  <div className="mc-status">
-                    <span className={`mc-badge ${done ? 'done' : pct > 0 ? 'progress' : 'new'}`}>
-                      {done ? 'Completed' : pct > 0 ? 'In progress' : 'Not started'}
-                    </span>
-                    <span className="mc-pct cat-num">{pct}%</span>
+        <>
+          <div className="db-section-head" style={{ marginBottom: 20 }}>
+            <h2>All courses</h2>
+          </div>
+          <div className="mc-grid">
+            {enrollments.map((e: { course_slug: string; course_title?: string; created_at: string }) => {
+              const prog = progressMap.get(e.course_slug)
+              const pct = prog?.pct ?? 0
+              const done = prog?.done ?? false
+              const title = e.course_title || titleMap.get(e.course_slug) || e.course_slug
+              return (
+                <Link key={e.course_slug} href={`/courses/${e.course_slug}`} className="mc-card glass-card">
+                  <div className="mc-progress-bar">
+                    <div className="mc-progress-fill" style={{ width: `${pct}%` }} />
                   </div>
-                  <h3 className="mc-title">{e.course_title || e.course_slug}</h3>
-                  <div className="mc-enrolled cat-num">Enrolled {new Date(e.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</div>
-                </div>
-                <div className="mc-footer">
-                  <span className="mc-cta cat-num">CONTINUE →</span>
-                </div>
-              </Link>
-            )
-          })}
-        </div>
+                  <div className="mc-body">
+                    <div className="mc-status">
+                      <span className={`mc-badge ${done ? 'done' : pct > 0 ? 'progress' : 'new'}`}>
+                        {done ? 'Completed' : pct > 0 ? 'In progress' : 'Not started'}
+                      </span>
+                      <span className="mc-pct cat-num">{pct}%</span>
+                    </div>
+                    <h3 className="mc-title">{title}</h3>
+                    <div className="mc-enrolled cat-num">Enrolled {new Date(e.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</div>
+                  </div>
+                  <div className="mc-footer">
+                    <span className="mc-cta cat-num">CONTINUE →</span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </>
       )}
 
       <style>{`
@@ -119,6 +163,11 @@ export default async function MyCourses() {
         .mc-enrolled { font-size: 10px; color: var(--dim); }
         .mc-footer { padding: 12px 20px; border-top: 1px solid var(--border); }
         .mc-cta { font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--gold2); }
+        .mc-fav { border-color: rgba(196,150,58,.2); }
+        .mc-fav-star { color: var(--gold2); font-size: 14px; }
+        .db-section { margin-top: 0; }
+        .db-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .db-section-head h2 { font-family: var(--H); font-size: 18px; font-weight: 800; margin: 0; }
         @media (max-width: 1100px) { .mc-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 640px) { .mc-grid { grid-template-columns: 1fr; } }
       `}</style>

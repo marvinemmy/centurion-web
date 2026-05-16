@@ -18,7 +18,7 @@ export default function LoginPage() {
       <LoginForm />
       <div className="auth-footer">
         <span>No account yet?</span>
-        <Link href="/register" className="auth-link">Create one →</Link>
+        <Link href="/pricing" className="auth-link">Get access →</Link>
       </div>
       <style>{`
         .auth-card { padding: 40px; display: flex; flex-direction: column; gap: 28px; }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 import RevealSection from '@/components/RevealSection'
 import { getSiteStats } from '@/lib/site-stats'
 
@@ -27,25 +28,25 @@ const testimonials = [
 ]
 
 export default async function ResultsPage() {
-  const siteStats = await getSiteStats()
+  const [siteStats, t] = await Promise.all([getSiteStats(), getTranslations('results')])
 
   const stats = [
-    { n: `${siteStats.studentCount.toLocaleString('en-US')}+`, label: 'Active students' },
-    { n: `${siteStats.satisfactionPct}%`,                       label: 'Satisfaction' },
-    { n: `${siteStats.rating}/5`,                               label: 'Avg rating' },
-    { n: `${siteStats.results90dayPct}%`,                       label: 'Results in <90 days' },
+    { n: `${siteStats.studentCount.toLocaleString('en-US')}+`, label: t('statStudents') },
+    { n: `${siteStats.satisfactionPct}%`,                       label: t('statSatisfaction') },
+    { n: `${siteStats.rating}/5`,                               label: t('statRating') },
+    { n: `${siteStats.results90dayPct}%`,                       label: t('statResults') },
   ]
   return (
     <>
       <section className="page-hero res-hero">
         <div className="container">
           <RevealSection>
-            <span className="eyebrow">RESULTS — TESTIMONIALS</span>
+            <span className="eyebrow">{t('heroLabel')}</span>
             <h1>
-              <em className="grad-text">{siteStats.studentCount.toLocaleString('en-US')}+</em> lives<br />
-              transformed.
+              <em className="grad-text">{siteStats.studentCount.toLocaleString('en-US')}+</em> {t('heroTitle')}<br />
+              {t('heroTitleSuffix')}
             </h1>
-            <p>Measurable results. Entrepreneurs who succeed. Not marketing — reality.</p>
+            <p>{t('heroSub')}</p>
           </RevealSection>
 
           <RevealSection>

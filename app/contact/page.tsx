@@ -1,24 +1,36 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import RevealSection from '@/components/RevealSection'
 import ContactForm from './ContactForm'
 
-export const metadata: Metadata = {
-  title: 'Contact — Marcus Vance',
-  description: 'A question about our courses? Our team responds within 24h.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('contact')
+  return {
+    title: `Contact — Marcus Vance`,
+    description: t('heroSub'),
+  }
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getTranslations('contact')
+
+  const infoItems = [
+    { titleKey: 'info1Title' as const, descKey: 'info1Desc' as const },
+    { titleKey: 'info2Title' as const, descKey: 'info2Desc' as const },
+    { titleKey: 'info3Title' as const, descKey: 'info3Desc' as const },
+  ]
+
   return (
     <>
       <section className="page-hero contact-hero">
         <div className="container">
           <RevealSection>
-            <span className="eyebrow">CONTACT — SUPPORT</span>
+            <span className="eyebrow">{t('heroLabel')}</span>
             <h1>
-              Solve it<br />
-              <em className="grad-text">in seconds.</em>
+              {t('heroTitle')}<br />
+              <em className="grad-text">{t('heroTitleEm')}</em>
             </h1>
-            <p>Select your topic — most issues resolve instantly without opening a ticket. A human agent is always available if needed.</p>
+            <p>{t('heroSub')}</p>
           </RevealSection>
         </div>
       </section>
@@ -28,16 +40,12 @@ export default function ContactPage() {
           <div className="contact-info">
             <RevealSection>
               <div className="contact-info-items">
-                {[
-                  { title: 'Self-serve first', desc: 'Most issues — refunds, billing, access — resolve in under 60 seconds using the knowledge base. No wait.' },
-                  { title: 'AI response', desc: 'If you open a ticket, Marcus AI reviews it within minutes and provides a personalised answer.' },
-                  { title: 'Human follow-up', desc: 'A human agent reviews every open ticket. Complex issues are escalated within 24h.' },
-                ].map((item, i) => (
+                {infoItems.map((item, i) => (
                   <div key={i} className="ci-item glass-card">
                     <div className="ci-dot" />
                     <div>
-                      <h3>{item.title}</h3>
-                      <p>{item.desc}</p>
+                      <h3>{t(item.titleKey)}</h3>
+                      <p>{t(item.descKey)}</p>
                     </div>
                   </div>
                 ))}
