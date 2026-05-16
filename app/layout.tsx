@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title:       "Marcus Vance — Build Skills That Generate Income",
     description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
     url:         SITE,
-    images: [{ url: `${SITE}/opengraph-image`, width: 1200, height: 630, alt: "Marcus Vance — Build Skills That Generate Income" }],
+    images: [{ url: `${SITE}/opengraph-image.png`, width: 1200, height: 630, alt: "Marcus Vance — Build Skills That Generate Income" }],
   },
   twitter: {
     card:        "summary_large_image",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     creator:     "@marcusvance",
     title:       "Marcus Vance — Build Skills That Generate Income",
     description: "Join 12,400+ entrepreneurs who built real revenue with premium courses.",
-    images:      [`${SITE}/opengraph-image`],
+    images:      [`${SITE}/opengraph-image.png`],
   },
   robots: {
     index:  true,

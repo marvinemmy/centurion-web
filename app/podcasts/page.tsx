@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { redirect } from 'next/navigation'
 import { getAllPodcastSeries } from '@/lib/podcasts'
 import { getSiteStats } from '@/lib/site-stats'
+import { createClient } from '@/lib/supabase/server'
 import RevealSection from '@/components/RevealSection'
 import PodcastsGrid from '@/components/PodcastsGrid'
 
@@ -25,6 +27,16 @@ function formatTotalHours(totalSec: number): string {
 }
 
 export default async function PodcastPage() {
+  // Redirect members directly to their podcast library
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (user) {
+    const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single()
+    if (profile?.plan === 'monthly' || profile?.plan === 'lifetime') {
+      redirect('/dashboard/podcasts')
+    }
+  }
+
   const [series, stats] = await Promise.all([getAllPodcastSeries(), getSiteStats()])
 
   const totalEpisodes = series.reduce((acc, s) => acc + s.episode_count, 0)
