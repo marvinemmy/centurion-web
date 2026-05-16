@@ -5,20 +5,15 @@ import RevealSection from '@/components/RevealSection'
 import { getBlogList, getBlogCategories } from '@/lib/lms'
 import type { BlogPost, BlogCategory } from '@/lib/lms'
 import { getPosts, stripHtml } from '@/lib/wordpress'
+import { IMG } from '@/lib/storage'
 
 export const metadata: Metadata = {
   title: 'Blog — Strategies & Business Insights',
   description: 'Premium articles on digital marketing, funnels, entrepreneurship mindset and business strategies that work in 2026.',
 }
 
-const CAT_IMAGES: Record<string, string> = {
-  marketing: '/images/cat-marketing.jpg',
-  funnels:   '/images/cat-funnels.jpg',
-  business:  '/images/cat-business.jpg',
-  content:   '/images/cat-content.jpg',
-  mindset:   '/images/cat-mindset.jpg',
-}
-const BLOG_FALLBACKS = ['/images/blog-01.jpg', '/images/blog-02.jpg', '/images/blog-03.jpg']
+const CAT_IMAGES: Record<string, string> = IMG.catImages
+const BLOG_FALLBACKS = IMG.blogFallbacks
 
 function getThumbSrc(post: BlogPost, index: number): string {
   if (post.thumbnail_url) return post.thumbnail_url

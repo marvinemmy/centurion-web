@@ -7,6 +7,7 @@ import { getSiteStats } from '@/lib/site-stats'
 import { createClient } from '@/lib/supabase/server'
 import RevealSection from '@/components/RevealSection'
 import PodcastsGrid from '@/components/PodcastsGrid'
+import { IMG } from '@/lib/storage'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,7 +102,7 @@ export default async function PodcastPage() {
             <div className="pod-hero-cover">
               <div className="pod-cover-art">
                 <Image
-                  src="/images/podcast-cover.png"
+                  src={IMG.podcastCover}
                   alt="Marcus Vance Podcast"
                   width={320}
                   height={320}

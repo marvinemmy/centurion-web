@@ -10,6 +10,7 @@ import NewsletterForm from '@/components/NewsletterForm'
 import FeaturedGrid from '@/components/FeaturedGrid'
 import SplitWipe from '@/components/SplitWipe'
 import { getPosts, getCourses, getCourseImageUrl, categorizeCourseName, stripHtml } from '@/lib/wordpress'
+import { IMG } from '@/lib/storage'
 import { getCourseList } from '@/lib/lms'
 import { getSiteStats } from '@/lib/site-stats'
 
@@ -111,7 +112,7 @@ export default async function HomePage() {
           <SplitWipe className="stmt-img-col" speed={1.3} delay={0.1} start="top 85%">
             <div className="stmt-img-inner">
               <Image
-                src="/images/stmt-visual.jpg"
+                src={IMG.stmtVisual}
                 alt="Entrepreneur overlooking the city"
                 fill
                 sizes="50vw"
@@ -308,7 +309,7 @@ export default async function HomePage() {
             <div className="blog-grid">
               {posts.slice(0, 3).map((post, i) => {
                 const wpImg = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-                const imgSrc = wpImg || `/images/blog-0${i + 1}.jpg`
+                const imgSrc = wpImg || IMG.blogFallbacks[i] || IMG.blogFallbacks[0]
                 return (
                   <ClipReveal key={post.id} direction="up" delay={i * 0.08}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">

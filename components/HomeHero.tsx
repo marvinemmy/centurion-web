@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { IMG } from '@/lib/storage'
 import { useTranslations } from 'next-intl'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -140,7 +141,7 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
         <div className="vh-col-image vh-anim-img">
           <div className="vh-img-frame">
             <Image
-              src="/images/marcus-profile.png"
+              src={IMG.marcusProfile}
               alt="Marcus Vance"
               fill
               priority

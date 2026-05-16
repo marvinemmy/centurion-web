@@ -115,8 +115,6 @@ function CourseCard({
             </span>
           </div>
         )}
-        {/* gradient overlay */}
-        <div className="fg-img-bg" style={course.imgUrl && !imgErr ? { background: 'none' } : {}} />
         <div className="fg-img-overlay" />
 
         {/* Index label on image */}
@@ -250,20 +248,19 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
         .fg-card:hover .fg-line  { transform: scaleX(1); }
 
         /* ── IMAGE WRAP ──────────────────── */
+        /* padding-top % is relative to width → creates reliable aspect-ratio height */
+        /* Works in all browsers + flex containers, no height-collapse risk           */
         .fg-img-wrap {
           position: relative;
           width: 100%;
           flex-shrink: 0;
-        }
-        .fg-card--large .fg-img-wrap  { aspect-ratio: 3 / 4; }
-        .fg-card--normal .fg-img-wrap { aspect-ratio: 4 / 5; }
-        .fg-card--wide .fg-img-wrap   { aspect-ratio: 5 / 4; }
-
-        .fg-img-bg {
-          position: absolute;
-          inset: 0;
+          height: 0;
+          overflow: hidden;
           background: #0a0b0f;
         }
+        .fg-card--large .fg-img-wrap  { padding-top: 133.33%; } /* 3:4 → h = w × 4/3 */
+        .fg-card--normal .fg-img-wrap { padding-top: 125%; }    /* 4:5 → h = w × 5/4 */
+        .fg-card--wide .fg-img-wrap   { padding-top: 80%; }     /* 5:4 → h = w × 4/5 */
 
         /* ── PLACEHOLDER (no thumbnail) ──── */
         .fg-placeholder {
@@ -410,16 +407,16 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
           .fg-row--3col  { grid-template-columns: 1fr 1fr; }
           .fg-row--wide  { grid-template-columns: 1fr 1fr; }
           .fg-row--wide .fg-card--wide { display: none; }
-          /* Shorter aspect ratios on mobile — prevent cards from being screen-tall */
-          .fg-card--large .fg-img-wrap  { aspect-ratio: 4/3; }
-          .fg-card--normal .fg-img-wrap { aspect-ratio: 4/3; }
-          .fg-card--wide .fg-img-wrap   { aspect-ratio: 4/3; }
+          /* Shorter image ratio on mobile — prevent cards from being screen-tall */
+          .fg-card--large .fg-img-wrap  { padding-top: 75%; } /* 4:3 → h = w × 3/4 */
+          .fg-card--normal .fg-img-wrap { padding-top: 75%; }
+          .fg-card--wide .fg-img-wrap   { padding-top: 75%; }
         }
         @media (max-width: 480px) {
           .fg-row--3col { grid-template-columns: 1fr; }
           .fg-row--wide { grid-template-columns: 1fr; }
-          .fg-card--large .fg-img-wrap  { aspect-ratio: 16/9; }
-          .fg-card--normal .fg-img-wrap { aspect-ratio: 16/9; }
+          .fg-card--large .fg-img-wrap  { padding-top: 56.25%; } /* 16:9 */
+          .fg-card--normal .fg-img-wrap { padding-top: 56.25%; }
           .fg-body { padding: 14px 16px; }
           .fg-title { font-size: 14px; }
         }

@@ -6,6 +6,7 @@ import { getAllPodcastSeries } from '@/lib/podcasts'
 import PodcastPlayer from '@/components/PodcastPlayer'
 import DashboardPodcastsGrid from '@/components/DashboardPodcastsGrid'
 import { getSiteStats } from '@/lib/site-stats'
+import { IMG } from '@/lib/storage'
 
 export const metadata: Metadata = { title: 'Podcasts — Dashboard' }
 
@@ -69,7 +70,7 @@ export default async function DashboardPodcastsPage() {
 
       {!hasAccess ? (
         <div className="dpp-gate glass-card">
-          <Image src="/images/podcast-cover.png" alt="Podcast" width={120} height={120} className="dpp-gate-img" />
+          <Image src={IMG.podcastCover} alt="Podcast" width={120} height={120} className="dpp-gate-img" />
           <div className="dpp-gate-text">
             <h3>Premium podcast library</h3>
             <p>

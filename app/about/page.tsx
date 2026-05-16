@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ClipReveal from '@/components/ClipReveal'
 import AnimatedText from '@/components/AnimatedText'
+import { IMG } from '@/lib/storage'
 import SplitWipe from '@/components/SplitWipe'
 import { getSiteStats } from '@/lib/site-stats'
 
@@ -60,7 +61,7 @@ export default async function AboutPage() {
           </div>
           <SplitWipe className="ab-hero-img" speed={1.3} delay={0.1} start="top 95%">
             <Image
-              src="/images/stmt-visual.jpg"
+              src={IMG.stmtVisual}
               alt="Marcus Vance"
               fill
               sizes="(max-width:900px) 100vw, 50vw"
