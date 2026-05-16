@@ -91,7 +91,7 @@ function CourseCard({
       style={{ '--accent': accent } as React.CSSProperties}
     >
       <SplitWipe className="fg-img-wrap" speed={1.1} delay={(index % 3) * 0.1} start="top 94%">
-        {course.imgUrl && (
+        {course.imgUrl ? (
           <Image
             src={course.imgUrl}
             alt={title}
@@ -100,9 +100,22 @@ function CourseCard({
             className="fg-img"
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
           />
+        ) : (
+          /* Styled placeholder when no thumbnail */
+          <div className="fg-placeholder" style={{
+            background: `linear-gradient(135deg, ${accent}22 0%, ${accent}08 40%, #0a0b0f 100%)`,
+          }}>
+            <div className="fg-ph-grid" />
+            <span className="fg-ph-cat" style={{ color: accent, borderColor: `${accent}40` }}>
+              {course.cat.toUpperCase()}
+            </span>
+            <span className="fg-ph-num" style={{ color: `${accent}18` }}>
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
         )}
-        {/* gradient fallback (always visible, image overlays it) */}
-        <div className="fg-img-bg" />
+        {/* gradient overlay (always on top of either image or placeholder) */}
+        <div className="fg-img-bg" style={course.imgUrl ? {} : { background: 'none' }} />
         <div className="fg-img-overlay" />
 
         {/* Index label on image */}
@@ -249,6 +262,52 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
           position: absolute;
           inset: 0;
           background: #0a0b0f;
+        }
+
+        /* ── PLACEHOLDER (no thumbnail) ──── */
+        .fg-placeholder {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+        .fg-ph-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+          background-size: 40px 40px;
+        }
+        .fg-ph-cat {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          font-family: var(--MONO);
+          font-size: clamp(11px, 1.1vw, 15px);
+          letter-spacing: .22em;
+          font-weight: 500;
+          border: 1px solid;
+          padding: 8px 18px;
+          border-radius: 100px;
+          white-space: nowrap;
+          z-index: 2;
+        }
+        .fg-ph-num {
+          position: absolute;
+          bottom: 16px;
+          right: 20px;
+          font-family: var(--MONO);
+          font-size: clamp(40px, 6vw, 90px);
+          font-weight: 400;
+          letter-spacing: -.04em;
+          line-height: 1;
+          z-index: 1;
+          pointer-events: none;
+          user-select: none;
         }
         .fg-img {
           object-fit: cover;
