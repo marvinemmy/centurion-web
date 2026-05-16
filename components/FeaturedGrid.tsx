@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import SplitWipe from './SplitWipe'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 
 interface Course {
@@ -31,7 +31,8 @@ function CourseCard({
   index: number
   size?: 'large' | 'normal' | 'wide'
 }) {
-  const cardRef = useRef<HTMLAnchorElement>(null)
+  const cardRef  = useRef<HTMLAnchorElement>(null)
+  const [imgErr, setImgErr] = useState(false)
 
   useEffect(() => {
     const card = cardRef.current
@@ -91,17 +92,17 @@ function CourseCard({
       style={{ '--accent': accent } as React.CSSProperties}
     >
       <SplitWipe className="fg-img-wrap" speed={1.1} delay={(index % 3) * 0.1} start="top 94%">
-        {course.imgUrl ? (
+        {course.imgUrl && !imgErr ? (
           <Image
             src={course.imgUrl}
             alt={title}
             fill
             sizes={size === 'large' ? '(max-width:768px) 100vw, 50vw' : '(max-width:768px) 100vw, 33vw'}
             className="fg-img"
-            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+            onError={() => setImgErr(true)}
           />
         ) : (
-          /* Styled placeholder when no thumbnail */
+          /* Styled placeholder when no thumbnail or image fails to load */
           <div className="fg-placeholder" style={{
             background: `linear-gradient(135deg, ${accent}22 0%, ${accent}08 40%, #0a0b0f 100%)`,
           }}>
@@ -114,8 +115,8 @@ function CourseCard({
             </span>
           </div>
         )}
-        {/* gradient overlay (always on top of either image or placeholder) */}
-        <div className="fg-img-bg" style={course.imgUrl ? {} : { background: 'none' }} />
+        {/* gradient overlay */}
+        <div className="fg-img-bg" style={course.imgUrl && !imgErr ? {} : { background: 'none' }} />
         <div className="fg-img-overlay" />
 
         {/* Index label on image */}
