@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import RevealSection from '@/components/RevealSection'
 import { getBlogList, getBlogCategories } from '@/lib/lms'
-import type { BlogPost } from '@/lib/lms'
+import type { BlogPost, BlogCategory } from '@/lib/lms'
 import { getPosts, stripHtml } from '@/lib/wordpress'
 
 export const metadata: Metadata = {
@@ -38,16 +38,18 @@ interface PageProps {
 export default async function BlogPage({ searchParams }: PageProps) {
   const { cat } = await searchParams
 
-  const [supabasePosts, categories] = await Promise.all([
-    getBlogList(1, 20, cat || undefined).catch(() => []),
+  const [supabasePosts, supabaseCategories] = await Promise.all([
+    getBlogList(1, 60, cat || undefined).catch(() => []),
     getBlogCategories().catch(() => []),
   ])
 
   // Fall back to live WordPress API when Supabase blog_posts table is empty
   let posts: BlogPost[] = supabasePosts
-  if (posts.length === 0 && !cat) {
-    const wpPosts = await getPosts(1, 20).catch(() => [])
-    posts = wpPosts.map(wp => ({
+  let categories = supabaseCategories
+
+  if (posts.length === 0) {
+    const wpPosts = await getPosts(1, 60).catch(() => [])
+    const allWpPosts: BlogPost[] = wpPosts.map(wp => ({
       id:           String(wp.id),
       slug:         wp.slug,
       title:        stripHtml(wp.title.rendered),
@@ -65,6 +67,23 @@ export default async function BlogPage({ searchParams }: PageProps) {
         ? { id: String(wp._embedded['wp:term'][0][0].id), slug: wp._embedded['wp:term'][0][0].slug, name: wp._embedded['wp:term'][0][0].name, description: null }
         : undefined,
     }))
+
+    // Extract unique categories from WP posts
+    if (categories.length === 0) {
+      const seen = new Set<string>()
+      categories = allWpPosts
+        .filter(p => p.category)
+        .reduce<BlogCategory[]>((acc, p) => {
+          const c = p.category as { id: string; slug: string; name: string; description: null }
+          if (!seen.has(c.slug)) { seen.add(c.slug); acc.push(c) }
+          return acc
+        }, [])
+    }
+
+    // Filter by category slug if requested
+    posts = cat
+      ? allWpPosts.filter(p => (p.category as { slug?: string } | undefined)?.slug === cat)
+      : allWpPosts
   }
 
   return (

@@ -10,6 +10,7 @@ import { buildMeta } from '@/lib/seo/metadata'
 import { courseSchema, breadcrumbSchema } from '@/lib/seo/structuredData'
 import type { CourseSection, Lesson } from '@/lib/lms'
 import CourseFavoriteButton from '@/components/CourseFavoriteButton'
+import CourseRatingWidget from '@/components/CourseRatingWidget'
 
 const CAT_LABELS: Record<string, string> = {
   marketing: 'Digital Marketing', funnels: 'Funnels & Conversion',
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 
 function hasAccess(plan: string) {
-  return plan === 'elite' || plan === 'lifetime' || plan === 'pro'
+  return plan === 'monthly' || plan === 'lifetime' || plan === 'elite' || plan === 'pro'
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -45,14 +46,19 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   let userPlan = 'free'
   let completedLessons = new Set<string>()
 
-  let isFavorited = false
+  let isFavorited    = false
+  let existingRating: number | null = null
+  let existingReview: string | null = null
   if (user) {
-    const [profileRes, favRes] = await Promise.all([
+    const [profileRes, favRes, ratingRes] = await Promise.all([
       supabase.from('profiles').select('plan').eq('id', user.id).single(),
       supabase.from('course_favorites').select('id').eq('user_id', user.id).eq('course_slug', slug).maybeSingle(),
+      supabase.from('course_ratings').select('rating, review').eq('user_id', user.id).eq('course_slug', slug).maybeSingle(),
     ])
-    userPlan    = profileRes.data?.plan ?? 'free'
-    isFavorited = !!favRes.data
+    userPlan       = profileRes.data?.plan ?? 'free'
+    isFavorited    = !!favRes.data
+    existingRating = ratingRes.data?.rating ?? null
+    existingReview = ratingRes.data?.review ?? null
     if (hasAccess(userPlan)) {
       completedLessons = await getUserProgress(user.id, course.id)
     }
@@ -206,6 +212,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                             {completedCount > 0 ? 'Continue →' : 'Start →'}
                           </Link>
                         )}
+                        <CourseRatingWidget
+                          slug={slug}
+                          initialRating={existingRating}
+                          initialReview={existingReview}
+                        />
                       </>
                     ) : (
                       <>
