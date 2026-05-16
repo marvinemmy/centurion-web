@@ -1,39 +1,58 @@
 import { NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
 import { getAllPodcastSeries } from '@/lib/podcasts'
-import { getSiteStats } from '@/lib/site-stats'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  let series: unknown = null
-  let seriesError: unknown = null
-  let stats: unknown = null
-  let statsError: unknown = null
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim()
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim()
+  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim()
 
+  // Test 1: direct createClient with service role key — same as first debug
+  let direct: unknown = null
+  let directError: unknown = null
   try {
-    series = await getAllPodcastSeries()
-  } catch (e) {
-    seriesError = String(e)
-  }
+    const sb = createClient(url, serviceKey, { auth: { persistSession: false } })
+    const res = await sb.from('podcasts').select('id').limit(3)
+    direct = { count: res.data?.length, error: res.error }
+    directError = res.error
+  } catch (e) { directError = String(e) }
 
+  // Test 2: direct createClient with same logic as getClient() in lib/podcasts.ts
+  let sameAsLib: unknown = null
+  let sameAsLibError: unknown = null
   try {
-    stats = await getSiteStats()
-  } catch (e) {
-    statsError = String(e)
-  }
+    const key = serviceKey || anonKey
+    const sb = createClient(url, key, { auth: { persistSession: false } })
+    const res = await sb.from('podcasts').select('*')
+      .order('series_title', { ascending: true })
+      .order('episode_number', { ascending: true })
+    sameAsLib = { count: res.data?.length, data_null: res.data === null, error: res.error }
+    sameAsLibError = res.error
+  } catch (e) { sameAsLibError = String(e) }
 
-  const s = series as { series_title: string; episode_count: number }[] | null
+  // Test 3: call getAllPodcastSeries directly
+  let libResult: unknown = null
+  let libError: unknown = null
+  try {
+    const series = await getAllPodcastSeries()
+    libResult = { count: series.length, first: series[0]?.series_title }
+  } catch (e) { libError = String(e) }
+
+  // Test 4: anon key query
+  let anonResult: unknown = null
+  try {
+    const sb = createClient(url, anonKey, { auth: { persistSession: false } })
+    const res = await sb.from('podcasts').select('id').limit(3)
+    anonResult = { count: res.data?.length, error: res.error }
+  } catch (e) { anonResult = String(e) }
 
   return NextResponse.json({
-    series_count: s?.length ?? 0,
-    series_sample: s?.slice(0, 3).map(x => ({ title: x.series_title, eps: x.episode_count })),
-    series_error: seriesError,
-    stats_course_count: (stats as { courseCount?: number } | null)?.courseCount,
-    stats_error: statsError,
-    env: {
-      supabase_url_len: (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').length,
-      anon_key_len: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').length,
-      service_key_len: (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').length,
-    },
+    env: { url_len: url.length, url_first20: url.slice(0, 20), service_len: serviceKey.length, anon_len: anonKey.length },
+    direct, directError,
+    sameAsLib, sameAsLibError,
+    libResult, libError,
+    anonResult,
   })
 }
