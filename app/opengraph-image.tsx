@@ -104,7 +104,7 @@ export default function OpenGraphImage() {
             display: 'flex',
           }}
         >
-          75 premium courses — Digital marketing, funnels &amp; online business
+          1,000 premium courses — Digital marketing, funnels &amp; online business
         </div>
 
         {/* Stats row */}
@@ -116,7 +116,7 @@ export default function OpenGraphImage() {
             paddingTop: '32px',
           }}
         >
-          {['12,400+ Students', '75 Courses', '5 Disciplines'].map(stat => (
+          {['12,400+ Students', '1,000 Courses', '5 Disciplines'].map(stat => (
             <div
               key={stat}
               style={{

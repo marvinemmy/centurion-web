@@ -66,14 +66,14 @@ export default function HorizontalCourses({ courses }: { courses: Course[] }) {
         <div className="hc-hd-left">
           <span className="cat-num">ARTIFACT — SELECTED WORK</span>
           <h2 className="hc-hd-title">
-            75 courses.<br />
+            1,000 courses.<br />
             <em className="grad-text" style={{ fontStyle: 'normal' }}>Real results.</em>
           </h2>
         </div>
         <div className="hc-hd-right">
           <p>Drag or scroll to explore. Every course built for measurable revenue.</p>
           <Link href="/courses" className="btn-text" style={{ marginTop: 20, display: 'inline-flex' }}>
-            VIEW ALL 75 COURSES →
+            VIEW ALL 1,000 COURSES →
           </Link>
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function HorizontalCourses({ courses }: { courses: Course[] }) {
 
           {/* End card */}
           <div className="hc-end-card">
-            <span className="cat-num" style={{ marginBottom: 24, display: 'block' }}>001 → 075</span>
+            <span className="cat-num" style={{ marginBottom: 24, display: 'block' }}>001 → 1000</span>
             <p>Explore the full catalogue — every skill you need to build a profitable business.</p>
             <Link href="/courses" className="btn-gold" style={{ marginTop: 32, fontSize: 13 }}>
               Browse all courses →

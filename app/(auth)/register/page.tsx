@@ -13,7 +13,7 @@ export default function RegisterPage() {
       <div className="auth-head">
         <span className="eyebrow">JOIN NOW</span>
         <h1 className="auth-title">Start learning.</h1>
-        <p className="auth-sub">Create your account and access 75+ premium courses.</p>
+        <p className="auth-sub">Create your account and access 1,000+ premium courses.</p>
       </div>
       <RegisterForm />
       <div className="auth-footer">

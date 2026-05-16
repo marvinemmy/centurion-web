@@ -59,7 +59,7 @@ export async function sendInviteEmail(params: SendInviteParams): Promise<SendRes
   <div class="logo">MARCUS VANCE</div>
   <h1>${params.senderName} thinks<br>you should see this.</h1>
   <p>${greeting}</p>
-  <p>${params.senderName} recommends Marcus Vance — 75+ premium courses on digital marketing, funnels, and online business. Used by 12,400+ entrepreneurs.</p>
+  <p>${params.senderName} recommends Marcus Vance — 1,000+ premium courses on digital marketing, funnels, and online business. Used by 12,400+ entrepreneurs.</p>
   <p>
     <a href="${params.referralUrl}" class="btn">Explore Marcus Vance →</a>
   </p>
@@ -82,7 +82,7 @@ export async function sendInviteEmail(params: SendInviteParams): Promise<SendRes
 </body>
 </html>`
 
-  const text = `${greeting}\n\n${params.senderName} recommends Marcus Vance — 75+ premium courses on digital marketing, funnels, and online business.\n\nExplore: ${params.referralUrl}\n\n---\nYou received this because ${params.senderName} personally selected your email. You will not receive further emails.\nUnsubscribe: ${unsubscribeUrl}`
+  const text = `${greeting}\n\n${params.senderName} recommends Marcus Vance — 1,000+ premium courses on digital marketing, funnels, and online business.\n\nExplore: ${params.referralUrl}\n\n---\nYou received this because ${params.senderName} personally selected your email. You will not receive further emails.\nUnsubscribe: ${unsubscribeUrl}`
 
   try {
     const res = await fetch('https://api.resend.com/emails', {

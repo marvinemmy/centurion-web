@@ -80,7 +80,7 @@ const FAQ: Record<string, { q: string; a: React.ReactNode }[]> = {
     },
     {
       q: 'A specific course is locked even though I have a paid plan',
-      a: 'All 75+ courses are included in both the Monthly and Lifetime plans. If a course appears locked, log out and log back in to refresh your session. If the issue persists, contact support with the course name.',
+      a: 'All 1,000+ courses are included in both the Monthly and Lifetime plans. If a course appears locked, log out and log back in to refresh your session. If the issue persists, contact support with the course name.',
     },
     {
       q: 'Can I access courses on multiple devices?',

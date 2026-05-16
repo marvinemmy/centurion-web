@@ -144,14 +144,14 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
         <div className="fg-header-left">
           <span className="cat-num">ARTIFACT — SELECTED WORK</span>
           <h2 className="fg-h2">
-            75 courses.<br />
+            1,000 courses.<br />
             <em className="grad-text" style={{ fontStyle: 'normal' }}>Real results.</em>
           </h2>
         </div>
         <div className="fg-header-right">
           <p>Every course built for measurable revenue. Zero theory — only execution.</p>
           <Link href="/courses" className="btn-text" style={{ marginTop: 20, display: 'inline-flex' }}>
-            VIEW ALL 75 COURSES →
+            VIEW ALL 1,000 COURSES →
           </Link>
         </div>
       </div>

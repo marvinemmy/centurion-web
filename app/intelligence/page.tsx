@@ -41,7 +41,7 @@ const BUILD_LOG = [
       'GSAP scroll animations — HomeHero, ClipReveal, AnimatedText, SplitWipe, FeaturedGrid',
       'Editorial homepage — disciplines rows, testimonial rows, phases method section',
       'Blog — pulls live from WordPress REST API, full article pages',
-      'Course catalogue — 75 courses, 5 disciplines, grid + filter view',
+      'Course catalogue — 1,000 courses, 5 disciplines, grid + filter view',
       'SEO infrastructure — sitemap.xml, robots.txt, OpenGraph, schema.org JSON-LD',
     ],
   },
@@ -154,7 +154,7 @@ export default function IntelligencePage() {
             <div className="int-intro-right">
               <p>
                 Marcus Vance / Lucky North Star LLC is a fully operational EdTech company
-                generating real revenue from a 75-course library serving 12,000+ entrepreneurs.
+                generating real revenue from a 1,000-course library serving 12,400+ entrepreneurs.
               </p>
               <p>
                 Every line of code, every legal document, every email template, every API

@@ -66,8 +66,8 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
               <p className="co-plan-desc">{planConfig.description}</p>
             </div>
             <div className="co-plan-features">
-              {plan === 'monthly' && ['All 75+ courses, unlimited access', 'New courses added regularly', 'Community access', 'Cancel anytime — no commitment', 'Instant activation'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
-              {plan === 'lifetime' && ['All 75+ courses, forever', 'All future courses included', 'Lifetime updates', 'Priority support + Elite community', '30-day money-back guarantee'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
+              {plan === 'monthly' && ['All 1,000+ courses, unlimited access', 'New courses added regularly', 'Community access', 'Cancel anytime — no commitment', 'Instant activation'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
+              {plan === 'lifetime' && ['All 1,000+ courses, forever', 'All future courses included', 'Lifetime updates', 'Priority support + Elite community', '30-day money-back guarantee'].map(f => <div key={f} className="co-feat"><span>✓</span>{f}</div>)}
             </div>
           </div>
 

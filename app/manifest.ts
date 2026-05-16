@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Marcus Vance — Build Skills That Generate Income',
     short_name: 'Marcus Vance',
-    description: '75 premium courses in digital marketing, funnels, and online business. 12,400+ entrepreneurs trained.',
+    description: '1,000 premium courses in digital marketing, funnels, and online business. 12,400+ entrepreneurs trained.',
     start_url: '/',
     display: 'standalone',
     background_color: '#050609',

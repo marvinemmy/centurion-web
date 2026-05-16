@@ -1,6 +1,5 @@
 import { unstable_cache } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
-import { getCourses, categorizeCourseName } from './wordpress'
 
 export interface SiteStats {
   courseCount:     number
@@ -19,7 +18,7 @@ export interface SiteStats {
 
 // Fallback values used when DB or WordPress API is unreachable
 const DEFAULTS: SiteStats = {
-  courseCount:     75,
+  courseCount:     1000,
   disciplineCount: 5,
   studentCount:    12354,
   affiliateCount:  200,
@@ -49,7 +48,7 @@ export const getSiteStats = unstable_cache(
     )
 
     const [coursesRes, configRes, studentsRes, affiliatesRes] = await Promise.allSettled([
-      getCourses(200),
+      supabase.from('courses').select('category', { count: 'exact' }).eq('is_published', true),
       supabase.from('site_config').select('key, value'),
       supabase.from('profiles').select('id', { count: 'exact', head: true }),
       supabase
@@ -67,11 +66,11 @@ export const getSiteStats = unstable_cache(
       }
     }
 
-    // --- Course count + discipline count from WordPress ---
-    const courses = coursesRes.status === 'fulfilled' ? coursesRes.value : []
-    const courseCount = courses.length > 0 ? courses.length : DEFAULTS.courseCount
-    const disciplineCount = courses.length > 0
-      ? new Set(courses.map(c => categorizeCourseName(c.title.rendered))).size
+    // --- Course count + discipline count from Supabase ---
+    const courseRows = coursesRes.status === 'fulfilled' ? coursesRes.value : null
+    const courseCount = courseRows?.count ?? DEFAULTS.courseCount
+    const disciplineCount = courseRows?.data
+      ? new Set(courseRows.data.map((c: { category: string }) => c.category)).size || DEFAULTS.disciplineCount
       : DEFAULTS.disciplineCount
 
     // --- Student count: configured base + real registrations ---

@@ -23,7 +23,7 @@ const SITE   = 'https://marcusvance.com'
 
 export const metadata: Metadata = {
   title: { default: "Marcus Vance — Build Skills That Generate Income", template: "%s | Marcus Vance" },
-  description: "Join 12,400+ entrepreneurs who built real revenue with Marcus Vance. 75 premium courses in digital marketing, funnels & online business. Start today.",
+  description: "Join 12,400+ entrepreneurs who built real revenue with Marcus Vance. 1,000 premium courses in digital marketing, funnels & online business. Start today.",
   metadataBase: new URL(SITE),
   alternates:   { canonical: SITE },
   openGraph: {
