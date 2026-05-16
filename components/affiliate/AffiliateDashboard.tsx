@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useCurrency } from '@/components/CurrencyProvider'
 
 interface Stats {
   clicks:            number
@@ -35,16 +36,12 @@ const STATUS_COLORS: Record<string, string> = {
   refunded: '#f87171',
 }
 
-function fmt(n: number | null): string {
-  if (n == null) return '—'
-  return `$${n.toFixed(2)}`
-}
-
 function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })
 }
 
 export default function AffiliateDashboard({ slug, referralUrl, stats, recentConversions }: Props) {
+  const { format } = useCurrency()
   const [copied,     setCopied]     = useState(false)
   const [editMode,   setEditMode]   = useState(false)
   const [slugInput,  setSlugInput]  = useState(slug ?? '')
@@ -97,8 +94,8 @@ export default function AffiliateDashboard({ slug, referralUrl, stats, recentCon
           { label: 'Link clicks',    value: stats.clicks,                         sub: 'Total visits to your link' },
           { label: 'Sign-ups',       value: stats.signups,                        sub: 'Free accounts via your link' },
           { label: 'Conversions',    value: stats.conversions,                    sub: 'Paid purchases' },
-          { label: 'Pending payout', value: `$${stats.pendingCommission.toFixed(2)}`, sub: 'Awaiting clearance' },
-          { label: 'Total paid',     value: `$${stats.paidCommission.toFixed(2)}`, sub: 'Transferred to you' },
+          { label: 'Pending payout', value: format(stats.pendingCommission), sub: 'Awaiting clearance' },
+          { label: 'Total paid',     value: format(stats.paidCommission),    sub: 'Transferred to you' },
           { label: 'Invites sent',   value: stats.invitesSent,                    sub: 'Via the invite module' },
         ].map((s, i) => (
           <div key={i} className="aff-stat-card glass-card">
@@ -206,7 +203,7 @@ export default function AffiliateDashboard({ slug, referralUrl, stats, recentCon
               <div key={i} className="aff-table-row">
                 <span className="aff-ref">{c.ref}</span>
                 <span className="aff-type">{c.type}</span>
-                <span className="aff-amount">{fmt(c.amount)}</span>
+                <span className="aff-amount">{c.amount != null ? format(c.amount) : '—'}</span>
                 <span className="aff-status" style={{ color: STATUS_COLORS[c.status] ?? 'var(--muted)' }}>
                   {c.status}
                 </span>
