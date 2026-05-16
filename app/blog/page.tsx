@@ -11,24 +11,19 @@ export const metadata: Metadata = {
   description: 'Premium articles on digital marketing, funnels, entrepreneurship mindset and business strategies that work in 2026.',
 }
 
-const CAT_GRADIENTS: Record<string, [string, string]> = {
-  marketing: ['#C4963A', '#1a1005'],
-  funnels:   ['#3A7FC4', '#05101a'],
-  business:  ['#3AC47A', '#051a10'],
-  content:   ['#9A3AC4', '#120518'],
-  mindset:   ['#C43A3A', '#1a0505'],
-  default:   ['#C4963A', '#0f1116'],
+const CAT_IMAGES: Record<string, string> = {
+  marketing: '/images/cat-marketing.jpg',
+  funnels:   '/images/cat-funnels.jpg',
+  business:  '/images/cat-business.jpg',
+  content:   '/images/cat-content.jpg',
+  mindset:   '/images/cat-mindset.jpg',
 }
+const BLOG_FALLBACKS = ['/images/blog-01.jpg', '/images/blog-02.jpg', '/images/blog-03.jpg']
 
-function thumbStyle(post: BlogPost, index: number): React.CSSProperties {
-  const catSlug = (post.category as { slug?: string } | null)?.slug ?? 'default'
-  const [accent, bg] = CAT_GRADIENTS[catSlug] ?? CAT_GRADIENTS.default
-  const angles = [135, 148, 122, 155, 115, 140]
-  const angle = angles[index % angles.length]
-  return {
-    background: `linear-gradient(${angle}deg, ${bg} 0%, ${accent}22 100%)`,
-    borderLeft: `3px solid ${accent}55`,
-  }
+function getThumbSrc(post: BlogPost, index: number): string {
+  if (post.thumbnail_url) return post.thumbnail_url
+  const catSlug = (post.category as { slug?: string } | null)?.slug ?? ''
+  return CAT_IMAGES[catSlug] ?? BLOG_FALLBACKS[index % BLOG_FALLBACKS.length]
 }
 
 interface PageProps {
@@ -137,25 +132,14 @@ export default async function BlogPage({ searchParams }: PageProps) {
               <RevealSection>
                 <Link href={`/blog/${posts[0].slug}`} className="blog-featured">
                   <div className="bf-img-wrap">
-                    {posts[0].thumbnail_url ? (
-                      <Image
-                        src={posts[0].thumbnail_url}
-                        alt={posts[0].title}
-                        width={900}
-                        height={500}
-                        className="bf-img"
-                        priority
-                      />
-                    ) : (
-                      <div className="bf-img-placeholder" style={thumbStyle(posts[0], 0)}>
-                        <div className="bfp-inner">
-                          <span className="bfp-num">01</span>
-                          <span className="bfp-cat">
-                            {(posts[0].category as { name?: string } | null)?.name ?? 'Article'}
-                          </span>
-                        </div>
-                      </div>
-                    )}
+                    <Image
+                      src={getThumbSrc(posts[0], 0)}
+                      alt={posts[0].title}
+                      width={900}
+                      height={500}
+                      className="bf-img"
+                      priority
+                    />
                   </div>
                   <div className="bf-body">
                     {posts[0].category && (
@@ -181,24 +165,13 @@ export default async function BlogPage({ searchParams }: PageProps) {
                   <RevealSection key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="blog-card glass-card">
                       <div className="blog-img-wrap">
-                        {post.thumbnail_url ? (
-                          <Image
-                            src={post.thumbnail_url}
-                            alt={post.title}
-                            width={480}
-                            height={270}
-                            className="blog-img"
-                          />
-                        ) : (
-                          <div className="blog-img-placeholder" style={thumbStyle(post, i + 1)}>
-                            <div className="bfp-inner">
-                              <span className="bfp-num">{String(i + 2).padStart(2, '0')}</span>
-                              <span className="bfp-cat">
-                                {(post.category as { name?: string } | null)?.name ?? 'Article'}
-                              </span>
-                            </div>
-                          </div>
-                        )}
+                        <Image
+                          src={getThumbSrc(post, i + 1)}
+                          alt={post.title}
+                          width={480}
+                          height={270}
+                          className="blog-img"
+                        />
                       </div>
                       <div className="blog-body">
                         {post.category && (

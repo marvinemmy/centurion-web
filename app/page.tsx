@@ -307,24 +307,18 @@ export default async function HomePage() {
             <div className="blog-grid">
               {posts.slice(0, 3).map((post, i) => {
                 const wpImg = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+                const imgSrc = wpImg || `/images/blog-0${i + 1}.jpg`
                 return (
                   <ClipReveal key={post.id} direction="up" delay={i * 0.08}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">
                       <SplitWipe className="blog-img-wrap" speed={1.0} delay={i * 0.08} start="top 92%">
-                        {wpImg ? (
-                          <Image
-                            src={wpImg}
-                            alt={post.title.rendered}
-                            fill
-                            sizes="(max-width:900px) 100vw, 33vw"
-                            className="blog-img"
-                          />
-                        ) : (
-                          <div style={{
-                            position: 'absolute', inset: 0,
-                            background: `linear-gradient(${135 + i * 15}deg, rgba(196,150,58,0.18) 0%, rgba(5,6,9,1) 100%)`,
-                          }} />
-                        )}
+                        <Image
+                          src={imgSrc}
+                          alt={post.title.rendered}
+                          fill
+                          sizes="(max-width:900px) 100vw, 33vw"
+                          className="blog-img"
+                        />
                         <div className="blog-img-overlay" />
                         <span className="blog-img-num cat-num">0{i + 1}</span>
                       </SplitWipe>
