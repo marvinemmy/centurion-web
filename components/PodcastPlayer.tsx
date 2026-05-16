@@ -36,8 +36,18 @@ export default function PodcastPlayer({ episodes, initialSlug, artworkUrl, serie
   const [loading, setLoading]       = useState(false)
   const [volume, setVolume]         = useState(1)
   const [showPaywall, setShowPaywall] = useState(false)
-  const audioRef = useRef<HTMLAudioElement>(null)
-  const progRef  = useRef<HTMLDivElement>(null)
+  const audioRef    = useRef<HTMLAudioElement>(null)
+  const progRef     = useRef<HTMLDivElement>(null)
+  const startedRef  = useRef<Set<string>>(new Set())
+
+  function trackProgress(slug: string, completed: boolean, progressSec = 0) {
+    if (previewMode) return
+    fetch('/api/podcasts/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ episodeSlug: slug, seriesTitle, completed, progressSec }),
+    }).catch(() => {})
+  }
 
   const ep = episodes[activeIdx]
 
@@ -52,9 +62,18 @@ export default function PodcastPlayer({ episodes, initialSlug, artworkUrl, serie
     const a = audioRef.current
     if (!a) return
     if (previewMode && activeIdx > 0) { triggerPaywall(); return }
-    if (playing) { a.pause(); setPlaying(false) }
-    else { a.play().catch(() => {}); setPlaying(true) }
-  }, [playing, previewMode, activeIdx, triggerPaywall])
+    if (playing) {
+      a.pause(); setPlaying(false)
+    } else {
+      a.play().catch(() => {})
+      setPlaying(true)
+      const slug = episodes[activeIdx]?.slug
+      if (slug && !startedRef.current.has(slug)) {
+        startedRef.current.add(slug)
+        trackProgress(slug, false)
+      }
+    }
+  }, [playing, previewMode, activeIdx, triggerPaywall, episodes])
 
   const seek = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const a = audioRef.current
@@ -73,9 +92,18 @@ export default function PodcastPlayer({ episodes, initialSlug, artworkUrl, serie
     setCurrent(0)
     setTimeout(() => {
       const a = audioRef.current
-      if (a) { a.load(); a.play().catch(() => {}); setPlaying(true) }
+      if (a) {
+        a.load()
+        a.play().catch(() => {})
+        setPlaying(true)
+        const slug = episodes[idx]?.slug
+        if (slug && !startedRef.current.has(slug)) {
+          startedRef.current.add(slug)
+          trackProgress(slug, false)
+        }
+      }
     }, 50)
-  }, [previewMode, triggerPaywall])
+  }, [previewMode, triggerPaywall, episodes])
 
   const skipBackward = () => {
     if (audioRef.current) audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - 15)
@@ -97,6 +125,8 @@ export default function PodcastPlayer({ episodes, initialSlug, artworkUrl, serie
     const onMeta = () => setDuration(a.duration || 0)
     const onEnd  = () => {
       setPlaying(false)
+      const slug = episodes[activeIdx]?.slug
+      if (slug) trackProgress(slug, true, Math.floor(a.duration || 0))
       if (!previewMode && activeIdx < episodes.length - 1) selectEp(activeIdx + 1)
     }
     const onWait  = () => setLoading(true)
