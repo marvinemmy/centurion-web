@@ -93,12 +93,12 @@ function CourseCard({
     >
       <SplitWipe className="fg-img-wrap" speed={1.1} delay={(index % 3) * 0.1} start="top 94%">
         {course.imgUrl && !imgErr ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={course.imgUrl}
             alt={title}
-            fill
-            sizes={size === 'large' ? '(max-width:768px) 100vw, 50vw' : '(max-width:768px) 100vw, 33vw'}
             className="fg-img"
+            loading={index < 3 ? 'eager' : 'lazy'}
             onError={() => setImgErr(true)}
           />
         ) : (
@@ -248,19 +248,16 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
         .fg-card:hover .fg-line  { transform: scaleX(1); }
 
         /* ── IMAGE WRAP ──────────────────── */
-        /* padding-top % is relative to width → creates reliable aspect-ratio height */
-        /* Works in all browsers + flex containers, no height-collapse risk           */
         .fg-img-wrap {
           position: relative;
           width: 100%;
           flex-shrink: 0;
-          height: 0;
           overflow: hidden;
           background: #0a0b0f;
         }
-        .fg-card--large .fg-img-wrap  { padding-top: 133.33%; } /* 3:4 → h = w × 4/3 */
-        .fg-card--normal .fg-img-wrap { padding-top: 125%; }    /* 4:5 → h = w × 5/4 */
-        .fg-card--wide .fg-img-wrap   { padding-top: 80%; }     /* 5:4 → h = w × 4/5 */
+        .fg-card--large .fg-img-wrap  { height: 440px; }
+        .fg-card--normal .fg-img-wrap { height: 360px; }
+        .fg-card--wide .fg-img-wrap   { height: 280px; }
 
         /* ── PLACEHOLDER (no thumbnail) ──── */
         .fg-placeholder {
@@ -308,7 +305,12 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
           user-select: none;
         }
         .fg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           object-fit: cover;
+          display: block;
           transition: transform .8s cubic-bezier(.16,1,.3,1), filter .5s;
           filter: brightness(0.88) contrast(1.06);
         }
@@ -407,16 +409,15 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
           .fg-row--3col  { grid-template-columns: 1fr 1fr; }
           .fg-row--wide  { grid-template-columns: 1fr 1fr; }
           .fg-row--wide .fg-card--wide { display: none; }
-          /* Shorter image ratio on mobile — prevent cards from being screen-tall */
-          .fg-card--large .fg-img-wrap  { padding-top: 75%; } /* 4:3 → h = w × 3/4 */
-          .fg-card--normal .fg-img-wrap { padding-top: 75%; }
-          .fg-card--wide .fg-img-wrap   { padding-top: 75%; }
+          .fg-card--large .fg-img-wrap  { height: 260px; }
+          .fg-card--normal .fg-img-wrap { height: 260px; }
+          .fg-card--wide .fg-img-wrap   { height: 260px; }
         }
         @media (max-width: 480px) {
           .fg-row--3col { grid-template-columns: 1fr; }
           .fg-row--wide { grid-template-columns: 1fr; }
-          .fg-card--large .fg-img-wrap  { padding-top: 56.25%; } /* 16:9 */
-          .fg-card--normal .fg-img-wrap { padding-top: 56.25%; }
+          .fg-card--large .fg-img-wrap  { height: 200px; }
+          .fg-card--normal .fg-img-wrap { height: 200px; }
           .fg-body { padding: 14px 16px; }
           .fg-title { font-size: 14px; }
         }
