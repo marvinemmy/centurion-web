@@ -12,7 +12,7 @@ export default async function MyCourses() {
 
   const [profileRes, coursesRes, progressRes, favoritesRes] = await Promise.all([
     supabase.from('profiles').select('plan').eq('id', user!.id).single(),
-    supabase.from('courses_cache').select('slug, title, excerpt, category, image_url').order('title'),
+    supabase.from('courses').select('slug, title, excerpt, category, thumbnail_url').eq('is_published', true).order('sort_order'),
     supabase.from('course_progress').select('course_slug, progress_percent, completed').eq('user_id', user!.id),
     supabase.from('course_favorites').select('course_slug').eq('user_id', user!.id).then(
       r => r,
@@ -67,7 +67,7 @@ export default async function MyCourses() {
       title:        c.title,
       excerpt:      c.excerpt ?? null,
       category:     c.category ?? 'business',
-      image_url:    c.image_url ?? null,
+      image_url:    c.thumbnail_url ?? null,
       progress_pct: prog?.pct ?? 0,
       completed:    prog?.done ?? false,
     }

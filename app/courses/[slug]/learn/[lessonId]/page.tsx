@@ -17,7 +17,7 @@ export default async function LessonPlayerPage({ params }: { params: Promise<{ s
 
   const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single()
   const plan = profile?.plan ?? 'free'
-  const access = plan === 'elite' || plan === 'lifetime' || plan === 'pro'
+  const access = plan === 'monthly' || plan === 'lifetime' || plan === 'elite' || plan === 'pro'
 
   if (!access && !lesson.is_preview) {
     redirect(`/courses/${slug}`)

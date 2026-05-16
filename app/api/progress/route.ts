@@ -9,34 +9,73 @@ export async function POST(req: NextRequest) {
   const { lessonId } = await req.json()
   if (!lessonId) return NextResponse.json({ error: 'Missing lessonId' }, { status: 400 })
 
+  // 1. Save lesson completion
   await supabase.from('lesson_progress').upsert(
     { user_id: user.id, lesson_id: lessonId, completed_at: new Date().toISOString() },
     { onConflict: 'user_id,lesson_id' }
   )
 
-  // Auto-create enrollment so the course appears in the dashboard
+  // 2. Get lesson → course info
   const { data: lesson } = await supabase
     .from('lessons')
     .select('course_id')
     .eq('id', lessonId)
     .single()
 
-  if (lesson?.course_id) {
-    const { data: course } = await supabase
-      .from('courses')
-      .select('slug, title')
-      .eq('id', lesson.course_id)
-      .single()
+  if (!lesson?.course_id) return NextResponse.json({ ok: true })
 
-    if (course) {
-      await supabase.from('enrollments').upsert(
-        { user_id: user.id, course_slug: course.slug, course_title: course.title, granted_by: 'subscription' },
-        { onConflict: 'user_id,course_slug' }
-      )
-    }
-  }
+  const { data: course } = await supabase
+    .from('courses')
+    .select('id, slug, title')
+    .eq('id', lesson.course_id)
+    .single()
 
-  return NextResponse.json({ ok: true })
+  if (!course) return NextResponse.json({ ok: true })
+
+  // 3. Count total lessons and completed lessons for this course
+  const [{ count: totalLessons }, { count: completedLessons }] = await Promise.all([
+    supabase
+      .from('lessons')
+      .select('id', { count: 'exact', head: true })
+      .eq('course_id', course.id),
+    supabase
+      .from('lesson_progress')
+      .select('lesson_id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .in(
+        'lesson_id',
+        await supabase
+          .from('lessons')
+          .select('id')
+          .eq('course_id', course.id)
+          .then(r => (r.data ?? []).map((l: { id: string }) => l.id))
+      ),
+  ])
+
+  const total     = totalLessons ?? 0
+  const done      = completedLessons ?? 0
+  const pct       = total > 0 ? Math.round((done / total) * 100) : 0
+  const completed = pct >= 100
+
+  // 4. Upsert course_progress
+  await supabase.from('course_progress').upsert(
+    {
+      user_id:          user.id,
+      course_slug:      course.slug,
+      progress_percent: pct,
+      completed,
+      updated_at:       new Date().toISOString(),
+    },
+    { onConflict: 'user_id,course_slug' }
+  )
+
+  // 5. Auto-create enrollment
+  await supabase.from('enrollments').upsert(
+    { user_id: user.id, course_slug: course.slug, course_title: course.title, granted_by: 'subscription' },
+    { onConflict: 'user_id,course_slug' }
+  )
+
+  return NextResponse.json({ ok: true, progress: pct, completed })
 }
 
 export async function DELETE(req: NextRequest) {
@@ -45,6 +84,8 @@ export async function DELETE(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { lessonId } = await req.json()
+  if (!lessonId) return NextResponse.json({ error: 'Missing lessonId' }, { status: 400 })
+
   await supabase.from('lesson_progress').delete().eq('user_id', user.id).eq('lesson_id', lessonId)
 
   return NextResponse.json({ ok: true })
