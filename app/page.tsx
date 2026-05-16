@@ -9,7 +9,7 @@ import AnimatedCounter from '@/components/AnimatedCounter'
 import NewsletterForm from '@/components/NewsletterForm'
 import FeaturedGrid from '@/components/FeaturedGrid'
 import SplitWipe from '@/components/SplitWipe'
-import { getPosts, getCourses, categorizeCourseName, stripHtml } from '@/lib/wordpress'
+import { getPosts, getCourses, getCourseImageUrl, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 import { getCourseList } from '@/lib/lms'
 import { getSiteStats } from '@/lib/site-stats'
 
@@ -50,7 +50,8 @@ export default async function HomePage() {
   const courses = supabaseCourses.length > 0
     ? supabaseCourses.map(c => {
         const wpCourse = c.wp_id != null ? wpCourses.find(w => w.id === c.wp_id) : null
-        const wpThumb  = wpCourse?._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null
+        const wpThumb  = wpCourse?._embedded?.['wp:featuredmedia']?.[0]?.source_url
+          ?? (c.wp_id != null ? getCourseImageUrl(c.wp_id) : null)
         return { id: c.id, slug: c.slug, title: c.title, category: c.category, thumbnail_url: c.thumbnail_url ?? wpThumb }
       })
     : wpCourses.map(c => ({ id: String(c.id), slug: c.slug, title: stripHtml(c.title.rendered), category: categorizeCourseName(c.title.rendered), thumbnail_url: c._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null }))
