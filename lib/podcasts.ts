@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
 function getClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
-  // Use service role if available (bypasses RLS), otherwise fall back to anon key
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim()
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim()
+  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim()
+  const key = serviceKey || anonKey
   return createClient(url, key, { auth: { persistSession: false } })
 }
 
