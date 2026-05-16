@@ -252,8 +252,8 @@ export default function FeaturedGrid({ courses }: { courses: Course[] }) {
         /* ── IMAGE WRAP ──────────────────── */
         .fg-img-wrap {
           position: relative;
-          flex: 1;
-          min-height: 0;
+          width: 100%;
+          flex-shrink: 0;
         }
         .fg-card--large .fg-img-wrap  { aspect-ratio: 3 / 4; }
         .fg-card--normal .fg-img-wrap { aspect-ratio: 4 / 5; }
