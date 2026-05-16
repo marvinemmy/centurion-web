@@ -38,9 +38,10 @@ interface PageProps {
 export default async function BlogPage({ searchParams }: PageProps) {
   const { cat } = await searchParams
 
-  const [supabasePosts, supabaseCategories] = await Promise.all([
+  const [supabasePosts, supabaseCategories, wpPostsRaw] = await Promise.all([
     getBlogList(1, 60, cat || undefined).catch(() => []),
     getBlogCategories().catch(() => []),
+    getPosts(1, 60).catch(() => []),
   ])
 
   // Fall back to live WordPress API when Supabase blog_posts table is empty
@@ -48,7 +49,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
   let categories = supabaseCategories
 
   if (posts.length === 0) {
-    const wpPosts = await getPosts(1, 60).catch(() => [])
+    const wpPosts = wpPostsRaw
     const allWpPosts: BlogPost[] = wpPosts.map(wp => ({
       id:           String(wp.id),
       slug:         wp.slug,
@@ -84,6 +85,15 @@ export default async function BlogPage({ searchParams }: PageProps) {
     posts = cat
       ? allWpPosts.filter(p => (p.category as { slug?: string } | undefined)?.slug === cat)
       : allWpPosts
+  } else {
+    // Supabase has posts — fill in missing thumbnails from WordPress
+    const wpThumbMap = new Map(
+      wpPostsRaw.map(wp => [wp.id, wp._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null])
+    )
+    posts = posts.map(p => ({
+      ...p,
+      thumbnail_url: p.thumbnail_url ?? (p.wp_id != null ? wpThumbMap.get(p.wp_id) ?? null : null),
+    }))
   }
 
   return (

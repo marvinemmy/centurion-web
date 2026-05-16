@@ -48,7 +48,11 @@ export default async function HomePage() {
   const phases = (rawPhases && rawPhases.length > 0) ? rawPhases : enFallbackPhases
 
   const courses = supabaseCourses.length > 0
-    ? supabaseCourses.map(c => ({ id: c.id, slug: c.slug, title: c.title, category: c.category, thumbnail_url: c.thumbnail_url ?? null }))
+    ? supabaseCourses.map(c => {
+        const wpCourse = c.wp_id != null ? wpCourses.find(w => w.id === c.wp_id) : null
+        const wpThumb  = wpCourse?._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null
+        return { id: c.id, slug: c.slug, title: c.title, category: c.category, thumbnail_url: c.thumbnail_url ?? wpThumb }
+      })
     : wpCourses.map(c => ({ id: String(c.id), slug: c.slug, title: stripHtml(c.title.rendered), category: categorizeCourseName(c.title.rendered), thumbnail_url: c._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null }))
 
   const featuredCourses = courses.slice(0, 9).map(c => ({
@@ -302,19 +306,25 @@ export default async function HomePage() {
             </div>
             <div className="blog-grid">
               {posts.slice(0, 3).map((post, i) => {
-                const wpImg    = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-                const fallback = `/images/blog-0${i + 1}.jpg`
+                const wpImg = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
                 return (
                   <ClipReveal key={post.id} direction="up" delay={i * 0.08}>
                     <Link href={`/blog/${post.slug}`} className="blog-card">
                       <SplitWipe className="blog-img-wrap" speed={1.0} delay={i * 0.08} start="top 92%">
-                        <Image
-                          src={wpImg || fallback}
-                          alt={post.title.rendered}
-                          fill
-                          sizes="(max-width:900px) 100vw, 33vw"
-                          className="blog-img"
-                        />
+                        {wpImg ? (
+                          <Image
+                            src={wpImg}
+                            alt={post.title.rendered}
+                            fill
+                            sizes="(max-width:900px) 100vw, 33vw"
+                            className="blog-img"
+                          />
+                        ) : (
+                          <div style={{
+                            position: 'absolute', inset: 0,
+                            background: `linear-gradient(${135 + i * 15}deg, rgba(196,150,58,0.18) 0%, rgba(5,6,9,1) 100%)`,
+                          }} />
+                        )}
                         <div className="blog-img-overlay" />
                         <span className="blog-img-num cat-num">0{i + 1}</span>
                       </SplitWipe>

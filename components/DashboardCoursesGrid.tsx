@@ -114,7 +114,7 @@ export default function DashboardCoursesGrid({ courses, initialFavorites }: Prop
       {filtered.length === 0 ? (
         <div className="dcg-empty glass-card">
           <div className="dcg-empty-icon">▦</div>
-          <p>{view === 'favorites' ? 'No saved courses yet — click ☆ on any course.' : view === 'in-progress' ? 'No courses started yet — pick one below.' : 'No courses match your search.'}</p>
+          <p>{view === 'favorites' ? 'No saved courses yet — click ♡ on any course.' : view === 'in-progress' ? 'No courses started yet — pick one below.' : 'No courses match your search.'}</p>
         </div>
       ) : (
         <div className="dcg-grid">
@@ -149,7 +149,7 @@ export default function DashboardCoursesGrid({ courses, initialFavorites }: Prop
                       disabled={toggling === c.slug}
                       aria-label={isFav ? 'Remove from saved' : 'Save'}
                     >
-                      {isFav ? '★' : '☆'}
+                      {isFav ? '♥' : '♡'}
                     </button>
                   </div>
 

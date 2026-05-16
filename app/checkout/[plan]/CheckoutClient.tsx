@@ -50,6 +50,11 @@ function PaymentForm({ plan, email, onBack }: PaymentFormProps) {
     setLoading(true)
     setError(null)
 
+    // Save checkout context so success page can fire conversion
+    try {
+      sessionStorage.setItem('_mv_checkout', JSON.stringify({ email, plan }))
+    } catch { /* ignore */ }
+
     const { error: stripeError } = await stripe.confirmPayment({
       elements,
       confirmParams: {

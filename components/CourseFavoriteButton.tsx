@@ -21,7 +21,7 @@ export default function CourseFavoriteButton({ slug, initialFavorited }: { slug:
       className={`fav-btn ${favorited ? 'fav-active' : ''}`}
       aria-label={favorited ? 'Remove from favorites' : 'Save to favorites'}
     >
-      <span className="fav-icon">{favorited ? '★' : '☆'}</span>
+      <span className="fav-icon">{favorited ? '♥' : '♡'}</span>
       <span className="fav-label cat-num">{favorited ? 'SAVED' : 'SAVE'}</span>
       <style>{`
         .fav-btn { display: flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--border); border-radius: 100px; padding: 9px 18px; cursor: pointer; transition: border-color .2s, background .2s; }

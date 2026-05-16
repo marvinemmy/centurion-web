@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "migrate": "npx tsx scripts/migrate-courses.ts"
+    "migrate": "npx tsx scripts/migrate-courses.ts",
+    "gen:thumbs": "node scripts/generate-course-thumbnails.mjs",
+    "gen:thumbs:blog": "node scripts/generate-course-thumbnails.mjs --type=blog",
+    "gen:thumbs:dry": "node scripts/generate-course-thumbnails.mjs --dry"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",

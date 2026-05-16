@@ -1,9 +1,59 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
+'use client'
 
-export const metadata: Metadata = { title: 'Payment Confirmed — Marcus Vance' }
+import { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { trackGadsConversion, trackPurchase } from '@/lib/tracking/pixels/google'
+
+const PLAN_PRICES: Record<string, number> = { lifetime: 597, monthly: 47 }
+const GADS_LABEL = process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE ?? ''
 
 export default function CheckoutSuccess() {
+  const fired = useRef(false)
+
+  useEffect(() => {
+    if (fired.current) return
+
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('redirect_status') !== 'succeeded') return
+
+    fired.current = true
+
+    const paymentIntentId = params.get('payment_intent') ?? undefined
+
+    let email: string | undefined
+    let plan: string | undefined
+    try {
+      const stored = sessionStorage.getItem('_mv_checkout')
+      if (stored) {
+        const parsed = JSON.parse(stored) as { email?: string; plan?: string }
+        email = parsed.email
+        plan  = parsed.plan
+        sessionStorage.removeItem('_mv_checkout')
+      }
+    } catch { /* ignore */ }
+
+    const value = PLAN_PRICES[plan ?? ''] ?? 0
+
+    // GA4 purchase event
+    trackPurchase({
+      transactionId: paymentIntentId ?? crypto.randomUUID(),
+      value,
+      currency: 'USD',
+      items: [{ id: plan ?? 'unknown', name: plan === 'lifetime' ? 'Lifetime Access' : 'Monthly Access', price: value, quantity: 1 }],
+    })
+
+    // Google Ads conversion + Enhanced Conversions (hashed email via CAPI)
+    if (GADS_LABEL) {
+      trackGadsConversion({
+        conversionLabel: GADS_LABEL,
+        value,
+        currency:      'USD',
+        transactionId: paymentIntentId,
+        email,
+      }).catch(() => { /* non-fatal */ })
+    }
+  }, [])
+
   return (
     <>
       <div className="success-shell">
