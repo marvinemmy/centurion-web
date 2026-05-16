@@ -27,11 +27,12 @@ export default function OpenGraphImage() {
             position: 'absolute',
             top: 0, left: 0, right: 0,
             height: '3px',
-            background: 'linear-gradient(90deg, #C4963A, #E8B84B, #F5D07A, #E8B84B, #C4963A)',
+            background: 'linear-gradient(90deg, #C4963A, #E8B84B, #F5D07A)',
+            display: 'flex',
           }}
         />
 
-        {/* Corner catalog tag */}
+        {/* Corner tag */}
         <div
           style={{
             position: 'absolute',
@@ -40,13 +41,13 @@ export default function OpenGraphImage() {
             fontSize: '11px',
             letterSpacing: '0.16em',
             color: '#C4963A',
-            textTransform: 'uppercase',
+            display: 'flex',
           }}
         >
           MARCUSVANCE.COM
         </div>
 
-        {/* Logo wordmark */}
+        {/* Logo */}
         <div
           style={{
             fontFamily: 'serif',
@@ -54,28 +55,41 @@ export default function OpenGraphImage() {
             fontSize: '15px',
             color: '#C4963A',
             letterSpacing: '0.28em',
-            textTransform: 'uppercase',
             marginBottom: '44px',
+            display: 'flex',
           }}
         >
-          ✦  MARCUS VANCE
+          MARCUS VANCE
         </div>
 
-        {/* Main headline */}
+        {/* Headline line 1 */}
         <div
           style={{
             fontWeight: 900,
             fontSize: '76px',
             color: '#F2F2F2',
             letterSpacing: '-0.045em',
-            lineHeight: 0.95,
-            textAlign: 'center',
-            marginBottom: '32px',
+            lineHeight: 1,
+            marginBottom: '8px',
+            display: 'flex',
           }}
         >
           Build Skills That
-          <br />
-          <span style={{ color: '#E8B84B' }}>Generate Income.</span>
+        </div>
+
+        {/* Headline line 2 */}
+        <div
+          style={{
+            fontWeight: 900,
+            fontSize: '76px',
+            color: '#E8B84B',
+            letterSpacing: '-0.045em',
+            lineHeight: 1,
+            marginBottom: '32px',
+            display: 'flex',
+          }}
+        >
+          Generate Income.
         </div>
 
         {/* Subtitle */}
@@ -87,9 +101,10 @@ export default function OpenGraphImage() {
             textAlign: 'center',
             maxWidth: '680px',
             lineHeight: 1.6,
+            display: 'flex',
           }}
         >
-          75 premium courses · Digital marketing, funnels & online business
+          75 premium courses — Digital marketing, funnels &amp; online business
         </div>
 
         {/* Stats row */}
@@ -99,7 +114,6 @@ export default function OpenGraphImage() {
             gap: '48px',
             marginTop: '52px',
             paddingTop: '32px',
-            borderTop: '1px solid rgba(255,255,255,0.07)',
           }}
         >
           {['12,400+ Students', '75 Courses', '5 Disciplines'].map(stat => (
@@ -110,7 +124,7 @@ export default function OpenGraphImage() {
                 fontSize: '12px',
                 color: '#C4963A',
                 letterSpacing: '0.12em',
-                textTransform: 'uppercase',
+                display: 'flex',
               }}
             >
               {stat}

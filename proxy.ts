@@ -1,11 +1,13 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import createIntlMiddleware from 'next-intl/middleware'
+import { locales, defaultLocale } from './i18n/config'
+import { getDefaultCurrency } from './lib/currency'
 
 const PROTECTED = ['/dashboard', '/admin']
 
 const BOT_PATTERNS = /bot|crawler|spider|scrapy|curl|wget|python-requests|python\/|axios|go-http|java\/|ruby|perl|php|httpclient|okhttp|libwww|lwp-|zgrab|masscan|nmap|nuclei|sqlmap|nikto|dirbuster|gobuster|wfuzz/i
 
-// In-process rate limiter (single instance — upgrade to Upstash for cross-instance)
 const ipCounters = new Map<string, { count: number; reset: number }>()
 const RATE_LIMITS: Record<string, number> = {
   '/api/auth': 5,
@@ -13,11 +15,32 @@ const RATE_LIMITS: Record<string, number> = {
   '/login':   10,
 }
 
+const COUNTRY_TO_LOCALE: Record<string, string> = {
+  FR: 'fr', BE: 'fr', CH: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', CM: 'fr',
+  DE: 'de', AT: 'de',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', BO: 'es', PY: 'es', UY: 'es', GT: 'es', HN: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', DO: 'es', CU: 'es',
+  IT: 'it',
+  BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt',
+  JP: 'ja', KR: 'ko',
+  CN: 'zh', TW: 'zh', HK: 'zh', SG: 'zh', MO: 'zh',
+  RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  NL: 'nl', PL: 'pl', TR: 'tr', VN: 'vi', ID: 'id', IN: 'hi',
+  SE: 'sv', DK: 'da', NO: 'nb',
+  SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', SD: 'ar',
+  IQ: 'ar', SY: 'ar', JO: 'ar', KW: 'ar', QA: 'ar', BH: 'ar', OM: 'ar', YE: 'ar', LB: 'ar',
+}
+
+const intlMiddleware = createIntlMiddleware({
+  locales,
+  defaultLocale,
+  localePrefix: 'never',
+})
+
 function rateLimit(ip: string, limit: number): boolean {
   const now   = Date.now()
   const entry = ipCounters.get(ip)
   if (!entry || entry.reset < now) { ipCounters.set(ip, { count: 1, reset: now + 60_000 }); return true }
-  if (++entry.count > limit)       return false
+  if (++entry.count > limit) return false
   return true
 }
 
@@ -34,19 +57,22 @@ function isProtected(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '0.0.0.0'
+  const ip      = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '0.0.0.0'
+  const country = request.headers.get('x-vercel-ip-country') ?? ''
 
   // 1. Honeypot trap
   if (pathname.startsWith('/trap')) {
-    console.warn(`[TRAP] ip=${ip} ua=${request.headers.get('user-agent')}`)
     return new NextResponse('Not Found', { status: 404 })
   }
 
-  // 2. Bot detection + rate limiting on API routes
+  // 2. Banned visitor
+  if (request.cookies.get('__ban')?.value === '1') {
+    return new NextResponse('Forbidden', { status: 403 })
+  }
+
+  // 3. Bot detection + rate limiting on API routes
   if (pathname.startsWith('/api/')) {
-    if (isSuspicious(request)) {
-      return new NextResponse('Forbidden', { status: 403 })
-    }
+    if (isSuspicious(request)) return new NextResponse('Forbidden', { status: 403 })
     const matchedRoute = Object.keys(RATE_LIMITS).find(r => pathname.startsWith(r))
     const limit = matchedRoute ? (RATE_LIMITS[matchedRoute] ?? 60) : 60
     if (!rateLimit(ip, limit)) {
@@ -54,43 +80,52 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // 3. Supabase auth for protected routes
-  let response = NextResponse.next({ request })
-
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return response
-  }
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    {
-      cookies: {
-        getAll: () => request.cookies.getAll(),
-        setAll: (cookiesToSet) => {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          response = NextResponse.next({ request })
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+  // 4. Supabase auth — protect /dashboard and /admin
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    let supaResponse = NextResponse.next({ request })
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      {
+        cookies: {
+          getAll: () => request.cookies.getAll(),
+          setAll: (cookiesToSet) => {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+            supaResponse = NextResponse.next({ request })
+            cookiesToSet.forEach(({ name, value, options }) => supaResponse.cookies.set(name, value, options))
+          },
         },
-      },
+      }
+    )
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (isProtected(pathname) && !user) {
+      const loginUrl = new URL('/login', request.url)
+      loginUrl.searchParams.set('redirect', pathname)
+      return NextResponse.redirect(loginUrl)
     }
-  )
-
-  const { data: { user } } = await supabase.auth.getUser()
-
-  if (isProtected(pathname) && !user) {
-    const loginUrl = new URL('/login', request.url)
-    loginUrl.searchParams.set('redirect', pathname)
-    return NextResponse.redirect(loginUrl)
+    if (user && (pathname === '/login' || pathname === '/register')) {
+      return NextResponse.redirect(new URL('/dashboard', request.url))
+    }
   }
 
-  if (user && (pathname === '/login' || pathname === '/register')) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+  // 5. i18n — locale from cookie (localePrefix: 'never')
+  const res = intlMiddleware(request)
+
+  // Set geo locale + currency cookie on first visit (no redirect)
+  if (!request.cookies.get('NEXT_LOCALE')?.value) {
+    const geoLocale = COUNTRY_TO_LOCALE[country]
+    if (geoLocale) {
+      res.cookies.set('NEXT_LOCALE', geoLocale, { path: '/', maxAge: 2592000, sameSite: 'lax' })
+    }
+  }
+  if (!request.cookies.get('currency')?.value && country) {
+    res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
-  return response
+  return res
 }
 
 export const config = {
-  matcher: ['/((?!_next|_vercel|.*\\..*).*)'],
+  matcher: ['/((?!_next|_vercel|api|admin|dashboard|r/|.*\\..*).*)'],
 }
