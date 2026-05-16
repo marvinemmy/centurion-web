@@ -1,6 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
-import createIntlMiddleware from 'next-intl/middleware'
 import { locales, defaultLocale } from './i18n/config'
 import { getDefaultCurrency } from './lib/currency'
 
@@ -29,12 +28,6 @@ const COUNTRY_TO_LOCALE: Record<string, string> = {
   SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', SD: 'ar',
   IQ: 'ar', SY: 'ar', JO: 'ar', KW: 'ar', QA: 'ar', BH: 'ar', OM: 'ar', YE: 'ar', LB: 'ar',
 }
-
-const intlMiddleware = createIntlMiddleware({
-  locales,
-  defaultLocale,
-  localePrefix: 'never',
-})
 
 function rateLimit(ip: string, limit: number): boolean {
   const now   = Date.now()
@@ -109,11 +102,17 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // 5. i18n — locale from cookie (localePrefix: 'never')
-  const res = intlMiddleware(request)
+  // 5. i18n — pass locale to next-intl via header (flat routes, no URL rewriting)
+  const localeCookie = request.cookies.get('NEXT_LOCALE')?.value
+  const locale = (locales as readonly string[]).includes(localeCookie ?? '') ? localeCookie! : defaultLocale
 
-  // Set geo locale + currency cookie on first visit (no redirect)
-  if (!request.cookies.get('NEXT_LOCALE')?.value) {
+  const reqHeaders = new Headers(request.headers)
+  reqHeaders.set('x-next-intl-locale', locale)
+
+  const res = NextResponse.next({ request: { headers: reqHeaders } })
+
+  // Set geo locale + currency cookie on first visit
+  if (!localeCookie && country) {
     const geoLocale = COUNTRY_TO_LOCALE[country]
     if (geoLocale) {
       res.cookies.set('NEXT_LOCALE', geoLocale, { path: '/', maxAge: 2592000, sameSite: 'lax' })
