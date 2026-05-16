@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { capiGuard } from '@/lib/capi-guard'
 
 // Google Ads Enhanced Conversions — server-side upload
 // Uses the Google Ads API Conversion Upload endpoint
@@ -54,6 +55,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let body: GoogleCapiBody
   try { body = (await req.json()) as GoogleCapiBody }
   catch { return NextResponse.json({ ok: false }, { status: 400 }) }
+
+  const guardError = capiGuard(req)
+  if (guardError) return NextResponse.json({ ok: false, reason: guardError }, { status: 403 })
 
   try {
     const accessToken = await getAccessToken()

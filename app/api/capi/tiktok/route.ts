@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { capiGuard } from '@/lib/capi-guard'
 
 // TikTok Events API — server-side forwarding
 
@@ -50,6 +51,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let body: TikTokCapiBody
   try { body = (await req.json()) as TikTokCapiBody }
   catch { return NextResponse.json({ ok: false }, { status: 400 }) }
+
+  const guardError = capiGuard(req, body.event)
+  if (guardError) return NextResponse.json({ ok: false, reason: guardError }, { status: 403 })
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
   const ua = req.headers.get('user-agent') ?? ''

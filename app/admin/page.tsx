@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? 'marvinpkeita@gmail.com'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? ''
 
 export default async function AdminDashboard() {
   const supabase = await createClient()

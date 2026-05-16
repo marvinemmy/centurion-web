@@ -9,6 +9,12 @@ export async function POST(req: NextRequest) {
   const { lessonId } = await req.json()
   if (!lessonId) return NextResponse.json({ error: 'Missing lessonId' }, { status: 400 })
 
+  // Verify user has an active paid plan before writing progress
+  const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single()
+  const plan = profile?.plan ?? 'free'
+  const hasPaidAccess = plan === 'monthly' || plan === 'lifetime' || plan === 'elite' || plan === 'pro'
+  if (!hasPaidAccess) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+
   // 1. Save lesson completion
   await supabase.from('lesson_progress').upsert(
     { user_id: user.id, lesson_id: lessonId, completed_at: new Date().toISOString() },

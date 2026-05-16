@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useTransition } from 'react'
+import { useState, useEffect, useTransition, useMemo } from 'react'
 import Link from 'next/link'
 import type { Course, CourseSection, Lesson } from '@/lib/lms'
 
@@ -11,8 +11,18 @@ interface Props {
   slug: string
 }
 
+function sanitizeHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<iframe[\s\S]*?>/gi, '')
+    .replace(/\s+on\w+="[^"]*"/gi, '')
+    .replace(/\s+on\w+='[^']*'/gi, '')
+    .replace(/javascript:/gi, '')
+}
+
 export default function LessonPlayerClient({ course, lesson, completedIds, hasAccess, slug }: Props) {
   const [completed, setCompleted] = useState(new Set(completedIds))
+  const safeContent = useMemo(() => lesson.content ? sanitizeHtml(lesson.content) : '', [lesson.content])
   const [isPending, startTransition] = useTransition()
   const sections = course.sections ?? []
 
@@ -121,8 +131,8 @@ export default function LessonPlayerClient({ course, lesson, completedIds, hasAc
               <p>Upgrade to access all {allLessons.length} lessons in this course.</p>
               <Link href="/pricing" className="btn-gold" style={{ width: '100%', justifyContent: 'center' }}>See plans →</Link>
             </div>
-          ) : lesson.content ? (
-            <div className="lms-lesson-body" dangerouslySetInnerHTML={{ __html: lesson.content }} />
+          ) : safeContent ? (
+            <div className="lms-lesson-body" dangerouslySetInnerHTML={{ __html: safeContent }} />
           ) : (
             <div className="lms-empty">
               <p>Content for this lesson is being prepared. Check back soon.</p>

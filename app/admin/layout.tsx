@@ -1,11 +1,16 @@
-'use client'
-import { useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import AdminLayoutClient from './AdminLayoutClient'
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
-  const [collapsed, setCollapsed] = useState(false)
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? ''
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user || !ADMIN_EMAIL || user.email !== ADMIN_EMAIL) redirect('/login')
+
+  return <AdminLayoutClient>{children}</AdminLayoutClient>
+}
 
   const nav = [
     { href: '/admin', label: 'Dashboard', icon: '▦', exact: true },

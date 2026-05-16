@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { capiGuard } from '@/lib/capi-guard'
 
 // Meta Conversions API — server-side event forwarding
 // Runs in parallel with client pixel for deduplication via event_id
@@ -48,6 +49,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let body: CapiBody
   try { body = (await req.json()) as CapiBody }
   catch { return NextResponse.json({ ok: false }, { status: 400 }) }
+
+  const guardError = capiGuard(req, body.event)
+  if (guardError) return NextResponse.json({ ok: false, reason: guardError }, { status: 403 })
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
   const ua = req.headers.get('user-agent') ?? ''
