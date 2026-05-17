@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "DE METHODE — VIER FASEN",
+        "disc001": "SEO, betaalde advertenties, e-mail, merkstrategie",
+        "disc002": "Conversie, landingspagina's, leadgeneratie",
+        "disc003": "Online bedrijfssystemen & strategie",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Productiviteit, focus, mentale modellen"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Gerelateerde artikelen"
+        "relatedArticles": "Gerelateerde artikelen",
+        "readArticle": "LEES ARTIKEL →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORTEREN",
+        "sortDefault": "Standaard",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Reeksen",
+        "seriesOnly": "Alleen reeksen",
+        "resetFilters": "Filters resetten",
+        "noResultsFor": "Geen cursus gevonden voor \"{q}\"",
+        "noResultsEmpty": "Geen cursus gevonden."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Contact opnemen →",
         "valueBar": "LEVENSLANG VS MAANDELIJKS",
         "valueNote": "Levenslang is terugverdiend na {n} maanden"
+    },
+    "podcastHome": {
+        "eyebrow": "DE MARCUS VANCE PODCAST — SEIZOEN 2026",
+        "includedBadge": "Inbegrepen bij lidmaatschap",
+        "label": "PODCAST — EXCLUSIEVE AUDIO",
+        "title": "Het draaiboek,",
+        "titleEm": "in audio.",
+        "sub": "Marketingstrategieën, bedrijfssystemen, mindset — gedestilleerd in gerichte afleveringen. Exclusief voor Maandelijkse en Lifetime leden.",
+        "check1": "Marketing & Groeistrategieën",
+        "check2": "Bedrijfssystemen & funnels",
+        "check3": "Mindset & prestaties",
+        "check4": "Nieuwe afleveringen elke week",
+        "memberBadge": "INBEGREPEN BIJ LIDMAATSCHAP · GRATIS 3-MIN VOORBEELD",
+        "cta1": "Abonneer om te luisteren →",
+        "cta2": "Verken alle reeksen →",
+        "statSeries": "Reeksen",
+        "statEpisodes": "Afleveringen",
+        "statHours": "audio",
+        "allSeriesLabel": "ALLE REEKSEN",
+        "showsSuffix": "SHOWS",
+        "seeAll": "Bekijk alles →",
+        "placeholderTitle": "Luister naar de volledige bibliotheek",
+        "placeholderSub": "Abonneer om elke reeks, elke aflevering te ontgrendelen — marketing, business, mindset en meer.",
+        "previewCta": "Voorbeeld afleveringen →",
+        "statCoursesIncluded": "Cursussen inbegrepen",
+        "signIn": "Inloggen",
+        "episodesBadge": "{n} afleveringen",
+        "comingSoon": "Binnenkort",
+        "emptyTitle": "Afleveringen binnenkort",
+        "emptyBody": "Nieuwe afleveringen worden opgenomen. De volledige bibliotheek is binnenkort beschikbaar.",
+        "subscribeNow": "Nu abonneren →"
     }
 }

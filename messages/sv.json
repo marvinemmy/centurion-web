@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "METODEN — FYRA FASER",
+        "disc001": "SEO, betald annonsering, e-post, varumärkesstrategi",
+        "disc002": "Konvertering, landningssidor, leadgenerering",
+        "disc003": "Online-affärssystem & strategi",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Produktivitet, fokus, mentala modeller"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Relaterade artiklar"
+        "relatedArticles": "Relaterade artiklar",
+        "readArticle": "LÄS ARTIKEL →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORTERA",
+        "sortDefault": "Standard",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Serier",
+        "seriesOnly": "Endast serier",
+        "resetFilters": "Återställ filter",
+        "noResultsFor": "Ingen kurs hittad för \"{q}\"",
+        "noResultsEmpty": "Ingen kurs hittad."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Kontakta support →",
         "valueBar": "LIVSTID VS MÅNADSVIS",
         "valueNote": "Livstid lönar sig efter {n} månader"
+    },
+    "podcastHome": {
+        "eyebrow": "MARCUS VANCE PODCAST — SÄSONG 2026",
+        "includedBadge": "Ingår med medlemskap",
+        "label": "PODCAST — EXKLUSIVT LJUD",
+        "title": "Spelplanen,",
+        "titleEm": "som ljud.",
+        "sub": "Marknadsföringsstrategier, affärssystem, mindset — destillerade till fokuserade avsnitt. Exklusivt för Månads- och Livstidsmedlemmar.",
+        "check1": "Marknadsföring & Tillväxtstrategier",
+        "check2": "Affärssystem & trattar",
+        "check3": "Mindset & prestation",
+        "check4": "Nya avsnitt varje vecka",
+        "memberBadge": "INGÅR MED MEDLEMSKAP · GRATIS 3 MIN FÖRHANDSGRANSKNING",
+        "cta1": "Prenumerera för att lyssna →",
+        "cta2": "Utforska alla serier →",
+        "statSeries": "Serier",
+        "statEpisodes": "Avsnitt",
+        "statHours": "ljud",
+        "allSeriesLabel": "ALLA SERIER",
+        "showsSuffix": "SHOWER",
+        "seeAll": "Se alla →",
+        "placeholderTitle": "Lyssna på hela biblioteket",
+        "placeholderSub": "Prenumerera för att låsa upp varje serie, varje avsnitt — marknadsföring, affärer, mindset och mer.",
+        "previewCta": "Förhandsgranska avsnitt →",
+        "statCoursesIncluded": "Kurser ingår",
+        "signIn": "Logga in",
+        "episodesBadge": "{n} avsnitt",
+        "comingSoon": "Kommer snart",
+        "emptyTitle": "Avsnitt kommer snart",
+        "emptyBody": "Nya avsnitt spelas in. Hela biblioteket kommer snart att vara tillgängligt.",
+        "subscribeNow": "Prenumerera nu →"
     }
 }

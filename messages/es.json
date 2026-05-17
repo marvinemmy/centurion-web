@@ -79,7 +79,16 @@
         "countPlural": "{n}",
         "access": "ACCESS →",
         "empty": "",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "ORDENAR",
+        "sortDefault": "Por defecto",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Series",
+        "seriesOnly": "Solo series",
+        "resetFilters": "Restablecer filtros",
+        "noResultsFor": "No se encontró ningún curso para \"{q}\"",
+        "noResultsEmpty": "No se encontró ningún curso."
     },
     "footer": {
         "tagline": "",
@@ -117,7 +126,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES",
-        "sectionTitle": ""
+        "sectionTitle": "",
+        "methodLabel": "EL MÉTODO — CUATRO FASES",
+        "disc001": "SEO, anuncios de pago, email, estrategia de marca",
+        "disc002": "Conversión, landing pages, generación de leads",
+        "disc003": "Sistemas y estrategia de negocio online",
+        "disc004": "Copywriting, vídeo, storytelling",
+        "disc005": "Productividad, enfoque, modelos mentales"
     },
     "testimonials": {
         "sectionLabel": "FIELD NOTES",
@@ -131,7 +146,8 @@
         "sectionTitleEm": "",
         "readAll": "→",
         "read": "→",
-        "relatedArticles": "Artículos relacionados"
+        "relatedArticles": "Artículos relacionados",
+        "readArticle": "LEER ARTÍCULO →"
     },
     "phases": [
         {
@@ -203,5 +219,36 @@
         "contactCta": "Contactar soporte →",
         "valueBar": "DE POR VIDA VS MENSUAL",
         "valueNote": "De por vida se amortiza después de {n} meses"
+    },
+    "podcastHome": {
+        "eyebrow": "EL PODCAST DE MARCUS VANCE — TEMPORADA 2026",
+        "includedBadge": "Incluido con la membresía",
+        "label": "PODCAST — AUDIO EXCLUSIVO",
+        "title": "El manual,",
+        "titleEm": "en audio.",
+        "sub": "Estrategias de marketing, sistemas de negocio, mentalidad — destilados en episodios enfocados. Exclusivo para miembros Mensual y De por vida.",
+        "check1": "Estrategias de Marketing y Crecimiento",
+        "check2": "Sistemas de negocio y embudos",
+        "check3": "Mentalidad y rendimiento",
+        "check4": "Nuevos episodios cada semana",
+        "memberBadge": "INCLUIDO CON LA MEMBRESÍA · VISTA PREVIA GRATIS DE 3 MIN",
+        "cta1": "Suscribirse para escuchar →",
+        "cta2": "Explorar todas las series →",
+        "statSeries": "Series",
+        "statEpisodes": "Episodios",
+        "statHours": "de audio",
+        "allSeriesLabel": "TODAS LAS SERIES",
+        "showsSuffix": "PROGRAMAS",
+        "seeAll": "Ver todo →",
+        "placeholderTitle": "Escucha la biblioteca completa",
+        "placeholderSub": "Suscríbete para desbloquear cada serie, cada episodio — marketing, negocios, mentalidad y más.",
+        "previewCta": "Vista previa de episodios →",
+        "statCoursesIncluded": "Cursos incluidos",
+        "signIn": "Iniciar sesión",
+        "episodesBadge": "{n} episodios",
+        "comingSoon": "Próximamente",
+        "emptyTitle": "Episodios próximamente",
+        "emptyBody": "Se están grabando nuevos episodios. La biblioteca completa estará disponible en breve.",
+        "subscribeNow": "Suscribirse ahora →"
     }
 }

@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "МЕТОД — ЧЕТЫРЕ ФАЗЫ",
+        "disc001": "SEO, платная реклама, email, стратегия бренда",
+        "disc002": "Конверсия, лендинги, лидогенерация",
+        "disc003": "Онлайн-бизнес системы и стратегия",
+        "disc004": "Копирайтинг, видео, сторителлинг",
+        "disc005": "Продуктивность, фокус, ментальные модели"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Похожие статьи"
+        "relatedArticles": "Похожие статьи",
+        "readArticle": "ЧИТАТЬ СТАТЬЮ →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "СОРТИРОВКА",
+        "sortDefault": "По умолчанию",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Серии",
+        "seriesOnly": "Только серии",
+        "resetFilters": "Сбросить фильтры",
+        "noResultsFor": "Курс не найден для «{q}»",
+        "noResultsEmpty": "Курс не найден."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Связаться с поддержкой →",
         "valueBar": "ПОЖИЗНЕННЫЙ VS ЕЖЕМЕСЯЧНЫЙ",
         "valueNote": "Пожизненный план окупается через {n} месяцев"
+    },
+    "podcastHome": {
+        "eyebrow": "ПОДКАСТ МАРКУСА ВЭНСА — СЕЗОН 2026",
+        "includedBadge": "Включено в подписку",
+        "label": "ПОДКАСТ — ЭКСКЛЮЗИВНОЕ АУДИО",
+        "title": "Плейбук,",
+        "titleEm": "в аудио.",
+        "sub": "Маркетинговые стратегии, бизнес-системы, майнд-сет — дистиллированные в сфокусированные эпизоды. Эксклюзивно для месячных и пожизненных участников.",
+        "check1": "Стратегии маркетинга и роста",
+        "check2": "Бизнес-системы и воронки",
+        "check3": "Майнд-сет и эффективность",
+        "check4": "Новые эпизоды каждую неделю",
+        "memberBadge": "ВКЛЮЧЕНО В ПОДПИСКУ · БЕСПЛАТНЫЙ ПРЕДПРОСМОТР 3 МИН",
+        "cta1": "Подписаться и слушать →",
+        "cta2": "Изучить все серии →",
+        "statSeries": "Серии",
+        "statEpisodes": "Эпизоды",
+        "statHours": "аудио",
+        "allSeriesLabel": "ВСЕ СЕРИИ",
+        "showsSuffix": "ШОУS",
+        "seeAll": "Смотреть все →",
+        "placeholderTitle": "Слушайте всю библиотеку",
+        "placeholderSub": "Подпишитесь, чтобы разблокировать каждую серию, каждый эпизод — маркетинг, бизнес, майнд-сет и многое другое.",
+        "previewCta": "Предпросмотр эпизодов →",
+        "statCoursesIncluded": "Курсы включены",
+        "signIn": "Войти",
+        "episodesBadge": "{n} эпизодов",
+        "comingSoon": "Скоро",
+        "emptyTitle": "Эпизоды скоро",
+        "emptyBody": "Записываются новые эпизоды. Полная библиотека будет доступна в ближайшее время.",
+        "subscribeNow": "Подписаться сейчас →"
     }
 }

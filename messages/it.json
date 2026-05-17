@@ -79,7 +79,16 @@
         "countPlural": "{n}",
         "access": "ACCESS →",
         "empty": "",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "ORDINA",
+        "sortDefault": "Predefinito",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Serie",
+        "seriesOnly": "Solo serie",
+        "resetFilters": "Reimposta filtri",
+        "noResultsFor": "Nessun corso trovato per \"{q}\"",
+        "noResultsEmpty": "Nessun corso trovato."
     },
     "footer": {
         "tagline": "",
@@ -117,7 +126,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES",
-        "sectionTitle": ""
+        "sectionTitle": "",
+        "methodLabel": "IL METODO — QUATTRO FASI",
+        "disc001": "SEO, annunci a pagamento, email, strategia del brand",
+        "disc002": "Conversione, landing page, lead generation",
+        "disc003": "Sistemi di business online e strategia",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Produttività, focus, modelli mentali"
     },
     "testimonials": {
         "sectionLabel": "FIELD NOTES",
@@ -131,7 +146,8 @@
         "sectionTitleEm": "",
         "readAll": "→",
         "read": "→",
-        "relatedArticles": "Articoli correlati"
+        "relatedArticles": "Articoli correlati",
+        "readArticle": "LEGGI ARTICOLO →"
     },
     "phases": [
         {
@@ -203,5 +219,36 @@
         "contactCta": "Contatta il supporto →",
         "valueBar": "A VITA VS MENSILE",
         "valueNote": "A vita si ripaga dopo {n} mesi"
+    },
+    "podcastHome": {
+        "eyebrow": "IL PODCAST DI MARCUS VANCE — STAGIONE 2026",
+        "includedBadge": "Incluso nell'abbonamento",
+        "label": "PODCAST — AUDIO ESCLUSIVO",
+        "title": "Il manuale,",
+        "titleEm": "in audio.",
+        "sub": "Strategie di marketing, sistemi di business, mentalità — distillati in episodi focalizzati. Esclusivo per i membri Mensili e A vita.",
+        "check1": "Strategie di Marketing & Crescita",
+        "check2": "Sistemi di business & funnel",
+        "check3": "Mentalità & performance",
+        "check4": "Nuovi episodi ogni settimana",
+        "memberBadge": "INCLUSO NELL'ABBONAMENTO · ANTEPRIMA GRATUITA 3 MIN",
+        "cta1": "Abbonati per ascoltare →",
+        "cta2": "Esplora tutte le serie →",
+        "statSeries": "Serie",
+        "statEpisodes": "Episodi",
+        "statHours": "di audio",
+        "allSeriesLabel": "TUTTE LE SERIE",
+        "showsSuffix": "PROGRAMMI",
+        "seeAll": "Vedi tutto →",
+        "placeholderTitle": "Ascolta la libreria completa",
+        "placeholderSub": "Abbonati per sbloccare ogni serie, ogni episodio — marketing, business, mentalità e altro.",
+        "previewCta": "Anteprima episodi →",
+        "statCoursesIncluded": "Corsi inclusi",
+        "signIn": "Accedi",
+        "episodesBadge": "{n} episodi",
+        "comingSoon": "Prossimamente",
+        "emptyTitle": "Episodi prossimamente",
+        "emptyBody": "Nuovi episodi sono in fase di registrazione. La libreria completa sarà disponibile a breve.",
+        "subscribeNow": "Abbonati ora →"
     }
 }

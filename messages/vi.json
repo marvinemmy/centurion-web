@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "PHƯƠNG PHÁP — BỐN GIAI ĐOẠN",
+        "disc001": "SEO, quảng cáo trả phí, email, chiến lược thương hiệu",
+        "disc002": "Chuyển đổi, trang đích, tạo khách hàng tiềm năng",
+        "disc003": "Hệ thống kinh doanh trực tuyến và chiến lược",
+        "disc004": "Viết quảng cáo, video, kể chuyện",
+        "disc005": "Năng suất, tập trung, mô hình tư duy"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Bài viết liên quan"
+        "relatedArticles": "Bài viết liên quan",
+        "readArticle": "ĐỌC BÀI VIẾT →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SẮP XẾP",
+        "sortDefault": "Mặc định",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Chuỗi",
+        "seriesOnly": "Chỉ chuỗi",
+        "resetFilters": "Đặt lại bộ lọc",
+        "noResultsFor": "Không tìm thấy khóa học cho \"{q}\"",
+        "noResultsEmpty": "Không tìm thấy khóa học."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Liên hệ hỗ trợ →",
         "valueBar": "TRỌN ĐỜI VS HÀNG THÁNG",
         "valueNote": "Trọn đời hoàn vốn sau {n} tháng"
+    },
+    "podcastHome": {
+        "eyebrow": "PODCAST MARCUS VANCE — MÙA 2026",
+        "includedBadge": "Bao gồm trong tư cách thành viên",
+        "label": "PODCAST — ÂM THANH ĐỘC QUYỀN",
+        "title": "Cẩm nang,",
+        "titleEm": "qua âm thanh.",
+        "sub": "Chiến lược marketing, hệ thống kinh doanh, tư duy — chắt lọc thành các tập trung tâm. Độc quyền cho thành viên Hàng tháng và Trọn đời.",
+        "check1": "Chiến lược Marketing & Tăng trưởng",
+        "check2": "Hệ thống kinh doanh & phễu",
+        "check3": "Tư duy & hiệu suất",
+        "check4": "Tập mới mỗi tuần",
+        "memberBadge": "BAO GỒM TRONG TƯ CÁCH THÀNH VIÊN · XEM TRƯỚC MIỄN PHÍ 3 PHÚT",
+        "cta1": "Đăng ký để nghe →",
+        "cta2": "Khám phá tất cả chuỗi →",
+        "statSeries": "Chuỗi",
+        "statEpisodes": "Tập",
+        "statHours": "âm thanh",
+        "allSeriesLabel": "TẤT CẢ CHUỖI",
+        "showsSuffix": "CHƯƠNG TRÌNH",
+        "seeAll": "Xem tất cả →",
+        "placeholderTitle": "Nghe toàn bộ thư viện",
+        "placeholderSub": "Đăng ký để mở khóa mọi chuỗi, mọi tập — marketing, kinh doanh, tư duy và hơn thế nữa.",
+        "previewCta": "Xem trước các tập →",
+        "statCoursesIncluded": "Bao gồm khóa học",
+        "signIn": "Đăng nhập",
+        "episodesBadge": "{n} tập",
+        "comingSoon": "Sắp ra mắt",
+        "emptyTitle": "Các tập sắp ra mắt",
+        "emptyBody": "Các tập mới đang được ghi âm. Thư viện đầy đủ sẽ sớm có mặt.",
+        "subscribeNow": "Đăng ký ngay →"
     }
 }

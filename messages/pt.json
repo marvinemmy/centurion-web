@@ -79,7 +79,16 @@
         "countPlural": "{n}",
         "access": "ACCESS →",
         "empty": "",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "ORDENAR",
+        "sortDefault": "Padrão",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Séries",
+        "seriesOnly": "Apenas séries",
+        "resetFilters": "Redefinir filtros",
+        "noResultsFor": "Nenhum curso encontrado para \"{q}\"",
+        "noResultsEmpty": "Nenhum curso encontrado."
     },
     "footer": {
         "tagline": "",
@@ -117,7 +126,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES",
-        "sectionTitle": ""
+        "sectionTitle": "",
+        "methodLabel": "O MÉTODO — QUATRO FASES",
+        "disc001": "SEO, anúncios pagos, email, estratégia de marca",
+        "disc002": "Conversão, landing pages, geração de leads",
+        "disc003": "Sistemas e estratégia de negócio online",
+        "disc004": "Copywriting, vídeo, storytelling",
+        "disc005": "Produtividade, foco, modelos mentais"
     },
     "testimonials": {
         "sectionLabel": "FIELD NOTES",
@@ -131,7 +146,8 @@
         "sectionTitleEm": "",
         "readAll": "→",
         "read": "→",
-        "relatedArticles": "Artigos relacionados"
+        "relatedArticles": "Artigos relacionados",
+        "readArticle": "LER ARTIGO →"
     },
     "phases": [
         {
@@ -203,5 +219,36 @@
         "contactCta": "Contatar suporte →",
         "valueBar": "VITALÍCIO VS MENSAL",
         "valueNote": "Vitalício se paga após {n} meses"
+    },
+    "podcastHome": {
+        "eyebrow": "O PODCAST DE MARCUS VANCE — TEMPORADA 2026",
+        "includedBadge": "Incluído na assinatura",
+        "label": "PODCAST — ÁUDIO EXCLUSIVO",
+        "title": "O manual,",
+        "titleEm": "em áudio.",
+        "sub": "Estratégias de marketing, sistemas de negócio, mentalidade — destilados em episódios focados. Exclusivo para membros Mensais e Vitalícios.",
+        "check1": "Estratégias de Marketing & Crescimento",
+        "check2": "Sistemas de negócio & funis",
+        "check3": "Mentalidade & desempenho",
+        "check4": "Novos episódios toda semana",
+        "memberBadge": "INCLUÍDO NA ASSINATURA · PRÉVIA GRÁTIS DE 3 MIN",
+        "cta1": "Assinar para ouvir →",
+        "cta2": "Explorar todas as séries →",
+        "statSeries": "Séries",
+        "statEpisodes": "Episódios",
+        "statHours": "de áudio",
+        "allSeriesLabel": "TODAS AS SÉRIES",
+        "showsSuffix": "PROGRAMAS",
+        "seeAll": "Ver tudo →",
+        "placeholderTitle": "Ouça a biblioteca completa",
+        "placeholderSub": "Assine para desbloquear cada série, cada episódio — marketing, negócios, mentalidade e mais.",
+        "previewCta": "Prévia dos episódios →",
+        "statCoursesIncluded": "Cursos incluídos",
+        "signIn": "Entrar",
+        "episodesBadge": "{n} episódios",
+        "comingSoon": "Em breve",
+        "emptyTitle": "Episódios em breve",
+        "emptyBody": "Novos episódios estão sendo gravados. A biblioteca completa estará disponível em breve.",
+        "subscribeNow": "Assinar agora →"
     }
 }

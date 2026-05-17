@@ -79,7 +79,16 @@
         "countPlural": "{n}",
         "access": "ACCESS →",
         "empty": "",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORTIEREN",
+        "sortDefault": "Standard",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Serien",
+        "seriesOnly": "Nur Serien",
+        "resetFilters": "Filter zurücksetzen",
+        "noResultsFor": "Kein Kurs gefunden für „{q}\"",
+        "noResultsEmpty": "Kein Kurs gefunden."
     },
     "footer": {
         "tagline": "",
@@ -117,7 +126,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES",
-        "sectionTitle": ""
+        "sectionTitle": "",
+        "methodLabel": "DIE METHODE — VIER PHASEN",
+        "disc001": "SEO, bezahlte Werbung, E-Mail, Markenstrategie",
+        "disc002": "Conversion, Landing Pages, Lead-Generierung",
+        "disc003": "Online-Business-Systeme & Strategie",
+        "disc004": "Copywriting, Video, Storytelling",
+        "disc005": "Produktivität, Fokus, mentale Modelle"
     },
     "testimonials": {
         "sectionLabel": "FIELD NOTES",
@@ -131,7 +146,8 @@
         "sectionTitleEm": "",
         "readAll": "→",
         "read": "→",
-        "relatedArticles": "Ähnliche Artikel"
+        "relatedArticles": "Ähnliche Artikel",
+        "readArticle": "ARTIKEL LESEN →"
     },
     "phases": [
         {
@@ -203,5 +219,36 @@
         "contactCta": "Support kontaktieren →",
         "valueBar": "LEBENSLANG VS MONATLICH",
         "valueNote": "Lebenslang lohnt sich nach {n} Monaten"
+    },
+    "podcastHome": {
+        "eyebrow": "DER MARCUS VANCE PODCAST — SEASON 2026",
+        "includedBadge": "Im Abonnement enthalten",
+        "label": "PODCAST — EXKLUSIVES AUDIO",
+        "title": "Das Playbook,",
+        "titleEm": "auf Audio.",
+        "sub": "Marketing-Strategien, Business-Systeme, Mindset — destilliert in fokussierte Episoden. Exklusiv für Monats- und Lifetime-Mitglieder.",
+        "check1": "Marketing & Wachstumsstrategien",
+        "check2": "Business-Systeme & Funnels",
+        "check3": "Mindset & Leistung",
+        "check4": "Neue Episoden jede Woche",
+        "memberBadge": "IM ABONNEMENT ENTHALTEN · 3 MIN GRATIS-VORSCHAU",
+        "cta1": "Abonnieren zum Hören →",
+        "cta2": "Alle Serien erkunden →",
+        "statSeries": "Serien",
+        "statEpisodes": "Episoden",
+        "statHours": "Audio",
+        "allSeriesLabel": "ALLE SERIEN",
+        "showsSuffix": "SENDUNGEN",
+        "seeAll": "Alle anzeigen →",
+        "placeholderTitle": "Ganze Bibliothek anhören",
+        "placeholderSub": "Abonnieren, um alle Serien und Episoden zu entsperren — Marketing, Business, Mindset und mehr.",
+        "previewCta": "Episoden-Vorschau →",
+        "statCoursesIncluded": "Kurse enthalten",
+        "signIn": "Anmelden",
+        "episodesBadge": "{n} Episoden",
+        "comingSoon": "Demnächst",
+        "emptyTitle": "Episoden demnächst verfügbar",
+        "emptyBody": "Neue Episoden werden aufgenommen. Die vollständige Bibliothek wird in Kürze verfügbar sein.",
+        "subscribeNow": "Jetzt abonnieren →"
     }
 }

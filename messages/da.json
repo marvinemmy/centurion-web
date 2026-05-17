@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "METODEN — FIRE FASER",
+        "disc001": "SEO, betalt annoncering, e-mail, brandstrategi",
+        "disc002": "Konvertering, landingssider, lead-generering",
+        "disc003": "Online-forretningssystemer & strategi",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Produktivitet, fokus, mentale modeller"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Relaterede artikler"
+        "relatedArticles": "Relaterede artikler",
+        "readArticle": "LÆS ARTIKEL →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORTÉR",
+        "sortDefault": "Standard",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Serier",
+        "seriesOnly": "Kun serier",
+        "resetFilters": "Nulstil filtre",
+        "noResultsFor": "Intet kursus fundet for \"{q}\"",
+        "noResultsEmpty": "Intet kursus fundet."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Kontakt support →",
         "valueBar": "LIVSTID VS MÅNEDLIG",
         "valueNote": "Livstid betaler sig efter {n} måneder"
+    },
+    "podcastHome": {
+        "eyebrow": "MARCUS VANCE PODCAST — SÆSON 2026",
+        "includedBadge": "Inkluderet med medlemskab",
+        "label": "PODCAST — EKSKLUSIV LYD",
+        "title": "Spillebogen,",
+        "titleEm": "som lyd.",
+        "sub": "Marketingstrategier, forretningssystemer, mindset — destilleret til fokuserede episoder. Eksklusivt for Månedlige og Livstidsmedlemmer.",
+        "check1": "Marketing & Vækststrategier",
+        "check2": "Forretningssystemer & tragte",
+        "check3": "Mindset & præstation",
+        "check4": "Nye episoder hver uge",
+        "memberBadge": "INKLUDERET MED MEDLEMSKAB · GRATIS 3 MIN FORHÅNDSVISNING",
+        "cta1": "Abonner for at lytte →",
+        "cta2": "Udforsk alle serier →",
+        "statSeries": "Serier",
+        "statEpisodes": "Episoder",
+        "statHours": "lyd",
+        "allSeriesLabel": "ALLE SERIER",
+        "showsSuffix": "SHOWS",
+        "seeAll": "Se alle →",
+        "placeholderTitle": "Lyt til hele biblioteket",
+        "placeholderSub": "Abonner for at låse op for hver serie, hver episode — marketing, forretning, mindset og mere.",
+        "previewCta": "Forhåndsvis episoder →",
+        "statCoursesIncluded": "Kurser inkluderet",
+        "signIn": "Log ind",
+        "episodesBadge": "{n} episoder",
+        "comingSoon": "Kommer snart",
+        "emptyTitle": "Episoder kommer snart",
+        "emptyBody": "Nye episoder optages. Det fulde bibliotek vil snart være tilgængeligt.",
+        "subscribeNow": "Abonner nu →"
     }
 }

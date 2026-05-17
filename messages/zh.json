@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "方法论 — 四个阶段",
+        "disc001": "SEO、付费广告、电子邮件、品牌策略",
+        "disc002": "转化、落地页、获客",
+        "disc003": "在线商业系统与策略",
+        "disc004": "文案、视频、讲故事",
+        "disc005": "效率、专注、思维模型"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "相关文章"
+        "relatedArticles": "相关文章",
+        "readArticle": "阅读文章 →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "排序",
+        "sortDefault": "默认",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "系列",
+        "seriesOnly": "仅系列",
+        "resetFilters": "重置筛选",
+        "noResultsFor": "未找到\"{q}\"相关课程",
+        "noResultsEmpty": "未找到课程。"
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "联系客服 →",
         "valueBar": "终身 VS 月度",
         "valueNote": "终身计划在{n}个月后回本"
+    },
+    "podcastHome": {
+        "eyebrow": "MARCUS VANCE播客 — 2026赛季",
+        "includedBadge": "会员包含",
+        "label": "播客 — 独家音频",
+        "title": "实战手册，",
+        "titleEm": "用音频。",
+        "sub": "营销策略、商业系统、心态 — 提炼为专注的播客节目。仅限月度和终身会员。",
+        "check1": "营销与增长策略",
+        "check2": "商业系统与漏斗",
+        "check3": "心态与绩效",
+        "check4": "每周新节目",
+        "memberBadge": "会员包含 · 免费3分钟预览",
+        "cta1": "订阅收听 →",
+        "cta2": "探索所有系列 →",
+        "statSeries": "系列",
+        "statEpisodes": "节目",
+        "statHours": "音频",
+        "allSeriesLabel": "全部系列",
+        "showsSuffix": "节目",
+        "seeAll": "查看全部 →",
+        "placeholderTitle": "收听完整库",
+        "placeholderSub": "订阅以解锁每个系列、每个节目 — 营销、商业、心态等。",
+        "previewCta": "预览节目 →",
+        "statCoursesIncluded": "含课程",
+        "signIn": "登录",
+        "episodesBadge": "{n}集",
+        "comingSoon": "即将推出",
+        "emptyTitle": "节目即将推出",
+        "emptyBody": "新节目正在录制中，完整库即将上线。",
+        "subscribeNow": "立即订阅 →"
     }
 }

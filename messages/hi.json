@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "विधि — चार चरण",
+        "disc001": "SEO, पेड विज्ञापन, ईमेल, ब्रांड रणनीति",
+        "disc002": "रूपांतरण, लैंडिंग पेज, लीड जनरेशन",
+        "disc003": "ऑनलाइन व्यापार प्रणाली और रणनीति",
+        "disc004": "कॉपीराइटिंग, वीडियो, स्टोरीटेलिंग",
+        "disc005": "उत्पादकता, फोकस, मानसिक मॉडल"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "संबंधित लेख"
+        "relatedArticles": "संबंधित लेख",
+        "readArticle": "लेख पढ़ें →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "क्रमबद्ध",
+        "sortDefault": "डिफ़ॉल्ट",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "श्रृंखलाएं",
+        "seriesOnly": "केवल श्रृंखलाएं",
+        "resetFilters": "फ़िल्टर रीसेट करें",
+        "noResultsFor": "\"{q}\" के लिए कोई कोर्स नहीं मिला",
+        "noResultsEmpty": "कोई कोर्स नहीं मिला।"
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "सहायता से संपर्क करें →",
         "valueBar": "आजीवन बनाम मासिक",
         "valueNote": "आजीवन {n} महीनों के बाद भुगतान करता है"
+    },
+    "podcastHome": {
+        "eyebrow": "मार्कस वांस पॉडकास्ट — सीज़न 2026",
+        "includedBadge": "सदस्यता में शामिल",
+        "label": "पॉडकास्ट — एक्सक्लूसिव ऑडियो",
+        "title": "प्लेबुक,",
+        "titleEm": "ऑडियो में।",
+        "sub": "मार्केटिंग रणनीतियाँ, व्यापार प्रणालियाँ, माइंडसेट — केंद्रित एपिसोड में आसवित। मासिक और आजीवन सदस्यों के लिए एक्सक्लूसिव।",
+        "check1": "मार्केटिंग & ग्रोथ रणनीतियाँ",
+        "check2": "व्यापार प्रणालियाँ & फ़नल",
+        "check3": "माइंडसेट & प्रदर्शन",
+        "check4": "हर हफ्ते नए एपिसोड",
+        "memberBadge": "सदस्यता में शामिल · 3 मिनट मुफ्त पूर्वावलोकन",
+        "cta1": "सुनने के लिए सदस्यता लें →",
+        "cta2": "सभी श्रृंखलाएं देखें →",
+        "statSeries": "श्रृंखलाएं",
+        "statEpisodes": "एपिसोड",
+        "statHours": "ऑडियो",
+        "allSeriesLabel": "सभी श्रृंखलाएं",
+        "showsSuffix": "शो",
+        "seeAll": "सब देखें →",
+        "placeholderTitle": "पूरी लाइब्रेरी सुनें",
+        "placeholderSub": "हर श्रृंखला, हर एपिसोड अनलॉक करने के लिए सदस्यता लें — मार्केटिंग, व्यापार, माइंडसेट और अधिक।",
+        "previewCta": "एपिसोड पूर्वावलोकन →",
+        "statCoursesIncluded": "कोर्स शामिल",
+        "signIn": "साइन इन",
+        "episodesBadge": "{n} एपिसोड",
+        "comingSoon": "जल्द आ रहा है",
+        "emptyTitle": "एपिसोड जल्द आ रहे हैं",
+        "emptyBody": "नए एपिसोड रिकॉर्ड किए जा रहे हैं। पूरी लाइब्रेरी जल्द उपलब्ध होगी।",
+        "subscribeNow": "अभी सदस्यता लें →"
     }
 }

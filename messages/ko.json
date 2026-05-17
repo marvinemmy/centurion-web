@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "방법론 — 4단계",
+        "disc001": "SEO, 유료 광고, 이메일, 브랜드 전략",
+        "disc002": "전환, 랜딩 페이지, 리드 생성",
+        "disc003": "온라인 비즈니스 시스템 및 전략",
+        "disc004": "카피라이팅, 영상, 스토리텔링",
+        "disc005": "생산성, 집중력, 멘탈 모델"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "관련 기사"
+        "relatedArticles": "관련 기사",
+        "readArticle": "기사 읽기 →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "정렬",
+        "sortDefault": "기본",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "시리즈",
+        "seriesOnly": "시리즈만",
+        "resetFilters": "필터 초기화",
+        "noResultsFor": "\"{q}\"에 대한 강좌를 찾을 수 없습니다",
+        "noResultsEmpty": "강좌를 찾을 수 없습니다."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "지원팀 문의 →",
         "valueBar": "평생 VS 월간",
         "valueNote": "평생 플랜은 {n}개월 후에 본전을 회수합니다"
+    },
+    "podcastHome": {
+        "eyebrow": "마커스 밴스 팟캐스트 — 2026 시즌",
+        "includedBadge": "멤버십에 포함",
+        "label": "팟캐스트 — 독점 오디오",
+        "title": "플레이북,",
+        "titleEm": "오디오로.",
+        "sub": "마케팅 전략, 비즈니스 시스템, 마인드셋 — 집중적인 에피소드로 압축. 월간 및 평생 회원 전용.",
+        "check1": "마케팅 & 성장 전략",
+        "check2": "비즈니스 시스템 & 퍼널",
+        "check3": "마인드셋 & 퍼포먼스",
+        "check4": "매주 새 에피소드",
+        "memberBadge": "멤버십 포함 · 3분 무료 미리보기",
+        "cta1": "구독하여 듣기 →",
+        "cta2": "모든 시리즈 탐색 →",
+        "statSeries": "시리즈",
+        "statEpisodes": "에피소드",
+        "statHours": "오디오",
+        "allSeriesLabel": "모든 시리즈",
+        "showsSuffix": "프로그램",
+        "seeAll": "모두 보기 →",
+        "placeholderTitle": "전체 라이브러리 듣기",
+        "placeholderSub": "모든 시리즈, 모든 에피소드를 잠금 해제하려면 구독 — 마케팅, 비즈니스, 마인드셋 등.",
+        "previewCta": "에피소드 미리보기 →",
+        "statCoursesIncluded": "강좌 포함",
+        "signIn": "로그인",
+        "episodesBadge": "{n}개 에피소드",
+        "comingSoon": "곧 출시",
+        "emptyTitle": "에피소드 곧 출시",
+        "emptyBody": "새 에피소드가 녹음 중입니다. 전체 라이브러리가 곧 제공될 예정입니다.",
+        "subscribeNow": "지금 구독 →"
     }
 }

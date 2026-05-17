@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "メソッド — 4つのフェーズ",
+        "disc001": "SEO、有料広告、メール、ブランド戦略",
+        "disc002": "コンバージョン、ランディングページ、リード獲得",
+        "disc003": "オンラインビジネスシステムと戦略",
+        "disc004": "コピーライティング、動画、ストーリーテリング",
+        "disc005": "生産性、集中力、メンタルモデル"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "関連記事"
+        "relatedArticles": "関連記事",
+        "readArticle": "記事を読む →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "並べ替え",
+        "sortDefault": "デフォルト",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "シリーズ",
+        "seriesOnly": "シリーズのみ",
+        "resetFilters": "フィルターをリセット",
+        "noResultsFor": "「{q}」のコースが見つかりません",
+        "noResultsEmpty": "コースが見つかりません。"
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "サポートに連絡 →",
         "valueBar": "生涯 VS 月額",
         "valueNote": "生涯プランは{n}ヶ月で元が取れます"
+    },
+    "podcastHome": {
+        "eyebrow": "マーカス・ヴァンスポッドキャスト — 2026シーズン",
+        "includedBadge": "メンバーシップ特典",
+        "label": "ポッドキャスト — 限定オーディオ",
+        "title": "プレイブック、",
+        "titleEm": "オーディオで。",
+        "sub": "マーケティング戦略、ビジネスシステム、マインドセット — 集中したエピソードに凝縮。月次・生涯会員限定。",
+        "check1": "マーケティング＆グロース戦略",
+        "check2": "ビジネスシステム＆ファネル",
+        "check3": "マインドセット＆パフォーマンス",
+        "check4": "毎週新エピソード配信",
+        "memberBadge": "メンバーシップ特典 · 3分無料プレビュー",
+        "cta1": "購読して聴く →",
+        "cta2": "全シリーズを探索 →",
+        "statSeries": "シリーズ",
+        "statEpisodes": "エピソード",
+        "statHours": "の音声",
+        "allSeriesLabel": "全シリーズ",
+        "showsSuffix": "番組",
+        "seeAll": "すべて見る →",
+        "placeholderTitle": "全ライブラリを聴く",
+        "placeholderSub": "全シリーズ、全エピソードを解放するために購読 — マーケティング、ビジネス、マインドセットなど。",
+        "previewCta": "エピソードプレビュー →",
+        "statCoursesIncluded": "コース含む",
+        "signIn": "サインイン",
+        "episodesBadge": "{n}エピソード",
+        "comingSoon": "近日公開",
+        "emptyTitle": "エピソード近日公開",
+        "emptyBody": "新しいエピソードを録音中です。完全なライブラリはまもなく利用可能になります。",
+        "subscribeNow": "今すぐ購読 →"
     }
 }

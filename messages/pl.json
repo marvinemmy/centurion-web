@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "METODA — CZTERY FAZY",
+        "disc001": "SEO, płatne reklamy, email, strategia marki",
+        "disc002": "Konwersja, strony docelowe, generowanie leadów",
+        "disc003": "Systemy biznesu online i strategia",
+        "disc004": "Copywriting, wideo, storytelling",
+        "disc005": "Produktywność, skupienie, modele mentalne"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Powiązane artykuły"
+        "relatedArticles": "Powiązane artykuły",
+        "readArticle": "CZYTAJ ARTYKUŁ →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORTUJ",
+        "sortDefault": "Domyślnie",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Serie",
+        "seriesOnly": "Tylko serie",
+        "resetFilters": "Resetuj filtry",
+        "noResultsFor": "Nie znaleziono kursu dla „{q}\"",
+        "noResultsEmpty": "Nie znaleziono kursu."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Skontaktuj się z pomocą →",
         "valueBar": "DOŻYWOTNI VS MIESIĘCZNY",
         "valueNote": "Dożywotni zwraca się po {n} miesiącach"
+    },
+    "podcastHome": {
+        "eyebrow": "PODCAST MARCUSA VANCE — SEZON 2026",
+        "includedBadge": "W zestawie z członkostwem",
+        "label": "PODCAST — EKSKLUZYWNE AUDIO",
+        "title": "Playbook,",
+        "titleEm": "w audio.",
+        "sub": "Strategie marketingowe, systemy biznesowe, mindset — skondensowane w skupionych odcinkach. Ekskluzywnie dla członków Miesięcznych i Dożywotnich.",
+        "check1": "Strategie Marketingu & Wzrostu",
+        "check2": "Systemy biznesu & lejki",
+        "check3": "Mindset & wydajność",
+        "check4": "Nowe odcinki co tydzień",
+        "memberBadge": "W ZESTAWIE Z CZŁONKOSTWEM · BEZPŁATNY PODGLĄD 3 MIN",
+        "cta1": "Subskrybuj, aby słuchać →",
+        "cta2": "Odkryj wszystkie serie →",
+        "statSeries": "Serie",
+        "statEpisodes": "Odcinki",
+        "statHours": "audio",
+        "allSeriesLabel": "WSZYSTKIE SERIE",
+        "showsSuffix": "PROGRAMY",
+        "seeAll": "Zobacz wszystkie →",
+        "placeholderTitle": "Słuchaj całej biblioteki",
+        "placeholderSub": "Subskrybuj, aby odblokować każdą serię, każdy odcinek — marketing, biznes, mindset i więcej.",
+        "previewCta": "Podgląd odcinków →",
+        "statCoursesIncluded": "Kursy w zestawie",
+        "signIn": "Zaloguj się",
+        "episodesBadge": "{n} odcinków",
+        "comingSoon": "Wkrótce",
+        "emptyTitle": "Odcinki wkrótce",
+        "emptyBody": "Nagrywane są nowe odcinki. Pełna biblioteka będzie dostępna wkrótce.",
+        "subscribeNow": "Subskrybuj teraz →"
     }
 }

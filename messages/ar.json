@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "المنهج — أربع مراحل",
+        "disc001": "SEO، الإعلانات المدفوعة، البريد الإلكتروني، استراتيجية العلامة التجارية",
+        "disc002": "التحويل، صفحات الهبوط، توليد العملاء المحتملين",
+        "disc003": "أنظمة واستراتيجية الأعمال الإلكترونية",
+        "disc004": "كتابة الإعلانات، الفيديو، رواية القصص",
+        "disc005": "الإنتاجية، التركيز، النماذج الذهنية"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "مقالات ذات صلة"
+        "relatedArticles": "مقالات ذات صلة",
+        "readArticle": "اقرأ المقال →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "ترتيب",
+        "sortDefault": "افتراضي",
+        "sortAZ": "أ → ي",
+        "sortZA": "ي → أ",
+        "seriesFilter": "سلاسل",
+        "seriesOnly": "السلاسل فقط",
+        "resetFilters": "إعادة تعيين",
+        "noResultsFor": "لم يُعثر على دورة لـ \"{q}\"",
+        "noResultsEmpty": "لم يُعثر على دورة."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "تواصل مع الدعم →",
         "valueBar": "مدى الحياة مقابل الشهري",
         "valueNote": "تؤتي خطة مدى الحياة ثمارها بعد {n} شهراً"
+    },
+    "podcastHome": {
+        "eyebrow": "بودكاست ماركوس فانس — موسم 2026",
+        "includedBadge": "مضمّن مع الاشتراك",
+        "label": "بودكاست — صوت حصري",
+        "title": "الدليل،",
+        "titleEm": "صوتياً.",
+        "sub": "استراتيجيات التسويق، أنظمة الأعمال، الذهنية — مقطّرة في حلقات مركّزة. حصري لأعضاء الشهري والمدى الحياة.",
+        "check1": "استراتيجيات التسويق والنمو",
+        "check2": "أنظمة الأعمال والقمع التسويقي",
+        "check3": "الذهنية والأداء",
+        "check4": "حلقات جديدة كل أسبوع",
+        "memberBadge": "مضمّن مع الاشتراك · معاينة مجانية 3 دقائق",
+        "cta1": "اشترك للاستماع →",
+        "cta2": "استكشاف جميع السلاسل →",
+        "statSeries": "سلاسل",
+        "statEpisodes": "حلقات",
+        "statHours": "من الصوت",
+        "allSeriesLabel": "جميع السلاسل",
+        "showsSuffix": "برامج",
+        "seeAll": "رؤية الكل →",
+        "placeholderTitle": "استمع إلى المكتبة الكاملة",
+        "placeholderSub": "اشترك لفتح كل سلسلة، كل حلقة — تسويق، أعمال، ذهنية والمزيد.",
+        "previewCta": "معاينة الحلقات →",
+        "statCoursesIncluded": "دورات مضمّنة",
+        "signIn": "تسجيل الدخول",
+        "episodesBadge": "{n} حلقات",
+        "comingSoon": "قريباً",
+        "emptyTitle": "حلقات قريباً",
+        "emptyBody": "يتم تسجيل حلقات جديدة. ستكون المكتبة الكاملة متاحة قريباً.",
+        "subscribeNow": "اشترك الآن →"
     }
 }

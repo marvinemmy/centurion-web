@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES â€” FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "METODE — EMPAT FASE",
+        "disc001": "SEO, iklan berbayar, email, strategi merek",
+        "disc002": "Konversi, halaman arahan, perolehan prospek",
+        "disc003": "Sistem bisnis online & strategi",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Produktivitas, fokus, model mental"
     },
     "statement": {
         "catNum": "CAT â€” 1.07",
@@ -105,7 +111,8 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL â†’",
         "read": "READ â†’",
-        "relatedArticles": "Artikel terkait"
+        "relatedArticles": "Artikel terkait",
+        "readArticle": "BACA ARTIKEL →"
     },
     "cta": {
         "storage": "VERTICAL STORAGE â€” 2026",
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS â†’",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "URUTKAN",
+        "sortDefault": "Bawaan",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Seri",
+        "seriesOnly": "Hanya seri",
+        "resetFilters": "Reset filter",
+        "noResultsFor": "Tidak ada kursus untuk \"{q}\"",
+        "noResultsEmpty": "Tidak ada kursus ditemukan."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -203,5 +219,36 @@
         "contactCta": "Hubungi dukungan →",
         "valueBar": "SEUMUR HIDUP VS BULANAN",
         "valueNote": "Seumur hidup terbayar setelah {n} bulan"
+    },
+    "podcastHome": {
+        "eyebrow": "PODCAST MARCUS VANCE — MUSIM 2026",
+        "includedBadge": "Termasuk dalam keanggotaan",
+        "label": "PODCAST — AUDIO EKSKLUSIF",
+        "title": "Buku panduan,",
+        "titleEm": "dalam audio.",
+        "sub": "Strategi pemasaran, sistem bisnis, mindset — disuling menjadi episode terfokus. Eksklusif untuk anggota Bulanan dan Seumur Hidup.",
+        "check1": "Strategi Pemasaran & Pertumbuhan",
+        "check2": "Sistem bisnis & funnel",
+        "check3": "Mindset & performa",
+        "check4": "Episode baru setiap minggu",
+        "memberBadge": "TERMASUK DALAM KEANGGOTAAN · PRATINJAU GRATIS 3 MENIT",
+        "cta1": "Berlangganan untuk mendengarkan →",
+        "cta2": "Jelajahi semua seri →",
+        "statSeries": "Seri",
+        "statEpisodes": "Episode",
+        "statHours": "audio",
+        "allSeriesLabel": "SEMUA SERI",
+        "showsSuffix": "ACARA",
+        "seeAll": "Lihat semua →",
+        "placeholderTitle": "Dengarkan perpustakaan lengkap",
+        "placeholderSub": "Berlangganan untuk membuka setiap seri, setiap episode — pemasaran, bisnis, mindset dan lainnya.",
+        "previewCta": "Pratinjau episode →",
+        "statCoursesIncluded": "Kursus termasuk",
+        "signIn": "Masuk",
+        "episodesBadge": "{n} episode",
+        "comingSoon": "Segera hadir",
+        "emptyTitle": "Episode segera hadir",
+        "emptyBody": "Episode baru sedang direkam. Perpustakaan lengkap akan segera tersedia.",
+        "subscribeNow": "Berlangganan sekarang →"
     }
 }
