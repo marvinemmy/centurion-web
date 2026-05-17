@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import RevealSection from '@/components/RevealSection'
 import PriceDisplay from '@/components/PriceDisplay'
+import PricingPageTracker from '@/components/PricingPageTracker'
+import PricingCtaButton from '@/components/PricingCtaButton'
 import { getSiteStats } from '@/lib/site-stats'
 import { getTranslations } from 'next-intl/server'
 
@@ -64,8 +66,11 @@ export default async function PricingPage() {
   // Break-even month: lifetime / monthly, rounded up
   const breakevenMonths = Math.ceil(stats.lifetimePrice / stats.monthlyPrice)
   const monthlyCostAtBreakeven = stats.monthlyPrice * breakevenMonths
+  const trackerPlans = plans.map(p => ({ key: p.key, name: p.name, price: p.price }))
+
   return (
     <>
+      <PricingPageTracker plans={trackerPlans} />
       <section className="page-hero pricing-hero">
         <div className="container">
           <RevealSection>
@@ -130,13 +135,16 @@ export default async function PricingPage() {
                     ))}
                   </ul>
 
-                  <a
+                  <PricingCtaButton
                     href={plan.href}
+                    planKey={plan.key}
+                    planName={plan.name}
+                    price={plan.price}
                     className={plan.highlighted ? 'btn-gold' : 'btn-outline'}
                     style={{ width: '100%', justifyContent: 'center', marginTop: 'auto', fontSize: '15px', padding: '16px' }}
                   >
                     {plan.cta} →
-                  </a>
+                  </PricingCtaButton>
 
                   {plan.guarantee && (
                     <p className="plan-guarantee-note cat-num">

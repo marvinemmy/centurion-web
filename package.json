@@ -9,7 +9,10 @@
     "migrate": "npx tsx scripts/migrate-courses.ts",
     "gen:thumbs": "node scripts/generate-course-thumbnails.mjs",
     "gen:thumbs:blog": "node scripts/generate-course-thumbnails.mjs --type=blog",
-    "gen:thumbs:dry": "node scripts/generate-course-thumbnails.mjs --dry"
+    "gen:thumbs:dry": "node scripts/generate-course-thumbnails.mjs --dry",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",
@@ -28,6 +31,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.60.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

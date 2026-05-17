@@ -5,7 +5,10 @@ import Link from 'next/link'
 import { trackGadsConversion, trackPurchase } from '@/lib/tracking/pixels/google'
 
 const PLAN_PRICES: Record<string, number> = { lifetime: 597, monthly: 47 }
-const GADS_LABEL = process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE ?? ''
+const PLAN_LABELS: Record<string, string> = {
+  lifetime: process.env.NEXT_PUBLIC_GADS_LABEL_LIFETIME ?? process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE ?? '',
+  monthly:  process.env.NEXT_PUBLIC_GADS_LABEL_MONTHLY  ?? process.env.NEXT_PUBLIC_GADS_LABEL_PURCHASE ?? '',
+}
 
 export default function CheckoutSuccess() {
   const fired = useRef(false)
@@ -43,9 +46,10 @@ export default function CheckoutSuccess() {
     })
 
     // Google Ads conversion + Enhanced Conversions (hashed email via CAPI)
-    if (GADS_LABEL) {
+    const gadsLabel = PLAN_LABELS[plan ?? ''] ?? ''
+    if (gadsLabel) {
       trackGadsConversion({
-        conversionLabel: GADS_LABEL,
+        conversionLabel: gadsLabel,
         value,
         currency:      'USD',
         transactionId: paymentIntentId,

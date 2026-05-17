@@ -98,6 +98,7 @@ function CourseCard({
             src={course.imgUrl}
             alt={title}
             className="fg-img"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.88) contrast(1.06)' }}
             loading={index < 3 ? 'eager' : 'lazy'}
             onError={() => setImgErr(true)}
           />
