@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import AISearch from '@/components/AISearch'
 
 interface Course {
@@ -104,6 +105,7 @@ export default function FormationsClient({
   cats: Cat[]
   counts: Record<string, number>
 }) {
+  const t = useTranslations('formations')
   const searchParams = useSearchParams()
   const [activeCat, setActiveCat]   = useState(() => searchParams.get('cat') || 'all')
   const [search, setSearch]         = useState('')
@@ -176,7 +178,7 @@ export default function FormationsClient({
                 onClick={() => setSeriesOnly(v => !v)}
               >
                 <span className="f-filter-code">06</span>
-                Series
+                {t('seriesFilter')}
                 <span className="f-count">{seriesCoursesCount}</span>
               </button>
             )}
@@ -185,14 +187,14 @@ export default function FormationsClient({
           {/* Right: sort + search */}
           <div className="f-right-controls">
             <div className="f-sort-group">
-              <span className="f-sort-label cat-num">SORT</span>
+              <span className="f-sort-label cat-num">{t('sort')}</span>
               {(['default', 'az', 'za'] as SortMode[]).map(key => (
                 <button
                   key={key}
                   className={`f-sort-btn${sort === key ? ' active' : ''}`}
                   onClick={() => setSort(key)}
                 >
-                  {key === 'default' ? 'Default' : key === 'az' ? 'A → Z' : 'Z → A'}
+                  {key === 'default' ? t('sortDefault') : key === 'az' ? t('sortAZ') : t('sortZA')}
                 </button>
               ))}
             </div>
@@ -203,7 +205,7 @@ export default function FormationsClient({
               </svg>
               <input
                 type="text"
-                placeholder="Search courses..."
+                placeholder={t('search')}
                 className="f-search"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
@@ -217,12 +219,12 @@ export default function FormationsClient({
 
         {/* ── Results bar ── */}
         <div className="f-results-bar">
-          <span className="cat-num">{filtered.length} course{filtered.length !== 1 ? 's' : ''}</span>
+          <span className="cat-num">{filtered.length === 1 ? t('count', { n: filtered.length }) : t('countPlural', { n: filtered.length })}</span>
           {search && <span className="cat-num" style={{ color: 'var(--gold)' }}>— &ldquo;{search}&rdquo;</span>}
-          {seriesOnly && <span className="cat-num" style={{ color: '#6ab0ff' }}>— Series only</span>}
-          {sort !== 'default' && <span className="cat-num" style={{ opacity: .45 }}>· {sort === 'az' ? 'A → Z' : 'Z → A'}</span>}
+          {seriesOnly && <span className="cat-num" style={{ color: '#6ab0ff' }}>— {t('seriesOnly')}</span>}
+          {sort !== 'default' && <span className="cat-num" style={{ opacity: .45 }}>· {sort === 'az' ? t('sortAZ') : t('sortZA')}</span>}
           {hasActiveFilters && (
-            <button className="f-reset-btn" onClick={resetAll}>Reset ×</button>
+            <button className="f-reset-btn" onClick={resetAll}>{t('reset')} ×</button>
           )}
         </div>
 
@@ -255,7 +257,7 @@ export default function FormationsClient({
                   <h3 className="f-card-title">{course.title}</h3>
                   {course.excerptText && <p className="f-card-excerpt">{course.excerptText}…</p>}
                   <div className="f-card-footer">
-                    <span className="f-card-link">ACCESS →</span>
+                    <span className="f-card-link">{t('access')}</span>
                     <span className="f-stars">★★★★★</span>
                   </div>
                 </div>
@@ -266,10 +268,10 @@ export default function FormationsClient({
 
         {filtered.length === 0 && (
           <div className="f-empty">
-            <span className="mono" style={{ fontSize: '10px', letterSpacing: '.2em' }}>NO RESULTS</span>
-            <p>No course found{search ? ` for "${search}"` : '.'}</p>
+            <span className="mono" style={{ fontSize: '10px', letterSpacing: '.2em' }}>{t('empty').toUpperCase()}</span>
+            <p>{search ? t('noResultsFor', { q: search }) : t('noResultsEmpty')}</p>
             <button onClick={resetAll} className="btn-outline" style={{ marginTop: 16 }}>
-              Reset filters
+              {t('resetFilters')}
             </button>
           </div>
         )}

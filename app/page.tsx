@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl, podSeries] = await Promise.all([
+  const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl, tPod, podSeries] = await Promise.all([
     getCourseListCached().catch(() => []),
     getCourses(200).catch(() => []),
     getPosts(1, 6).catch(() => []),
@@ -40,6 +40,7 @@ export default async function HomePage() {
     getTranslations('modules'),
     getTranslations('hero'),
     getTranslations('newsletter'),
+    getTranslations('podcastHome'),
     getAllPodcastSeries().catch(() => []),
   ])
 
@@ -77,11 +78,11 @@ export default async function HomePage() {
   }))
 
   const CATS = [
-    { key: 'marketing', label: 'MARKETING',  num: '001', desc: 'SEO, paid ads, email, brand strategy' },
-    { key: 'funnels',   label: 'FUNNELS',    num: '002', desc: 'Conversion, landing pages, lead gen' },
-    { key: 'business',  label: 'BUSINESS',   num: '003', desc: 'Online business systems & strategy' },
-    { key: 'content',   label: 'CONTENT',    num: '004', desc: 'Copywriting, video, storytelling' },
-    { key: 'mindset',   label: 'MINDSET',    num: '005', desc: 'Productivity, focus, mental models' },
+    { key: 'marketing', label: 'MARKETING',  num: '001', desc: tModules('disc001') },
+    { key: 'funnels',   label: 'FUNNELS',    num: '002', desc: tModules('disc002') },
+    { key: 'business',  label: 'BUSINESS',   num: '003', desc: tModules('disc003') },
+    { key: 'content',   label: 'CONTENT',    num: '004', desc: tModules('disc004') },
+    { key: 'mindset',   label: 'MINDSET',    num: '005', desc: tModules('disc005') },
   ]
 
   const testimonials = [
@@ -171,7 +172,7 @@ export default async function HomePage() {
       <section className="ph-section">
         <div className="ph-eyebrow">
           <ClipReveal direction="left">
-            <span className="cat-num">THE METHOD — FOUR PHASES</span>
+            <span className="cat-num">{tModules('methodLabel')}</span>
           </ClipReveal>
           <div className="ph-line" />
         </div>
@@ -340,7 +341,7 @@ export default async function HomePage() {
                           {new Date(post.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </span>
                         <h3 className="blog-card-title" dangerouslySetInnerHTML={{ __html: post.title.rendered }} />
-                        <span className="btn-text" style={{ fontSize: 10 }}>READ ARTICLE →</span>
+                        <span className="btn-text" style={{ fontSize: 10 }}>{tBlog('readArticle')}</span>
                       </div>
                     </Link>
                   </ClipReveal>
@@ -355,12 +356,12 @@ export default async function HomePage() {
       <section className="phome-section">
         <div className="phome-eyebrow">
           <ClipReveal direction="fade">
-            <span className="cat-num">THE MARCUS VANCE PODCAST — SEASON 2026</span>
+            <span className="cat-num">{tPod('eyebrow')}</span>
           </ClipReveal>
           <div className="phome-rule" />
           <ClipReveal direction="fade" delay={0.1}>
             <span className="cat-num phome-eyebrow-stats">
-              {podSeries.length > 0 ? `${podSeries.length} series · ${podTotalEpisodes} episodes` : 'Included with membership'}
+              {podSeries.length > 0 ? `${podSeries.length} series · ${podTotalEpisodes} episodes` : tPod('includedBadge')}
             </span>
           </ClipReveal>
         </div>
@@ -370,16 +371,14 @@ export default async function HomePage() {
             {/* Left: text — always visible */}
             <div className="phome-text">
               <ClipReveal direction="up">
-                <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>PODCAST — EXCLUSIVE AUDIO</span>
+                <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>{tPod('label')}</span>
                 <h2 className="phome-title">
-                  The playbook,<br />
-                  <em className="grad-text" style={{ fontStyle: 'normal' }}>on audio.</em>
+                  {tPod('title')}<br />
+                  <em className="grad-text" style={{ fontStyle: 'normal' }}>{tPod('titleEm')}</em>
                 </h2>
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.15}>
-                <p className="phome-sub">
-                  Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.
-                </p>
+                <p className="phome-sub">{tPod('sub')}</p>
               </ClipReveal>
               <ClipReveal direction="up" delay={0.1}>
                 <div className="phome-stats">
@@ -387,25 +386,25 @@ export default async function HomePage() {
                     <>
                       <div className="phome-stat">
                         <span className="phome-stat-n grad-text">{podSeries.length}</span>
-                        <span className="phome-stat-l">Series</span>
+                        <span className="phome-stat-l">{tPod('statSeries')}</span>
                       </div>
                       <div className="phome-stat">
                         <span className="phome-stat-n grad-text">{podTotalEpisodes}</span>
-                        <span className="phome-stat-l">Episodes</span>
+                        <span className="phome-stat-l">{tPod('statEpisodes')}</span>
                       </div>
                       {podTotalHours > 0 && (
                         <div className="phome-stat">
                           <span className="phome-stat-n grad-text">{podTotalHours}h+</span>
-                          <span className="phome-stat-l">of audio</span>
+                          <span className="phome-stat-l">{tPod('statHours')}</span>
                         </div>
                       )}
                     </>
                   ) : (
                     <>
-                      {[['Marketing', '001'], ['Mindset', '002'], ['Business', '003']].map(([label, num]) => (
-                        <div key={label} className="phome-stat">
-                          <span className="phome-stat-n grad-text">{num}</span>
-                          <span className="phome-stat-l">{label}</span>
+                      {(['check1', 'check2', 'check3'] as const).map((k, idx) => (
+                        <div key={k} className="phome-stat">
+                          <span className="phome-stat-n grad-text">00{idx + 1}</span>
+                          <span className="phome-stat-l">{tPod(k).split(' ')[0]}</span>
                         </div>
                       ))}
                     </>
@@ -414,13 +413,13 @@ export default async function HomePage() {
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.25}>
                 <div className="phome-included-list">
-                  {['Marketing & Growth strategies', 'Business systems & funnels', 'Mindset & performance', 'New episodes every week'].map((item, i) => (
-                    <div key={i} className="phome-included-item">
+                  {(['check1', 'check2', 'check3', 'check4'] as const).map(k => (
+                    <div key={k} className="phome-included-item">
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                         <circle cx="6" cy="6" r="5.5" stroke="var(--gold2)" strokeWidth="1"/>
                         <polyline points="3.5,6 5.2,7.8 8.5,4.5" stroke="var(--gold2)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
                       </svg>
-                      <span>{item}</span>
+                      <span>{tPod(k)}</span>
                     </div>
                   ))}
                 </div>
@@ -428,11 +427,11 @@ export default async function HomePage() {
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" strokeWidth="2">
                     <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
-                  INCLUDED WITH MEMBERSHIP · FREE 3-MIN PREVIEW
+                  {tPod('memberBadge')}
                 </div>
                 <div className="phome-actions">
-                  <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>Subscribe to listen →</Link>
-                  <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>Explore all series →</Link>
+                  <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>{tPod('cta1')}</Link>
+                  <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>{tPod('cta2')}</Link>
                 </div>
               </ClipReveal>
             </div>
@@ -454,15 +453,15 @@ export default async function HomePage() {
                     </svg>
                   </div>
                   <span className="cat-num" style={{ color: 'var(--gold2)', marginBottom: 12, display: 'block' }}>PODCAST LIBRARY</span>
-                  <h3 className="phome-placeholder-title">Listen to the full library</h3>
-                  <p className="phome-placeholder-sub">Subscribe to unlock every series, every episode — marketing, business, mindset, and more.</p>
+                  <h3 className="phome-placeholder-title">{tPod('placeholderTitle')}</h3>
+                  <p className="phome-placeholder-sub">{tPod('placeholderSub')}</p>
                   <div className="phome-placeholder-topics">
-                    {['Marketing', 'Funnels', 'Mindset', 'Business', 'Content'].map(t => (
-                      <span key={t} className="phome-topic-pill">{t}</span>
+                    {['Marketing', 'Funnels', 'Mindset', 'Business', 'Content'].map(topic => (
+                      <span key={topic} className="phome-topic-pill">{topic}</span>
                     ))}
                   </div>
                   <Link href="/podcasts" className="btn-gold" style={{ fontSize: 13, marginTop: 24, display: 'inline-flex' }}>
-                    Preview episodes →
+                    {tPod('previewCta')}
                   </Link>
                 </div>
               )}
@@ -474,9 +473,9 @@ export default async function HomePage() {
             <div className="phome-series-wrap">
               <div className="phome-series-header">
                 <ClipReveal direction="fade">
-                  <span className="cat-num">ALL SERIES — {podSeries.length} SHOWS</span>
+                  <span className="cat-num">{tPod('allSeriesLabel')} — {podSeries.length} {tPod('showsSuffix')}</span>
                 </ClipReveal>
-                <Link href="/podcasts" className="btn-text">See all →</Link>
+                <Link href="/podcasts" className="btn-text">{tPod('seeAll')}</Link>
               </div>
               <div className="phome-series-grid">
                 {podSeries.slice(0, 3).map((s, i) => (
@@ -1033,6 +1032,7 @@ export default async function HomePage() {
           border-top: 1px solid var(--border);
           padding-bottom: 100px;
           background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,150,58,0.05) 0%, transparent 65%);
+          scroll-margin-top: 80px;
         }
         .phome-eyebrow {
           display: flex;

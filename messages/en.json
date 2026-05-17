@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES — FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online."
+        "sectionTitle": "Everything you need\nto succeed online.",
+        "methodLabel": "THE METHOD — FOUR PHASES",
+        "disc001": "SEO, paid ads, email, brand strategy",
+        "disc002": "Conversion, landing pages, lead gen",
+        "disc003": "Online business systems & strategy",
+        "disc004": "Copywriting, video, storytelling",
+        "disc005": "Productivity, focus, mental models"
     },
     "statement": {
         "catNum": "CAT — 1.07",
@@ -105,6 +111,7 @@
         "sectionTitleEm": "articles.",
         "readAll": "READ ALL →",
         "read": "READ →",
+        "readArticle": "READ ARTICLE →",
         "relatedArticles": "Related articles"
     },
     "cta": {
@@ -127,7 +134,16 @@
         "countPlural": "{n} courses",
         "access": "ACCESS →",
         "empty": "No courses found",
-        "reset": "Reset"
+        "reset": "Reset",
+        "sort": "SORT",
+        "sortDefault": "Default",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Series",
+        "seriesOnly": "Series only",
+        "resetFilters": "Reset filters",
+        "noResultsFor": "No course found for \"{q}\"",
+        "noResultsEmpty": "No course found."
     },
     "footer": {
         "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
@@ -256,6 +272,30 @@
         "missionLabel": "MISSION",
         "missionTitle": "Knowledge that generates income.",
         "missionBody": "Most business education teaches theory. We teach systems — tested frameworks that generate real, measurable revenue. Every course is built from field experience, not academic research."
+    },
+    "podcastHome": {
+        "eyebrow": "THE MARCUS VANCE PODCAST — SEASON 2026",
+        "includedBadge": "Included with membership",
+        "label": "PODCAST — EXCLUSIVE AUDIO",
+        "title": "The playbook,",
+        "titleEm": "on audio.",
+        "sub": "Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.",
+        "check1": "Marketing & Growth strategies",
+        "check2": "Business systems & funnels",
+        "check3": "Mindset & performance",
+        "check4": "New episodes every week",
+        "memberBadge": "INCLUDED WITH MEMBERSHIP · FREE 3-MIN PREVIEW",
+        "cta1": "Subscribe to listen →",
+        "cta2": "Explore all series →",
+        "statSeries": "Series",
+        "statEpisodes": "Episodes",
+        "statHours": "of audio",
+        "allSeriesLabel": "ALL SERIES",
+        "showsSuffix": "SHOWS",
+        "seeAll": "See all →",
+        "placeholderTitle": "Listen to the full library",
+        "placeholderSub": "Subscribe to unlock every series, every episode — marketing, business, mindset, and more.",
+        "previewCta": "Preview episodes →"
     },
     "podcast": {
         "heroLabel": "PODCAST — MARCUS VANCE",

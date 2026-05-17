@@ -84,7 +84,13 @@
     },
     "modules": {
         "sectionLabel": "MODULES — CATALOGUE COMPLET",
-        "sectionTitle": "Tout ce qu'il faut\npour réussir en ligne."
+        "sectionTitle": "Tout ce qu'il faut\npour réussir en ligne.",
+        "methodLabel": "LA MÉTHODE — QUATRE PHASES",
+        "disc001": "SEO, publicités payantes, email, stratégie de marque",
+        "disc002": "Conversion, landing pages, génération de leads",
+        "disc003": "Systèmes et stratégie de business en ligne",
+        "disc004": "Copywriting, vidéo, storytelling",
+        "disc005": "Productivité, concentration, modèles mentaux"
     },
     "statement": {
         "catNum": "CAT — 1.07",
@@ -105,6 +111,7 @@
         "sectionTitleEm": "articles.",
         "readAll": "TOUT LIRE →",
         "read": "LIRE →",
+        "readArticle": "LIRE L'ARTICLE →",
         "relatedArticles": "Articles similaires"
     },
     "cta": {
@@ -127,7 +134,16 @@
         "countPlural": "{n} formations",
         "access": "ACCÉDER →",
         "empty": "Aucune formation trouvée",
-        "reset": "Réinitialiser"
+        "reset": "Réinitialiser",
+        "sort": "TRIER",
+        "sortDefault": "Défaut",
+        "sortAZ": "A → Z",
+        "sortZA": "Z → A",
+        "seriesFilter": "Séries",
+        "seriesOnly": "Séries uniquement",
+        "resetFilters": "Réinitialiser",
+        "noResultsFor": "Aucune formation pour \"{q}\"",
+        "noResultsEmpty": "Aucune formation trouvée."
     },
     "footer": {
         "tagline": "Transforme ta vie grâce à l'entrepreneuriat digital. Formations premium, résultats réels.",
@@ -256,6 +272,30 @@
         "missionLabel": "MISSION",
         "missionTitle": "La connaissance qui génère des revenus.",
         "missionBody": "La plupart des formations enseignent la théorie. Nous enseignons des systèmes — des frameworks éprouvés qui génèrent des revenus réels et mesurables. Chaque cours est construit à partir de l'expérience terrain, pas de la recherche académique."
+    },
+    "podcastHome": {
+        "eyebrow": "LE PODCAST MARCUS VANCE — SAISON 2026",
+        "includedBadge": "Inclus avec l'abonnement",
+        "label": "PODCAST — AUDIO EXCLUSIF",
+        "title": "Le playbook,",
+        "titleEm": "en audio.",
+        "sub": "Stratégies marketing, systèmes business, mindset — condensés en épisodes ciblés. Exclusif pour les membres Mensuel et À Vie.",
+        "check1": "Stratégies Marketing & Croissance",
+        "check2": "Systèmes business & funnels",
+        "check3": "Mindset & performance",
+        "check4": "Nouveaux épisodes chaque semaine",
+        "memberBadge": "INCLUS AVEC L'ABONNEMENT · EXTRAIT 3 MIN GRATUIT",
+        "cta1": "S'abonner pour écouter →",
+        "cta2": "Explorer toutes les séries →",
+        "statSeries": "Séries",
+        "statEpisodes": "Épisodes",
+        "statHours": "d'audio",
+        "allSeriesLabel": "TOUTES LES SÉRIES",
+        "showsSuffix": "ÉMISSIONS",
+        "seeAll": "Voir tout →",
+        "placeholderTitle": "Écoute la bibliothèque complète",
+        "placeholderSub": "Abonne-toi pour débloquer chaque série, chaque épisode — marketing, business, mindset et plus.",
+        "previewCta": "Aperçu des épisodes →"
     },
     "podcast": {
         "heroLabel": "PODCAST — MARCUS VANCE",
