@@ -295,7 +295,14 @@
         "seeAll": "See all →",
         "placeholderTitle": "Listen to the full library",
         "placeholderSub": "Subscribe to unlock every series, every episode — marketing, business, mindset, and more.",
-        "previewCta": "Preview episodes →"
+        "previewCta": "Preview episodes →",
+        "statCoursesIncluded": "Courses included",
+        "signIn": "Sign in",
+        "episodesBadge": "{n} episodes",
+        "comingSoon": "Coming soon",
+        "emptyTitle": "Episodes coming soon",
+        "emptyBody": "New episodes are being recorded. The full library will be available shortly. Subscribe now to get instant access the moment they go live.",
+        "subscribeNow": "Subscribe now →"
     },
     "podcast": {
         "heroLabel": "PODCAST — MARCUS VANCE",

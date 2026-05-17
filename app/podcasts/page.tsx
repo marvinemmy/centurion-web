@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { getAllPodcastSeries } from '@/lib/podcasts'
 import { getSiteStats } from '@/lib/site-stats'
 import { createClient } from '@/lib/supabase/server'
@@ -38,7 +39,7 @@ export default async function PodcastPage() {
     }
   }
 
-  const [series, stats] = await Promise.all([getAllPodcastSeries(), getSiteStats()])
+  const [series, stats, tPod] = await Promise.all([getAllPodcastSeries(), getSiteStats(), getTranslations('podcastHome')])
 
   const totalEpisodes = series.reduce((acc, s) => acc + s.episode_count, 0)
   const totalDurationSec = series.reduce(
@@ -55,35 +56,32 @@ export default async function PodcastPage() {
             <div className="pod-hero-text">
               <RevealSection>
                 <span className="cat-num" style={{ display: 'block', marginBottom: 16 }}>
-                  THE MARCUS VANCE PODCAST — SEASON 2026
+                  {tPod('eyebrow')}
                 </span>
                 <h1 className="pod-h1">
-                  The playbook,<br />
-                  <em className="grad-text" style={{ fontStyle: 'normal' }}>on audio.</em>
+                  {tPod('title')}<br />
+                  <em className="grad-text" style={{ fontStyle: 'normal' }}>{tPod('titleEm')}</em>
                 </h1>
-                <p className="pod-sub">
-                  Marketing strategies, business systems, mindset —
-                  distilled into focused episodes. Exclusive for Monthly and Lifetime members.
-                </p>
+                <p className="pod-sub">{tPod('sub')}</p>
               </RevealSection>
               {hasContent && (
                 <RevealSection>
                   <div className="pod-hero-stats">
                     <div className="pod-stat">
                       <span className="pod-stat-n grad-text">{series.length}</span>
-                      <span className="pod-stat-l">Series</span>
+                      <span className="pod-stat-l">{tPod('statSeries')}</span>
                     </div>
                     <div className="pod-stat">
                       <span className="pod-stat-n grad-text">{totalEpisodes}</span>
-                      <span className="pod-stat-l">Episodes</span>
+                      <span className="pod-stat-l">{tPod('statEpisodes')}</span>
                     </div>
                     <div className="pod-stat">
                       <span className="pod-stat-n grad-text">{formatTotalHours(totalDurationSec)}</span>
-                      <span className="pod-stat-l">of audio</span>
+                      <span className="pod-stat-l">{tPod('statHours')}</span>
                     </div>
                     <div className="pod-stat">
                       <span className="pod-stat-n grad-text">{stats.courseCount}+</span>
-                      <span className="pod-stat-l">Courses included</span>
+                      <span className="pod-stat-l">{tPod('statCoursesIncluded')}</span>
                     </div>
                   </div>
                 </RevealSection>
@@ -91,10 +89,10 @@ export default async function PodcastPage() {
               <RevealSection>
                 <div className="pod-hero-actions">
                   <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>
-                    Subscribe to listen →
+                    {tPod('cta1')}
                   </Link>
                   <Link href="/login" className="btn-outline" style={{ fontSize: 13 }}>
-                    Sign in
+                    {tPod('signIn')}
                   </Link>
                 </div>
               </RevealSection>
@@ -111,7 +109,7 @@ export default async function PodcastPage() {
                 <div className="pod-cover-badge">
                   <span className="cat-num">PODCAST</span>
                   <span className="pod-cover-count">
-                    {hasContent ? `${totalEpisodes} episodes` : 'Coming soon'}
+                    {hasContent ? tPod('episodesBadge', { n: totalEpisodes }) : tPod('comingSoon')}
                   </span>
                 </div>
               </div>
@@ -131,20 +129,17 @@ export default async function PodcastPage() {
                   <path d="M10 18a6 6 0 0012 0" stroke="var(--border2)" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
               </div>
-              <h3>Episodes coming soon</h3>
-              <p>
-                New episodes are being recorded. The full library will be available shortly.
-                Subscribe now to get instant access the moment they go live.
-              </p>
+              <h3>{tPod('emptyTitle')}</h3>
+              <p>{tPod('emptyBody')}</p>
               <Link href="/pricing" className="btn-outline" style={{ marginTop: 8, fontSize: 13 }}>
-                Subscribe now →
+                {tPod('subscribeNow')}
               </Link>
             </div>
           ) : (
             <>
               <RevealSection>
                 <div className="pod-grid-header">
-                  <span className="cat-num">ALL SERIES — {series.length} SHOWS</span>
+                  <span className="cat-num">{tPod('allSeriesLabel')} — {series.length} {tPod('showsSuffix')}</span>
                 </div>
               </RevealSection>
               <PodcastsGrid series={series} />

@@ -295,7 +295,14 @@
         "seeAll": "Voir tout →",
         "placeholderTitle": "Écoute la bibliothèque complète",
         "placeholderSub": "Abonne-toi pour débloquer chaque série, chaque épisode — marketing, business, mindset et plus.",
-        "previewCta": "Aperçu des épisodes →"
+        "previewCta": "Aperçu des épisodes →",
+        "statCoursesIncluded": "Formations incluses",
+        "signIn": "Connexion",
+        "episodesBadge": "{n} épisodes",
+        "comingSoon": "Bientôt disponible",
+        "emptyTitle": "Épisodes bientôt disponibles",
+        "emptyBody": "Les nouveaux épisodes sont en cours d'enregistrement. La bibliothèque complète sera disponible très bientôt. Abonne-toi maintenant pour y accéder dès leur mise en ligne.",
+        "subscribeNow": "S'abonner maintenant →"
     },
     "podcast": {
         "heroLabel": "PODCAST — MARCUS VANCE",
