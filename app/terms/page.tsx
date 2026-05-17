@@ -215,10 +215,7 @@ export default function TermsPage() {
             <p>For formal legal notices, send written correspondence to:</p>
             <address>
               Lucky North Star LLC<br />
-              Registered Agent — Wyoming, United States<br />
-              Legal: legal@marcusvance.com<br />
-              Privacy: privacy@marcusvance.com<br />
-              Support: support@marcusvance.com
+              Registered Agent — Wyoming, United States
             </address>
 
           </div>
