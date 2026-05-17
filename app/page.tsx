@@ -16,6 +16,8 @@ import { getSiteStats } from '@/lib/site-stats'
 import { getAllPodcastSeries } from '@/lib/podcasts'
 import PodcastPlayer from '@/components/PodcastPlayer'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteStats()
   return {
