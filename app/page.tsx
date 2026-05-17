@@ -13,6 +13,8 @@ import { getPosts, getCourses, getCourseImageUrl, categorizeCourseName, stripHtm
 import { IMG } from '@/lib/storage'
 import { getCourseList } from '@/lib/lms'
 import { getSiteStats } from '@/lib/site-stats'
+import { getAllPodcastSeries } from '@/lib/podcasts'
+import PodcastPlayer from '@/components/PodcastPlayer'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteStats()
@@ -23,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl] = await Promise.all([
+  const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl, podSeries] = await Promise.all([
     getCourseList().catch(() => []),
     getCourses(200).catch(() => []),
     getPosts(1, 6).catch(() => []),
@@ -36,7 +38,14 @@ export default async function HomePage() {
     getTranslations('modules'),
     getTranslations('hero'),
     getTranslations('newsletter'),
+    getAllPodcastSeries().catch(() => []),
   ])
+
+  const podFeatured = podSeries[0] ?? null
+  const podPreviewEps = podFeatured?.episodes.slice(0, 4) ?? []
+  const podTotalEpisodes = podSeries.reduce((a, s) => a + s.episode_count, 0)
+  const podTotalDurSec = podSeries.reduce((a, s) => a + s.episodes.reduce((b, e) => b + (e.duration_sec ?? 0), 0), 0)
+  const podTotalHours = Math.floor(podTotalDurSec / 3600)
 
   type PhaseMsg = { phase: string; num: string; title: string; desc: string; tag: string }
   const rawPhases = messages.phases as PhaseMsg[] | undefined
@@ -336,6 +345,122 @@ export default async function HomePage() {
                 )
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── PODCAST ─────────────────────── */}
+      {podSeries.length > 0 && (
+        <section className="phome-section">
+          <div className="phome-eyebrow">
+            <ClipReveal direction="fade">
+              <span className="cat-num">THE MARCUS VANCE PODCAST — SEASON 2026</span>
+            </ClipReveal>
+            <div className="phome-rule" />
+            <ClipReveal direction="fade" delay={0.1}>
+              <span className="cat-num phome-eyebrow-stats">{podSeries.length} series · {podTotalEpisodes} episodes</span>
+            </ClipReveal>
+          </div>
+
+          <div className="container">
+            <div className="phome-grid">
+              {/* Left: text */}
+              <div className="phome-text">
+                <ClipReveal direction="up">
+                  <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>PODCAST — EXCLUSIVE AUDIO</span>
+                  <h2 className="phome-title">
+                    The playbook,<br />
+                    <em className="grad-text" style={{ fontStyle: 'normal' }}>on audio.</em>
+                  </h2>
+                </ClipReveal>
+                <ClipReveal direction="fade" delay={0.15}>
+                  <p className="phome-sub">
+                    Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.
+                  </p>
+                </ClipReveal>
+                <ClipReveal direction="up" delay={0.1}>
+                  <div className="phome-stats">
+                    <div className="phome-stat">
+                      <span className="phome-stat-n grad-text">{podSeries.length}</span>
+                      <span className="phome-stat-l">Series</span>
+                    </div>
+                    <div className="phome-stat">
+                      <span className="phome-stat-n grad-text">{podTotalEpisodes}</span>
+                      <span className="phome-stat-l">Episodes</span>
+                    </div>
+                    {podTotalHours > 0 && (
+                      <div className="phome-stat">
+                        <span className="phome-stat-n grad-text">{podTotalHours}h+</span>
+                        <span className="phome-stat-l">of audio</span>
+                      </div>
+                    )}
+                  </div>
+                </ClipReveal>
+                <ClipReveal direction="fade" delay={0.25}>
+                  <div className="phome-badge">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" strokeWidth="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    MEMBERS ONLY · FREE 3-MIN PREVIEW
+                  </div>
+                  <div className="phome-actions">
+                    <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>Subscribe to listen →</Link>
+                    <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>Explore all series →</Link>
+                  </div>
+                </ClipReveal>
+              </div>
+
+              {/* Right: player (preview) */}
+              {podFeatured && (
+                <ClipReveal direction="up" delay={0.12}>
+                  <PodcastPlayer
+                    episodes={podPreviewEps}
+                    artworkUrl={podFeatured.artwork_url}
+                    seriesTitle={podFeatured.series_title}
+                    previewMode={true}
+                  />
+                </ClipReveal>
+              )}
+            </div>
+
+            {/* Series cards */}
+            {podSeries.length > 1 && (
+              <div className="phome-series-wrap">
+                <div className="phome-series-header">
+                  <ClipReveal direction="fade">
+                    <span className="cat-num">ALL SERIES — {podSeries.length} SHOWS</span>
+                  </ClipReveal>
+                  <Link href="/podcasts" className="btn-text">See all →</Link>
+                </div>
+                <div className="phome-series-grid">
+                  {podSeries.slice(0, 3).map((s, i) => (
+                    <ClipReveal key={s.series_title} direction="up" delay={i * 0.07}>
+                      <Link href={`/podcasts/${s.slug_prefix}-ep1`} className="phome-series-card glass-card">
+                        <div className="phome-card-art">
+                          {s.artwork_url ? (
+                            <Image src={s.artwork_url} alt={s.series_title} width={72} height={72} />
+                          ) : (
+                            <div className="phome-card-art-ph">
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" strokeWidth="1.5">
+                                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                              </svg>
+                            </div>
+                          )}
+                        </div>
+                        <div className="phome-card-info">
+                          {s.category && <span className="cat-num phome-card-cat">{s.category}</span>}
+                          <h3 className="phome-card-title">{s.series_title}</h3>
+                          <div className="phome-card-meta">
+                            <span className="cat-num">{s.episode_count} episode{s.episode_count !== 1 ? 's' : ''}</span>
+                            <span className="phome-card-arrow">→</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </ClipReveal>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -858,6 +983,143 @@ export default async function HomePage() {
           flex: 1;
         }
 
+        /* ── PODCAST (HOME) ─────────────── */
+        .phome-section {
+          border-top: 1px solid var(--border);
+          padding-bottom: 100px;
+          background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,150,58,0.05) 0%, transparent 65%);
+        }
+        .phome-eyebrow {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          padding: 40px var(--page-px);
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 72px;
+        }
+        .phome-rule { flex: 1; height: 1px; background: var(--border); }
+        .phome-eyebrow-stats { color: var(--muted); white-space: nowrap; }
+        .phome-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          align-items: start;
+          margin-bottom: 72px;
+        }
+        .phome-text { display: flex; flex-direction: column; }
+        .phome-title {
+          font-family: var(--H);
+          font-size: clamp(36px, 5.5vw, 80px);
+          font-weight: 900;
+          letter-spacing: -0.05em;
+          line-height: 0.92;
+          margin-bottom: 24px;
+        }
+        .phome-sub {
+          font-size: 15px;
+          color: var(--muted);
+          line-height: 1.8;
+          max-width: 440px;
+          margin-bottom: 32px;
+        }
+        .phome-stats {
+          display: flex;
+          gap: 40px;
+          padding: 24px 0;
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 28px;
+        }
+        .phome-stat { display: flex; flex-direction: column; gap: 4px; }
+        .phome-stat-n {
+          font-family: var(--H);
+          font-size: clamp(24px, 3vw, 40px);
+          font-weight: 900;
+          letter-spacing: -0.04em;
+          line-height: 1;
+        }
+        .phome-stat-l { font-size: 11px; color: var(--muted); }
+        .phome-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: var(--MONO);
+          font-size: 9px;
+          letter-spacing: .1em;
+          color: var(--gold2);
+          background: rgba(196,150,58,.06);
+          border: 1px solid rgba(196,150,58,.18);
+          padding: 6px 14px;
+          border-radius: 100px;
+          margin-bottom: 24px;
+          width: fit-content;
+          text-transform: uppercase;
+        }
+        .phome-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .phome-series-wrap { border-top: 1px solid var(--border); padding-top: 48px; }
+        .phome-series-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+        }
+        .phome-series-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+        .phome-series-card {
+          display: flex;
+          gap: 18px;
+          padding: 20px;
+          text-decoration: none;
+          color: inherit;
+          transition: border-color .25s;
+        }
+        .phome-series-card:hover { border-color: rgba(196,150,58,.3); }
+        .phome-card-art {
+          flex-shrink: 0;
+          width: 72px;
+          height: 72px;
+          border-radius: 10px;
+          overflow: hidden;
+          border: 1px solid var(--border);
+        }
+        .phome-card-art img { width: 100%; height: 100%; object-fit: cover; }
+        .phome-card-art-ph {
+          width: 100%;
+          height: 100%;
+          background: var(--glass);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .phome-card-info { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .phome-card-cat { font-size: 8px; letter-spacing: .1em; color: var(--gold2); }
+        .phome-card-title {
+          font-family: var(--H);
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: -.02em;
+          line-height: 1.3;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .phome-card-meta {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 10px;
+          color: var(--muted);
+          margin-top: auto;
+          padding-top: 8px;
+          border-top: 1px solid var(--border);
+        }
+        .phome-card-arrow { color: var(--gold2); transition: transform .2s; }
+        .phome-series-card:hover .phome-card-arrow { transform: translateX(4px); }
+
         /* ── FINAL CTA ──────────────────── */
         .fcta-section {
           padding: 160px 0;
@@ -895,6 +1157,7 @@ export default async function HomePage() {
           .ph-row { grid-template-columns: 80px 1fr; }
           .ph-row-content { grid-template-columns: 1fr; }
           .ph-row-right { border-top: 1px solid var(--border); }
+          .phome-grid { grid-template-columns: 1fr; gap: 48px; }
         }
         @media (max-width: 900px) {
           .sv-grid { grid-template-columns: repeat(2, 1fr); }
@@ -912,9 +1175,13 @@ export default async function HomePage() {
         @media (max-width: 768px) {
           .disc-row { grid-template-columns: 64px 1fr auto; gap: 20px; padding: 24px var(--page-px); }
           .disc-desc { display: none; }
+          .phome-series-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
           .sv-grid { grid-template-columns: 1fr 1fr; }
+          .phome-series-grid { grid-template-columns: 1fr; }
+          .phome-eyebrow-stats { display: none; }
+          .phome-eyebrow { margin-bottom: 48px; }
           .nl-inner { padding: 32px 24px; }
           .ph-row { grid-template-columns: 1fr; }
           .ph-row-num { display: none; }
