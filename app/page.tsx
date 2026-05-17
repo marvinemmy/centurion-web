@@ -11,12 +11,12 @@ import FeaturedGrid from '@/components/FeaturedGrid'
 import SplitWipe from '@/components/SplitWipe'
 import { getPosts, getCourses, getCourseImageUrl, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 import { IMG } from '@/lib/storage'
-import { getCourseList } from '@/lib/lms'
+import { getCourseListCached } from '@/lib/lms'
 import { getSiteStats } from '@/lib/site-stats'
 import { getAllPodcastSeries } from '@/lib/podcasts'
 import PodcastPlayer from '@/components/PodcastPlayer'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteStats()
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const [supabaseCourses, wpCourses, posts, stats, messages, tStmt, tTestimonials, tBlog, tCta, tModules, tStats, tNl, podSeries] = await Promise.all([
-    getCourseList().catch(() => []),
+    getCourseListCached().catch(() => []),
     getCourses(200).catch(() => []),
     getPosts(1, 6).catch(() => []),
     getSiteStats(),
@@ -352,120 +352,163 @@ export default async function HomePage() {
       )}
 
       {/* ── PODCAST ─────────────────────── */}
-      {podSeries.length > 0 && (
-        <section className="phome-section">
-          <div className="phome-eyebrow">
-            <ClipReveal direction="fade">
-              <span className="cat-num">THE MARCUS VANCE PODCAST — SEASON 2026</span>
-            </ClipReveal>
-            <div className="phome-rule" />
-            <ClipReveal direction="fade" delay={0.1}>
-              <span className="cat-num phome-eyebrow-stats">{podSeries.length} series · {podTotalEpisodes} episodes</span>
-            </ClipReveal>
-          </div>
+      <section className="phome-section">
+        <div className="phome-eyebrow">
+          <ClipReveal direction="fade">
+            <span className="cat-num">THE MARCUS VANCE PODCAST — SEASON 2026</span>
+          </ClipReveal>
+          <div className="phome-rule" />
+          <ClipReveal direction="fade" delay={0.1}>
+            <span className="cat-num phome-eyebrow-stats">
+              {podSeries.length > 0 ? `${podSeries.length} series · ${podTotalEpisodes} episodes` : 'Included with membership'}
+            </span>
+          </ClipReveal>
+        </div>
 
-          <div className="container">
-            <div className="phome-grid">
-              {/* Left: text */}
-              <div className="phome-text">
-                <ClipReveal direction="up">
-                  <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>PODCAST — EXCLUSIVE AUDIO</span>
-                  <h2 className="phome-title">
-                    The playbook,<br />
-                    <em className="grad-text" style={{ fontStyle: 'normal' }}>on audio.</em>
-                  </h2>
-                </ClipReveal>
-                <ClipReveal direction="fade" delay={0.15}>
-                  <p className="phome-sub">
-                    Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.
-                  </p>
-                </ClipReveal>
-                <ClipReveal direction="up" delay={0.1}>
-                  <div className="phome-stats">
-                    <div className="phome-stat">
-                      <span className="phome-stat-n grad-text">{podSeries.length}</span>
-                      <span className="phome-stat-l">Series</span>
-                    </div>
-                    <div className="phome-stat">
-                      <span className="phome-stat-n grad-text">{podTotalEpisodes}</span>
-                      <span className="phome-stat-l">Episodes</span>
-                    </div>
-                    {podTotalHours > 0 && (
+        <div className="container">
+          <div className="phome-grid">
+            {/* Left: text — always visible */}
+            <div className="phome-text">
+              <ClipReveal direction="up">
+                <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>PODCAST — EXCLUSIVE AUDIO</span>
+                <h2 className="phome-title">
+                  The playbook,<br />
+                  <em className="grad-text" style={{ fontStyle: 'normal' }}>on audio.</em>
+                </h2>
+              </ClipReveal>
+              <ClipReveal direction="fade" delay={0.15}>
+                <p className="phome-sub">
+                  Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.
+                </p>
+              </ClipReveal>
+              <ClipReveal direction="up" delay={0.1}>
+                <div className="phome-stats">
+                  {podSeries.length > 0 ? (
+                    <>
                       <div className="phome-stat">
-                        <span className="phome-stat-n grad-text">{podTotalHours}h+</span>
-                        <span className="phome-stat-l">of audio</span>
+                        <span className="phome-stat-n grad-text">{podSeries.length}</span>
+                        <span className="phome-stat-l">Series</span>
                       </div>
-                    )}
-                  </div>
-                </ClipReveal>
-                <ClipReveal direction="fade" delay={0.25}>
-                  <div className="phome-badge">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" strokeWidth="2">
-                      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                    MEMBERS ONLY · FREE 3-MIN PREVIEW
-                  </div>
-                  <div className="phome-actions">
-                    <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>Subscribe to listen →</Link>
-                    <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>Explore all series →</Link>
-                  </div>
-                </ClipReveal>
-              </div>
-
-              {/* Right: player (preview) */}
-              {podFeatured && (
-                <ClipReveal direction="up" delay={0.12}>
-                  <PodcastPlayer
-                    episodes={podPreviewEps}
-                    artworkUrl={podFeatured.artwork_url}
-                    seriesTitle={podFeatured.series_title}
-                    previewMode={true}
-                  />
-                </ClipReveal>
-              )}
-            </div>
-
-            {/* Series cards */}
-            {podSeries.length > 1 && (
-              <div className="phome-series-wrap">
-                <div className="phome-series-header">
-                  <ClipReveal direction="fade">
-                    <span className="cat-num">ALL SERIES — {podSeries.length} SHOWS</span>
-                  </ClipReveal>
-                  <Link href="/podcasts" className="btn-text">See all →</Link>
+                      <div className="phome-stat">
+                        <span className="phome-stat-n grad-text">{podTotalEpisodes}</span>
+                        <span className="phome-stat-l">Episodes</span>
+                      </div>
+                      {podTotalHours > 0 && (
+                        <div className="phome-stat">
+                          <span className="phome-stat-n grad-text">{podTotalHours}h+</span>
+                          <span className="phome-stat-l">of audio</span>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {[['Marketing', '001'], ['Mindset', '002'], ['Business', '003']].map(([label, num]) => (
+                        <div key={label} className="phome-stat">
+                          <span className="phome-stat-n grad-text">{num}</span>
+                          <span className="phome-stat-l">{label}</span>
+                        </div>
+                      ))}
+                    </>
+                  )}
                 </div>
-                <div className="phome-series-grid">
-                  {podSeries.slice(0, 3).map((s, i) => (
-                    <ClipReveal key={s.series_title} direction="up" delay={i * 0.07}>
-                      <Link href={`/podcasts/${s.slug_prefix}-ep1`} className="phome-series-card glass-card">
-                        <div className="phome-card-art">
-                          {s.artwork_url ? (
-                            <Image src={s.artwork_url} alt={s.series_title} width={72} height={72} />
-                          ) : (
-                            <div className="phome-card-art-ph">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" strokeWidth="1.5">
-                                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-                              </svg>
-                            </div>
-                          )}
-                        </div>
-                        <div className="phome-card-info">
-                          {s.category && <span className="cat-num phome-card-cat">{s.category}</span>}
-                          <h3 className="phome-card-title">{s.series_title}</h3>
-                          <div className="phome-card-meta">
-                            <span className="cat-num">{s.episode_count} episode{s.episode_count !== 1 ? 's' : ''}</span>
-                            <span className="phome-card-arrow">→</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </ClipReveal>
+              </ClipReveal>
+              <ClipReveal direction="fade" delay={0.25}>
+                <div className="phome-included-list">
+                  {['Marketing & Growth strategies', 'Business systems & funnels', 'Mindset & performance', 'New episodes every week'].map((item, i) => (
+                    <div key={i} className="phome-included-item">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <circle cx="6" cy="6" r="5.5" stroke="var(--gold2)" strokeWidth="1"/>
+                        <polyline points="3.5,6 5.2,7.8 8.5,4.5" stroke="var(--gold2)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                      </svg>
+                      <span>{item}</span>
+                    </div>
                   ))}
                 </div>
-              </div>
-            )}
+                <div className="phome-badge">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" strokeWidth="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  INCLUDED WITH MEMBERSHIP · FREE 3-MIN PREVIEW
+                </div>
+                <div className="phome-actions">
+                  <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>Subscribe to listen →</Link>
+                  <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>Explore all series →</Link>
+                </div>
+              </ClipReveal>
+            </div>
+
+            {/* Right: player if data, placeholder if not */}
+            <ClipReveal direction="up" delay={0.12}>
+              {podFeatured ? (
+                <PodcastPlayer
+                  episodes={podPreviewEps}
+                  artworkUrl={podFeatured.artwork_url}
+                  seriesTitle={podFeatured.series_title}
+                  previewMode={true}
+                />
+              ) : (
+                <div className="phome-placeholder glass-card">
+                  <div className="phome-placeholder-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" strokeWidth="1.2">
+                      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                    </svg>
+                  </div>
+                  <span className="cat-num" style={{ color: 'var(--gold2)', marginBottom: 12, display: 'block' }}>PODCAST LIBRARY</span>
+                  <h3 className="phome-placeholder-title">Listen to the full library</h3>
+                  <p className="phome-placeholder-sub">Subscribe to unlock every series, every episode — marketing, business, mindset, and more.</p>
+                  <div className="phome-placeholder-topics">
+                    {['Marketing', 'Funnels', 'Mindset', 'Business', 'Content'].map(t => (
+                      <span key={t} className="phome-topic-pill">{t}</span>
+                    ))}
+                  </div>
+                  <Link href="/podcasts" className="btn-gold" style={{ fontSize: 13, marginTop: 24, display: 'inline-flex' }}>
+                    Preview episodes →
+                  </Link>
+                </div>
+              )}
+            </ClipReveal>
           </div>
-        </section>
-      )}
+
+          {/* Series cards — only if data */}
+          {podSeries.length > 1 && (
+            <div className="phome-series-wrap">
+              <div className="phome-series-header">
+                <ClipReveal direction="fade">
+                  <span className="cat-num">ALL SERIES — {podSeries.length} SHOWS</span>
+                </ClipReveal>
+                <Link href="/podcasts" className="btn-text">See all →</Link>
+              </div>
+              <div className="phome-series-grid">
+                {podSeries.slice(0, 3).map((s, i) => (
+                  <ClipReveal key={s.series_title} direction="up" delay={i * 0.07}>
+                    <Link href={`/podcasts/${s.slug_prefix}-ep1`} className="phome-series-card glass-card">
+                      <div className="phome-card-art">
+                        {s.artwork_url ? (
+                          <Image src={s.artwork_url} alt={s.series_title} width={72} height={72} />
+                        ) : (
+                          <div className="phome-card-art-ph">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" strokeWidth="1.5">
+                              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                      <div className="phome-card-info">
+                        {s.category && <span className="cat-num phome-card-cat">{s.category}</span>}
+                        <h3 className="phome-card-title">{s.series_title}</h3>
+                        <div className="phome-card-meta">
+                          <span className="cat-num">{s.episode_count} episode{s.episode_count !== 1 ? 's' : ''}</span>
+                          <span className="phome-card-arrow">→</span>
+                        </div>
+                      </div>
+                    </Link>
+                  </ClipReveal>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* ── NEWSLETTER ──────────────────── */}
       <section className="nl-section">
@@ -1058,6 +1101,14 @@ export default async function HomePage() {
           text-transform: uppercase;
         }
         .phome-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .phome-included-list { display:flex;flex-direction:column;gap:10px;margin-bottom:28px; }
+        .phome-included-item { display:flex;align-items:center;gap:10px;font-size:13px;color:var(--fg2); }
+        .phome-placeholder { display:flex;flex-direction:column;align-items:flex-start;padding:40px;min-height:320px;justify-content:center;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(196,150,58,.06) 0%,transparent 70%); }
+        .phome-placeholder-icon { width:72px;height:72px;border-radius:50%;background:rgba(196,150,58,.08);border:1px solid rgba(196,150,58,.2);display:flex;align-items:center;justify-content:center;margin-bottom:24px; }
+        .phome-placeholder-title { font-family:var(--H);font-size:clamp(22px,3vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.1;margin-bottom:12px; }
+        .phome-placeholder-sub { font-size:14px;color:var(--muted);line-height:1.7;max-width:380px;margin-bottom:20px; }
+        .phome-placeholder-topics { display:flex;flex-wrap:wrap;gap:8px; }
+        .phome-topic-pill { font-family:var(--MONO);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:100px;padding:4px 12px; }
         .phome-series-wrap { border-top: 1px solid var(--border); padding-top: 48px; }
         .phome-series-header {
           display: flex;
