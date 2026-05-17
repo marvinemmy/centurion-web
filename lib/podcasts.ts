@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
 
 function getClient() {
@@ -31,36 +32,40 @@ export interface PodcastSeries {
   episodes: Podcast[]
 }
 
-export async function getAllPodcastSeries(): Promise<PodcastSeries[]> {
-  const supabase = getClient()
-  const { data, error } = await supabase
-    .from('podcasts')
-    .select('*')
-    .order('series_title', { ascending: true })
-    .order('episode_number', { ascending: true })
+export const getAllPodcastSeries = unstable_cache(
+  async (): Promise<PodcastSeries[]> => {
+    const supabase = getClient()
+    const { data, error } = await supabase
+      .from('podcasts')
+      .select('*')
+      .order('series_title', { ascending: true })
+      .order('episode_number', { ascending: true })
 
-  if (error || !data) return []
+    if (error || !data) return []
 
-  const map = new Map<string, PodcastSeries>()
-  for (const ep of data as Podcast[]) {
-    if (!map.has(ep.series_title)) {
-      const slugPrefix = ep.slug.replace(/-ep\d+$/, '')
-      map.set(ep.series_title, {
-        series_title: ep.series_title,
-        slug_prefix: slugPrefix,
-        artwork_url: ep.artwork_url,
-        category: ep.category,
-        episode_count: 0,
-        episodes: [],
-      })
+    const map = new Map<string, PodcastSeries>()
+    for (const ep of data as Podcast[]) {
+      if (!map.has(ep.series_title)) {
+        const slugPrefix = ep.slug.replace(/-ep\d+$/, '')
+        map.set(ep.series_title, {
+          series_title: ep.series_title,
+          slug_prefix: slugPrefix,
+          artwork_url: ep.artwork_url,
+          category: ep.category,
+          episode_count: 0,
+          episodes: [],
+        })
+      }
+      const series = map.get(ep.series_title)!
+      series.episodes.push(ep)
+      series.episode_count++
     }
-    const series = map.get(ep.series_title)!
-    series.episodes.push(ep)
-    series.episode_count++
-  }
 
-  return Array.from(map.values())
-}
+    return Array.from(map.values())
+  },
+  ['podcast-series-v2'],
+  { revalidate: 3600, tags: ['podcasts'] }
+)
 
 export async function getPodcastEpisode(slug: string): Promise<Podcast | null> {
   const supabase = getClient()
