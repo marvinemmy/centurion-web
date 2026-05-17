@@ -154,6 +154,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');gtag('config','${GADS_ID}');`}
         </Script>
 
+        <script dangerouslySetInnerHTML={{ __html: `
+(function(){
+  var w = '%cMarcus Vance — Stop!';
+  var s = 'color:red;font-size:32px;font-weight:bold;';
+  var m = '%cThis browser console is for developers. Pasting anything here could allow attackers to steal your account. All suspicious activity is logged.';
+  var ms = 'font-size:14px;color:#333;';
+  try{ console.log(w,s); console.log(m,ms); }catch(e){}
+})();
+` }} />
         <NavigationProgress />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <NextIntlClientProvider locale={locale} messages={messages}>

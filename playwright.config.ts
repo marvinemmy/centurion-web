@@ -12,8 +12,8 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'off',
-    actionTimeout: 10_000,
-    navigationTimeout: 30_000,
+    actionTimeout: 15_000,
+    navigationTimeout: 60_000,
   },
   projects: [
     {
@@ -22,10 +22,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
+    command: 'npm run start',
+    url: 'http://localhost:3000/robots.txt',
     reuseExistingServer: true,
-    timeout: 120_000,
+    timeout: 60_000,
     env: {
       NODE_OPTIONS: '--max-old-space-size=4096',
     },

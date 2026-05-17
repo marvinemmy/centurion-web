@@ -41,9 +41,12 @@ function cfgNum(map: Record<string, number>, key: string, fallback: number): num
 // unstable_cache runs outside request context.
 export const getSiteStats = unstable_cache(
   async (): Promise<SiteStats> => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      return DEFAULTS
+    }
     const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.SUPABASE_SERVICE_ROLE_KEY,
       { auth: { persistSession: false } }
     )
 

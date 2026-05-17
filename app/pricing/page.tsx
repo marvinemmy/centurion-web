@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+
+export const revalidate = 3600
 import RevealSection from '@/components/RevealSection'
 import PriceDisplay from '@/components/PriceDisplay'
 import PricingPageTracker from '@/components/PricingPageTracker'
@@ -95,7 +97,7 @@ export default async function PricingPage() {
                 <span>{t('monthlyName')} × {breakevenMonths} months = <strong><PriceDisplay amount={monthlyCostAtBreakeven} /></strong></span>
                 <span className="pvb-vs">→</span>
                 <span>{t('lifetimeName')} = <strong style={{ color: 'var(--gold2)' }}><PriceDisplay amount={stats.lifetimePrice} /></strong></span>
-                <span className="pvb-note">{t('valueNote').replace('{n}', String(breakevenMonths))}</span>
+                <span className="pvb-note">{t('valueNote', { n: breakevenMonths })}</span>
               </div>
             </div>
           </RevealSection>

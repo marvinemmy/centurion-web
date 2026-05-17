@@ -1,4 +1,28 @@
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createClient as createBaseClient } from '@supabase/supabase-js'
+
+function getBaseClient() {
+  return createBaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { persistSession: false } }
+  )
+}
+
+export const getCourseListCached = unstable_cache(
+  async (): Promise<Course[]> => {
+    const supabase = getBaseClient()
+    const { data } = await supabase
+      .from('courses')
+      .select('*')
+      .eq('is_published', true)
+      .order('sort_order')
+    return (data ?? []) as Course[]
+  },
+  ['course-list-public'],
+  { revalidate: 3600, tags: ['courses'] }
+)
 
 export interface Course {
   id: string

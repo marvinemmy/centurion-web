@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import AISearch from '@/components/AISearch'
 
@@ -98,14 +99,13 @@ export default function FormationsClient({
   courses,
   cats,
   counts,
-  initialCat = 'all',
 }: {
   courses: Course[]
   cats: Cat[]
   counts: Record<string, number>
-  initialCat?: string
 }) {
-  const [activeCat, setActiveCat]   = useState(initialCat)
+  const searchParams = useSearchParams()
+  const [activeCat, setActiveCat]   = useState(() => searchParams.get('cat') || 'all')
   const [search, setSearch]         = useState('')
   const [sort, setSort]             = useState<SortMode>('default')
   const [seriesOnly, setSeriesOnly] = useState(false)

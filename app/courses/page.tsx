@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import RevealSection from '@/components/RevealSection'
 import FormationsClient from '../formations/FormationsClient'
-import { getCourseList } from '@/lib/lms'
+import { getCourseListCached } from '@/lib/lms'
 import { getCourses, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('formations')
@@ -24,14 +24,9 @@ const CATS = [
   { key: 'mindset',   label: 'Mindset',      code: '05' },
 ]
 
-interface PageProps {
-  searchParams: Promise<{ cat?: string }>
-}
-
-export default async function CoursesPage({ searchParams }: PageProps) {
-  const { cat } = await searchParams
+export default async function CoursesPage() {
   const [supabaseCourses, wpCourses, t] = await Promise.all([
-    getCourseList().catch(() => []),
+    getCourseListCached().catch(() => []),
     getCourses(200).catch(() => []),
     getTranslations('formations'),
   ])
@@ -73,7 +68,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
         </div>
       </section>
 
-      <FormationsClient courses={coursesWithCat} cats={CATS} counts={counts} initialCat={cat || 'all'} />
+      <FormationsClient courses={coursesWithCat} cats={CATS} counts={counts} />
 
       <style>{`
         .f-hero { background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,150,58,0.09) 0%, transparent 70%); }

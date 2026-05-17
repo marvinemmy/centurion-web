@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import DashboardNav from '@/components/dashboard/DashboardNav'
+import ContentProtection from '@/components/dashboard/ContentProtection'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
@@ -17,9 +18,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div className="db-shell">
       <DashboardNav user={{ name: profile?.full_name || user.email || '', email: user.email || '', plan: profile?.plan || 'free', avatarUrl: profile?.avatar_url || '' }} />
       <main className="db-main">
-        <div className="db-content">
-          {children}
-        </div>
+        <ContentProtection>
+          <div className="db-content">
+            {children}
+          </div>
+        </ContentProtection>
       </main>
       <style>{`
         .db-shell { display: flex; min-height: 100vh; background: var(--bg1); }
