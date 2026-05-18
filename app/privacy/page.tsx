@@ -51,7 +51,7 @@ export default function PrivacyPage() {
             <p>The legal basis for this processing is our legitimate interest in operating the affiliate programme (Article 6(1)(f) GDPR) and, for recipients in the EU/EEA, your (the inviting user's) representation that you have a pre-existing personal relationship with the recipient.</p>
 
             <h2>8. Third-Party Services</h2>
-            <p>We use third-party processors including payment gateways (Stripe, PayPal), email delivery services (Resend), and analytics providers. These parties are contractually bound to protect your data.</p>
+            <p>We use third-party processors including payment gateways (Stripe), affiliate payout services (Wise), email delivery services (Resend), and analytics providers. These parties are contractually bound to protect your data.</p>
 
             <h2>9. Contact</h2>
             <p>For any privacy questions, <Link href="/contact">contact our team</Link> and we will respond within 30 days.</p>

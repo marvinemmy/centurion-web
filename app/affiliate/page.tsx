@@ -17,7 +17,7 @@ const steps = (commissionRate: number, holdDays: number) => [
   { num: '01', title: 'Apply', desc: 'Fill out the application below. We review every application within 48 hours. Approval rate is selective — we work with partners, not just promoters.' },
   { num: '02', title: 'Get your link', desc: 'Once approved, you receive a unique tracking link, a dedicated dashboard, and a full marketing kit with banners, copy, and email sequences.' },
   { num: '03', title: 'Promote', desc: 'Share your link on your blog, YouTube, email list, social media, or paid ads. We have tested creative assets that convert.' },
-  { num: '04', title: 'Earn', desc: `${commissionRate}% commission on every confirmed sale. Commissions are held for ${holdDays} days post-purchase to cover the lifetime plan refund window, then paid monthly via PayPal or bank transfer.` },
+  { num: '04', title: 'Earn', desc: `${commissionRate}% commission on every confirmed sale. Commissions are held for ${holdDays} days post-purchase to cover the refund window, then paid automatically every 1st of the month via Wise bank transfer.` },
 ]
 
 export default async function AffiliatePage() {
