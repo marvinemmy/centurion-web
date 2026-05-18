@@ -4,13 +4,15 @@ import Stripe from 'stripe'
 import { getStripe, PLANS, type PlanKey } from '@/lib/stripe'
 
 const schema = z.object({
-  plan: z.enum(['monthly', 'lifetime']),
-  email: z.string().email('Please enter a valid email address'),
+  plan:          z.enum(['monthly', 'lifetime']),
+  email:         z.string().email('Please enter a valid email address'),
+  affiliateCode: z.string().regex(/^AFF-[A-Z0-9]{4,10}$/).optional(),
 })
 
 export async function POST(request: Request) {
   try {
-    const { plan, email } = schema.parse(await request.json())
+    const { plan, email, affiliateCode } = schema.parse(await request.json())
+    const affMeta = affiliateCode ? { affiliate_code: affiliateCode } : {}
     const stripe = getStripe()
 
     // Find or create Stripe customer by email
@@ -22,7 +24,7 @@ export async function POST(request: Request) {
         amount: PLANS.lifetime.price * 100,
         currency: 'usd',
         customer: customer.id,
-        metadata: { plan, email },
+        metadata: { plan, email, ...affMeta },
         automatic_payment_methods: { enabled: true },
       })
       return NextResponse.json({ clientSecret: pi.client_secret })
@@ -43,7 +45,7 @@ export async function POST(request: Request) {
       payment_behavior: 'default_incomplete',
       payment_settings: { save_default_payment_method: 'on_subscription' },
       expand: ['latest_invoice.payment_intent'],
-      metadata: { plan, email },
+      metadata: { plan, email, ...affMeta },
     })
     const invoice = sub.latest_invoice as Stripe.Invoice & { payment_intent: Stripe.PaymentIntent | null }
     const pi = invoice.payment_intent

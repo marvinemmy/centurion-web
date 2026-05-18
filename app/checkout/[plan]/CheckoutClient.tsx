@@ -119,10 +119,13 @@ export default function CheckoutClient({ plan, planConfig }: Props) {
     setLoading(true)
     setError(null)
     try {
+      // Lire le code affilié depuis le cookie mv_aff (posé par le middleware)
+      const affCode = document.cookie.split('; ').find(r => r.startsWith('mv_aff='))?.split('=')[1]
+
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan, email }),
+        body: JSON.stringify({ plan, email, ...(affCode ? { affiliateCode: affCode } : {}) }),
       })
       const data = await res.json() as { clientSecret?: string; error?: string }
       if (data.error) { setError(data.error); setLoading(false); return }

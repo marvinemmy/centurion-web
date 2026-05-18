@@ -122,6 +122,12 @@ export async function proxy(request: NextRequest) {
     res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
+  // Capturer le code affilié depuis ?aff= et le stocker 30 jours
+  const affCode = request.nextUrl.searchParams.get('aff')?.toUpperCase()
+  if (affCode && /^AFF-[A-Z0-9]{4,10}$/.test(affCode)) {
+    res.cookies.set('mv_aff', affCode, { path: '/', maxAge: 2592000, sameSite: 'lax', httpOnly: false })
+  }
+
   return res
 }
 

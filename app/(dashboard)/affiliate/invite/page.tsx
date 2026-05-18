@@ -4,8 +4,6 @@ import { useState, useEffect, useRef, useCallback, Suspense } from 'react'
 import { useSearchParams }                                     from 'next/navigation'
 import Link                                                    from 'next/link'
 import { isContactPickerSupported, pickContacts }             from '@/lib/referral/invite/sources/webContactPicker'
-import { startGoogleContactsOAuth, decodeContactsParam }      from '@/lib/referral/invite/sources/googleContacts'
-import { startMicrosoftContactsOAuth }                        from '@/lib/referral/invite/sources/microsoftContacts'
 import { parseCsvFile }                                       from '@/lib/referral/invite/sources/csvImport'
 
 interface Contact {
@@ -20,7 +18,7 @@ interface RateLimit {
   resetInMs:  number
 }
 
-type Source = 'none' | 'picker' | 'google' | 'microsoft' | 'csv' | 'manual'
+type Source = 'none' | 'picker' | 'csv' | 'manual'
 type Stage  = 'select-source' | 'contact-list' | 'confirm' | 'result'
 
 interface SendResult {
@@ -45,34 +43,10 @@ function InvitePageInner() {
   const [sendResult,   setSendResult]  = useState<SendResult | null>(null)
   const [searchTerm,   setSearchTerm]  = useState('')
 
-  // Pick up contacts returned by OAuth callback (base64url ?contacts= param)
+  // Nettoyage des éventuels query params résiduels
   useEffect(() => {
-    const contactsParam = searchParams.get('contacts')
-    const sourceParam   = searchParams.get('source') as Source | null
-    const errorParam    = searchParams.get('error')
-
-    if (errorParam) {
-      setError(`OAuth error: ${errorParam}. Please try again or use a different import method.`)
-      return
-    }
-
-    if (contactsParam && sourceParam) {
-      const { decodeContactsParam: decode } =
-        sourceParam === 'microsoft'
-          ? { decodeContactsParam: (s: string) => {
-              try { return JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/'))) as { email: string; firstName?: string }[] } catch { return [] }
-            }}
-          : { decodeContactsParam: (s: string) => decodeContactsParam(s) }
-
-      const imported = decode(contactsParam).map(c => ({ ...c, selected: false }))
-      if (imported.length) {
-        setContacts(imported)
-        setSource(sourceParam)
-        setStage('contact-list')
-        // Remove query params from URL without reload
-        window.history.replaceState({}, '', '/affiliate/invite')
-      }
-    }
+    const errorParam = searchParams.get('error')
+    if (errorParam) setError(`Error: ${errorParam}`)
   }, [searchParams])
 
   // Load rate limit on mount
@@ -108,14 +82,21 @@ function InvitePageInner() {
     setStage('contact-list')
   }
 
-  // Source B: Google Contacts OAuth
-  function handleGoogleContacts() {
-    startGoogleContactsOAuth()
-  }
-
-  // Source C: Microsoft Contacts OAuth
-  function handleMicrosoftContacts() {
-    startMicrosoftContactsOAuth()
+  // Téléchargement du template CSV
+  function downloadCsvTemplate() {
+    const content = [
+      'email,firstName',
+      'john.smith@example.com,John',
+      'sarah.jones@example.com,Sarah',
+      'mike.brown@example.com,Mike',
+    ].join('\n')
+    const blob = new Blob([content], { type: 'text/csv' })
+    const url  = URL.createObjectURL(blob)
+    const a    = document.createElement('a')
+    a.href     = url
+    a.download = 'affiliates-template.csv'
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   // Source D: CSV import
@@ -222,26 +203,34 @@ function InvitePageInner() {
             </button>
           )}
 
-          <button className="src-card glass-card" onClick={handleGoogleContacts} disabled={loading}>
-            <span className="src-icon">G</span>
-            <div className="src-title">Gmail contacts</div>
-            <div className="src-desc">Import from Google Contacts via a read-only OAuth connection. Access is not saved.</div>
-            <span className="src-tag">Google OAuth</span>
-          </button>
-
-          <button className="src-card glass-card" onClick={handleMicrosoftContacts} disabled={loading}>
-            <span className="src-icon">M</span>
-            <div className="src-title">Outlook contacts</div>
-            <div className="src-desc">Import from Microsoft / Outlook contacts via OAuth. Access is not saved.</div>
-            <span className="src-tag">Microsoft OAuth</span>
-          </button>
-
-          <button className="src-card glass-card" onClick={() => { fileRef.current?.click() }} disabled={loading}>
-            <span className="src-icon">↑</span>
-            <div className="src-title">Upload CSV</div>
-            <div className="src-desc">Import a CSV file with email and optionally first name columns.</div>
-            <span className="src-tag">CSV import</span>
-          </button>
+          <div className="src-card glass-card src-csv-block">
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+              <div>
+                <span className="src-icon">↑</span>
+                <div className="src-title">Upload CSV</div>
+                <div className="src-desc">Import a CSV file with <code>email</code> and <code>firstName</code> columns. One contact per row.</div>
+              </div>
+              <span className="src-tag" style={{ flexShrink: 0 }}>CSV import</span>
+            </div>
+            <div style={{ display: 'flex', gap: 10, marginTop: 4, flexWrap: 'wrap' }}>
+              <button
+                className="btn-gold"
+                style={{ fontSize: 12, padding: '9px 20px' }}
+                onClick={() => { fileRef.current?.click() }}
+                disabled={loading}
+              >
+                {loading ? 'Importing…' : 'Choose file →'}
+              </button>
+              <button
+                className="aff-edit-btn"
+                style={{ fontSize: 11 }}
+                onClick={downloadCsvTemplate}
+                type="button"
+              >
+                ↓ Download template
+              </button>
+            </div>
+          </div>
           <input ref={fileRef} type="file" accept=".csv,.txt" style={{ display: 'none' }} onChange={handleCsvFile} />
 
           <div className="src-manual glass-card">
@@ -464,12 +453,13 @@ const inviteStyles = `
   .aff-edit-btn:hover { color: var(--fg); border-color: var(--border2); }
 
   .src-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
-  .src-card { padding: 28px; text-align: left; border: 1px solid var(--border); cursor: pointer; border-radius: 12px; transition: border-color .2s, background .2s; display: flex; flex-direction: column; gap: 10px; }
-  .src-card:hover { border-color: rgba(196,150,58,.35); background: rgba(196,150,58,.04); }
-  .src-card:disabled { opacity: .5; cursor: not-allowed; }
+  .src-card { padding: 28px; text-align: left; border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .src-csv-block { grid-column: 1 / -1; cursor: default; }
+  .src-card:hover { border-color: rgba(196,150,58,.15); }
   .src-icon { font-family: var(--H); font-size: 28px; font-weight: 900; color: var(--gold2); }
   .src-title { font-family: var(--H); font-size: 16px; font-weight: 800; color: var(--fg); letter-spacing: -.02em; }
   .src-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; }
+  .src-desc code { font-family: var(--MONO); background: rgba(255,255,255,.06); padding: 1px 5px; border-radius: 3px; font-size: 11px; }
   .src-tag { font-family: var(--MONO); font-size: 9px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; align-self: flex-start; }
   .src-manual { padding: 28px; grid-column: 1 / -1; }
   .src-manual-row { display: flex; gap: 12px; flex-wrap: wrap; }
