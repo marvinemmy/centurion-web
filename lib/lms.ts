@@ -35,6 +35,8 @@ export interface Course {
   wp_id: number | null
   sort_order: number
   is_published: boolean
+  public_rating: number
+  review_count: number
   created_at: string
   updated_at: string
   sections?: CourseSection[]

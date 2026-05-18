@@ -1,0 +1,98 @@
+config:
+  target: "https://marcusvance.com"
+  http:
+    timeout: 30
+    pool: 50
+  phases:
+    - name: "Warmup"
+      duration: 30
+      arrivalRate: 5
+      rampTo: 20
+    - name: "Ramp-up"
+      duration: 30
+      arrivalRate: 20
+      rampTo: 80
+    - name: "Peak load"
+      duration: 60
+      arrivalRate: 80
+      rampTo: 150
+    - name: "Stress test"
+      duration: 30
+      arrivalRate: 150
+      rampTo: 250
+    - name: "Cool down"
+      duration: 20
+      arrivalRate: 30
+
+  plugins:
+    expect: {}
+
+  ensure:
+    p95: 3000
+    p99: 8000
+    maxErrorRate: 10
+
+scenarios:
+  # Visiteur anonyme (navigation classique)
+  - name: "Visiteur anonyme"
+    weight: 60
+    flow:
+      - get:
+          url: "/"
+          expect:
+            - statusCode: 200
+      - think: 2
+      - get:
+          url: "/courses"
+          expect:
+            - statusCode: 200
+      - think: 3
+      - get:
+          url: "/pricing"
+          expect:
+            - statusCode: 200
+      - think: 2
+      - get:
+          url: "/blog"
+          expect:
+            - statusCode: [200, 404]
+      - think: 1
+      - get:
+          url: "/podcasts"
+          expect:
+            - statusCode: [200, 404]
+
+  # Visiteur qui consulte les cours
+  - name: "Explorateur de cours"
+    weight: 25
+    flow:
+      - get:
+          url: "/courses"
+          expect:
+            - statusCode: 200
+      - think: 4
+      - get:
+          url: "/pricing"
+          expect:
+            - statusCode: 200
+      - think: 2
+      - get:
+          url: "/"
+          expect:
+            - statusCode: 200
+
+  # Test des API publiques
+  - name: "API publiques"
+    weight: 15
+    flow:
+      - get:
+          url: "/sitemap.xml"
+          expect:
+            - statusCode: 200
+      - think: 1
+      - get:
+          url: "/"
+          headers:
+            Accept: "text/html"
+          expect:
+            - statusCode: 200

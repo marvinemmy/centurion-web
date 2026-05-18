@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import AISearch from '@/components/AISearch'
+import StarRating from '@/components/StarRating'
 
 interface Course {
   id: string
@@ -13,6 +14,8 @@ interface Course {
   cat: string
   imgUrl: string | null
   excerptText: string
+  publicRating: number
+  reviewCount: number
 }
 
 interface Cat {
@@ -258,7 +261,7 @@ export default function FormationsClient({
                   {course.excerptText && <p className="f-card-excerpt">{course.excerptText}…</p>}
                   <div className="f-card-footer">
                     <span className="f-card-link">{t('access')}</span>
-                    <span className="f-stars">★★★★★</span>
+                    <StarRating rating={course.publicRating} reviewCount={course.reviewCount} showCount={course.reviewCount > 0} size={13} />
                   </div>
                 </div>
               </a>

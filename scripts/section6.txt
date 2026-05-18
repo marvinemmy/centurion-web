@@ -1,0 +1,1113 @@
+
+  // ── SECTION 6: Employee Advocacy & Company Page ──────────────────────────
+  'aab33283-557d-47ee-9778-51bd8e5c83d2': {
+    title: 'Optimizing Your Company LinkedIn Page for Brand Authority',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Optimiser Votre Page Entreprise LinkedIn pour l'Autorité de Marque</h1>
+<p class="lesson-intro">La page entreprise LinkedIn est souvent négligée au profit des profils personnels. C'est une erreur stratégique majeure. Une page entreprise optimisée est un actif de marque permanent qui travaille pour vous 24h/24, attire des talents, génère des leads, et construit l'autorité de votre organisation dans son secteur.</p>
+
+<h2>Pourquoi la Page Entreprise LinkedIn est Cruciale en 2024</h2>
+<p>Les données LinkedIn révèlent que les entreprises avec des pages complètes et actives obtiennent :</p>
+<ul>
+<li>5x plus de vues de pages que les entreprises avec des profils incomplets</li>
+<li>7x plus de candidatures de qualité pour leurs offres d'emploi</li>
+<li>3x plus d'engagement sur leur contenu versus les entreprises peu actives</li>
+<li>Credibilité B2B significativement plus élevée lors d'évaluations par des prospects</li>
+</ul>
+<p>De plus, 75% des acheteurs B2B vérifient la page entreprise LinkedIn d'un fournisseur potentiel avant de prendre une décision d'achat. Votre page est un pitch commercial permanent.</p>
+
+<h2>Audit de Votre Page Actuelle : Les 10 Points Critiques</h2>
+<ol>
+<li><strong>Logo :</strong> Résolution &gt;400x400px, reconnaissable en miniature</li>
+<li><strong>Image de bannière :</strong> 1584x396px, communique votre USP en 3 secondes</li>
+<li><strong>Slogan/Tagline :</strong> 120 caractères max, orienté bénéfice client (pas "Entreprise innovante")</li>
+<li><strong>À propos (2000 chars) :</strong> Problème résolu → Votre solution unique → Preuves → CTA</li>
+<li><strong>URL personnalisée :</strong> linkedin.com/company/votre-nom (pas un ID numérique)</li>
+<li><strong>Bouton CTA personnalisé :</strong> "Visitez le site" → changez en "Contactez-nous" ou "En savoir plus"</li>
+<li><strong>Spécialités :</strong> 20 mots-clés maximum, incluez les termes que vos prospects recherchent</li>
+<li><strong>Hashtags d'entreprise :</strong> 3 hashtags pertinents pour maximiser la découverte algorithmique</li>
+<li><strong>Vitrine pages (Showcase Pages) :</strong> Créez 1-3 pages dédiées à vos produits/services principaux</li>
+<li><strong>Régularité des publications :</strong> Minimum 3-5 posts par semaine pour maintenir l'algorithme actif</li>
+</ol>
+
+<h2>Rédiger une Section "À Propos" qui Convertit</h2>
+<p>La majorité des sections "À Propos" de pages entreprise commencent par "Fondée en [année]..." ou "Nous sommes une entreprise spécialisée dans...". C'est une erreur — vos prospects ne s'intéressent pas à votre historique, ils veulent savoir si vous pouvez résoudre leur problème.</p>
+<h3>Structure Optimisée (2000 caractères)</h3>
+<ul>
+<li><strong>Phrase d'accroche (1 ligne) :</strong> Le problème que vous résolvez et pour qui</li>
+<li><strong>Développement (3-4 phrases) :</strong> Comment vous le résolvez et pourquoi différemment</li>
+<li><strong>Preuves sociales (2-3 lignes) :</strong> Chiffres clés, clients emblématiques, certifications</li>
+<li><strong>CTA final :</strong> "Contactez-nous pour découvrir comment [résultat clé]"</li>
+</ul>
+<p><strong>Exemple concret :</strong> "Nous aidons les équipes marketing B2B à tripler leur pipeline LinkedIn en 90 jours. Notre méthode CONNECT, utilisée par 200+ entreprises dont [Client A] et [Client B], transforme votre présence LinkedIn en moteur de leads prévisible. 94% de nos clients voient leurs premiers résultats dans les 30 premiers jours. Contactez-nous pour un audit LinkedIn gratuit."</p>
+
+<h2>Stratégie de Contenu pour la Page Entreprise</h2>
+<h3>Le Mix de Contenu Optimal (80/20 Rule Inversée)</h3>
+<ul>
+<li><strong>40% — Insights et éducation :</strong> Stats sectorielles, tendances, conseils pratiques</li>
+<li><strong>30% — Culture d'entreprise :</strong> Coulisses, team spotlights, valeurs, événements internes</li>
+<li><strong>20% — Preuves sociales :</strong> Témoignages clients, case studies, prix et certifications</li>
+<li><strong>10% — Produits/Services :</strong> Lancements, fonctionnalités, offres (limité pour ne pas paraître trop promotionnel)</li>
+</ul>
+
+<h3>Formats de Contenu par Performance (Company Page)</h3>
+<ul>
+<li><strong>#1 — Vidéo native :</strong> 5x plus de portée que les autres formats. Courtes (30-90 secondes), sous-titrées.</li>
+<li><strong>#2 — Document PDF (carrousel) :</strong> Fort engagement, partage élevé</li>
+<li><strong>#3 — Images avec données :</strong> Infographies, graphiques, stats clés</li>
+<li><strong>#4 — Texte avec image :</strong> Articles de fond, thought leadership</li>
+<li><strong>#5 — Liens externes :</strong> Performance réduite algorithmiquement mais nécessaires pour le trafic web</li>
+</ul>
+
+<h2>LinkedIn Pages Analytics : Métriques à Suivre</h2>
+<ul>
+<li><strong>Visitors :</strong> Unique page views, démographies des visiteurs (titre, secteur, géographie)</li>
+<li><strong>Followers :</strong> Croissance hebdomadaire, démographies des abonnés</li>
+<li><strong>Updates (Posts) :</strong> Impressions, taux d'engagement (clics + likes + comments + shares / impressions)</li>
+<li><strong>Competitors :</strong> Benchmark de croissance de followers vs 3-5 concurrents sélectionnés</li>
+<li><strong>Employee Advocacy :</strong> Portée des posts partagés par vos employés</li>
+</ul>
+
+<h2>Optimisation SEO de votre Page LinkedIn</h2>
+<p>LinkedIn est indexé par Google. Optimisez pour les deux :</p>
+<ul>
+<li>Intégrez naturellement vos keywords principaux dans le nom, slogan, et description</li>
+<li>Publiez régulièrement des Articles LinkedIn (indexés par Google)</li>
+<li>Utilisez le nom de votre entreprise exactement comme sur votre site pour renforcer l'autorité de domaine</li>
+<li>Incluez les variantes de votre nom de marque dans les spécialités</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Quel pourcentage des acheteurs B2B vérifient la page LinkedIn d'un fournisseur avant de prendre une décision d'achat ?</p>
+<ul class="quiz-options">
+<li>A) 40%</li>
+<li>B) 55%</li>
+<li>C) 75%</li>
+<li>D) 90%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 75%.</strong> Trois acheteurs B2B sur quatre vérifient la page LinkedIn d'un fournisseur potentiel, faisant de votre page un élément décisif du processus de vente B2B.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Quel format de contenu génère 5x plus de portée sur une page entreprise LinkedIn ?</p>
+<ul class="quiz-options">
+<li>A) Les posts texte seuls</li>
+<li>B) Les liens vers articles externes</li>
+<li>C) La vidéo native LinkedIn</li>
+<li>D) Les sondages LinkedIn</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) La vidéo native LinkedIn.</strong> LinkedIn favorise fortement les vidéos uploadées directement sur la plateforme dans son algorithme, générant 5x plus d'impressions que les autres formats.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Dans le mix de contenu optimal pour une page entreprise, quelle proportion devrait être dédiée aux produits et services ?</p>
+<ul class="quiz-options">
+<li>A) 40%</li>
+<li>B) 30%</li>
+<li>C) 20%</li>
+<li>D) 10%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : D) 10%.</strong> Un contenu trop promotionnel décourage l'engagement. Les 90% restants doivent apporter de la valeur (insights, culture, preuves sociales) pour maintenir l'intérêt de votre audience.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Comment doit commencer une section "À Propos" optimisée pour une page entreprise LinkedIn ?</p>
+<ul class="quiz-options">
+<li>A) Par la date de fondation de l'entreprise</li>
+<li>B) Par le nom des fondateurs</li>
+<li>C) Par le problème résolu pour les clients cibles</li>
+<li>D) Par une liste des services proposés</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) Par le problème résolu pour les clients.</strong> Les prospects ne s'intéressent pas à votre histoire — ils veulent savoir si vous pouvez résoudre leur problème. Commencez par leur douleur et votre solution.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Pourquoi LinkedIn est-il intéressant du point de vue SEO Google ?</p>
+<ul class="quiz-options">
+<li>A) LinkedIn est exempt de l'algorithme de Google</li>
+<li>B) Les pages et articles LinkedIn sont indexés par Google, amplifiant votre visibilité web</li>
+<li>C) LinkedIn fournit des backlinks dofollow vers votre site</li>
+<li>D) Google donne la priorité aux résultats LinkedIn dans son algorithme</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> Les pages entreprise et les articles LinkedIn sont indexés par Google. Un profil/page bien optimisé peut apparaître en première page des résultats Google pour votre nom de marque ou vos mots-clés principaux.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  '9bc0724a-4d0e-4921-af1c-c294f9a465ac': {
+    title: 'Launching a Successful Employee Advocacy Program',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Lancer un Programme d'Employee Advocacy LinkedIn Efficace</h1>
+<p class="lesson-intro">L'employee advocacy — encourager vos employés à partager du contenu d'entreprise sur leurs profils personnels LinkedIn — est l'une des stratégies de marketing les plus rentables disponibles. Un employé partageant du contenu génère en moyenne une portée 10 fois supérieure à la même publication depuis la page entreprise. Voici comment concevoir et déployer un programme qui fonctionne vraiment.</p>
+
+<h2>Pourquoi l'Employee Advocacy surpasse la Communication d'Entreprise</h2>
+<p>Les publications personnelles bénéficient d'un avantage algorithmique massif sur LinkedIn :</p>
+<ul>
+<li>Le contenu des profils personnels reçoit 3-5x plus d'engagement que celui des pages entreprise</li>
+<li>Les messages d'employés sont perçus comme 3x plus crédibles que les messages de marque (Nielsen Trust Report)</li>
+<li>Les connexions des employés représentent en moyenne 10x l'audience de la page entreprise</li>
+<li>Le taux de clic sur les contenus partagés par des employés est 2x supérieur à ceux partagés par la marque</li>
+</ul>
+<p>Si votre entreprise a 50 employés avec en moyenne 500 connexions chacun, votre réseau potentiel immédiat est de 25 000 professionnels — bien plus que la plupart des pages entreprise.</p>
+
+<h2>Les 5 Obstacles à l'Employee Advocacy (et Comment les Surmonter)</h2>
+<h3>Obstacle 1 : "Je ne sais pas quoi publier"</h3>
+<p><strong>Solution :</strong> Fournissez du contenu pré-rédigé et facilement personnalisable. Ne demandez pas aux employés d'écrire — donnez-leur des templates avec des espaces pour leur touch personnel.</p>
+
+<h3>Obstacle 2 : "J'ai peur de dire quelque chose d'inapproprié"</h3>
+<p><strong>Solution :</strong> Créez une charte LinkedIn claire (2 pages max) couvrant ce qui peut/ne peut pas être partagé, les directives de ton, et les procédures si quelqu'un commente négativement.</p>
+
+<h3>Obstacle 3 : "Je n'ai pas le temps"</h3>
+<p><strong>Solution :</strong> Réduisez le temps requis à &lt;10 minutes par semaine. Utilisez des outils comme LinkedIn Employee Advocacy Hub, Bambu, ou Hootsuite Amplify pour centraliser et faciliter le partage.</p>
+
+<h3>Obstacle 4 : "Mon profil n'est pas assez professionnel"</h3>
+<p><strong>Solution :</strong> Organisez un "LinkedIn Profile Day" d'entreprise — une demi-journée où vous aidez collectivement tous les employés participants à optimiser leur profil.</p>
+
+<h3>Obstacle 5 : "Je ne vois pas pourquoi c'est bon pour moi"</h3>
+<p><strong>Solution :</strong> Expliquez les bénéfices personnels — visibilité professionnelle accrue, position d'expert dans leur domaine, opportunités de carrière. Ce n'est pas que pour l'entreprise.</p>
+
+<h2>Concevoir Votre Programme d'Employee Advocacy : Les 6 Étapes</h2>
+<h3>Étape 1 : Définir les Objectifs et KPIs</h3>
+<p>Avant de lancer, définissez clairement ce que vous mesurez :</p>
+<ul>
+<li>Portée combinée des publications employés (impressions)</li>
+<li>Trafic web généré par les partages employés</li>
+<li>Leads générés depuis les publications d'employés</li>
+<li>Croissance des abonnés de la page entreprise</li>
+<li>Taux de participation des employés (objectif : 25-40%)</li>
+</ul>
+
+<h3>Étape 2 : Identifier et Former vos Ambassadeurs</h3>
+<p>Commencez avec 5-10 early adopters enthousiastes, pas avec toute l'équipe. Ces ambassadeurs :</p>
+<ul>
+<li>Ont déjà un profil LinkedIn actif ou sont motivés à le développer</li>
+<li>Comprennent le produit/service et peuvent le contextualiser</li>
+<li>Ont une audience LinkedIn pertinente pour votre secteur cible</li>
+<li>Sont formateurs d'opinion dans leurs équipes</li>
+</ul>
+
+<h3>Étape 3 : Créer un Calendrier de Contenu Partageable</h3>
+<p>Préparez 2-4 semaines de contenu à l'avance, avec pour chaque publication :</p>
+<ul>
+<li>Le texte de base complet (employés peuvent modifier)</li>
+<li>La variante personnalisée pour différents départements (sales, tech, marketing, RH)</li>
+<li>L'image ou vidéo fournie</li>
+<li>Les hashtags recommandés</li>
+<li>La date et l'heure recommandées de publication</li>
+</ul>
+
+<h3>Étape 4 : Mettre en Place un Système de Récompenses</h3>
+<p>La gamification accélère l'adoption :</p>
+<ul>
+<li>Tableau des scores mensuel visible par tous (top sharers)</li>
+<li>Reconnaissance publique lors des réunions d'équipe</li>
+<li>Points convertibles en avantages (dons à leur association, formation premium, jour off)</li>
+<li>Concours trimestriel avec un prix attractif pour le meilleur post employé</li>
+</ul>
+
+<h3>Étape 5 : Simplifier Technologiquement</h3>
+<p>Outils recommandés selon votre budget :</p>
+<ul>
+<li><strong>Gratuit :</strong> Google Slides pour les templates + WhatsApp/Slack pour la distribution</li>
+<li><strong>Midrange ($50-200/mois) :</strong> Hootsuite Amplify, PostBeyond</li>
+<li><strong>Enterprise ($500+/mois) :</strong> LinkedIn Employee Advocacy Hub, Sociabble, Bambu</li>
+</ul>
+
+<h3>Étape 6 : Mesurer, Itérer, et Scaler</h3>
+<p>Review mensuelle des métriques, quarterly review des objectifs. Commencez petit (5-10 employés), prouvez le ROI avec des chiffres concrets, puis étendez à d'autres équipes.</p>
+
+<h2>Types de Contenu qui Performent en Employee Advocacy</h2>
+<ul>
+<li><strong>Coulisses de l'entreprise :</strong> Photos d'équipe, événements, moments de culture — authentiques et partageable</li>
+<li><strong>Expertise sectorielle :</strong> L'employé partage son opinion sur une tendance (ghostwriting par le marketing)</li>
+<li><strong>Succès clients (avec permission) :</strong> L'employé est fier d'un résultat obtenu pour un client</li>
+<li><strong>Nouvelles de l'entreprise :</strong> Lancements, partenariats, prix — les employés sont les premiers à les partager</li>
+<li><strong>Offres d'emploi :</strong> Les partages d'employés pour des postes ouverts obtiennent 3x plus de candidatures qualifiées</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Combien de fois plus crédibles sont les messages partagés par des employés vs les messages de marque, selon Nielsen ?</p>
+<ul class="quiz-options">
+<li>A) 2x</li>
+<li>B) 3x</li>
+<li>C) 5x</li>
+<li>D) 10x</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) 3x.</strong> Selon le Nielsen Trust Report, les messages provenant d'employés sont perçus comme 3x plus crédibles que les messages de marque directe, car les individus inspirent plus confiance que les organisations.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Quel est le taux de participation des employés à viser pour un programme d'advocacy mature ?</p>
+<ul class="quiz-options">
+<li>A) 5-10%</li>
+<li>B) 15-20%</li>
+<li>C) 25-40%</li>
+<li>D) 60-80%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 25-40%.</strong> Un taux de 25-40% est considéré comme un excellent objectif pour un programme mature. Viser 100% est irréaliste — certains employés ne seront jamais à l'aise sur les réseaux sociaux professionnels.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Pourquoi commencer un programme d'advocacy avec seulement 5-10 "early adopters" plutôt que toute l'équipe ?</p>
+<ul class="quiz-options">
+<li>A) Pour réduire les coûts d'implémentation</li>
+<li>B) Pour prouver le ROI avec des chiffres concrets avant d'étendre à d'autres équipes</li>
+<li>C) Car LinkedIn limite le nombre d'ambassadeurs officiels par entreprise</li>
+<li>D) Pour respecter les règles RGPD sur les données employés</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> Commencer petit permet de tester, d'itérer, et de générer des résultats mesurables qui justifient l'extension du programme. Les early adopters enthousiastes créent aussi une dynamique positive qui facilite l'adoption par le reste de l'équipe.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Quel type de contenu shared par les employés génère 3x plus de candidatures qualifiées ?</p>
+<ul class="quiz-options">
+<li>A) Les posts sur la culture d'entreprise</li>
+<li>B) Les témoignages clients</li>
+<li>C) Les offres d'emploi partagées par les employés</li>
+<li>D) Les articles de thought leadership</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) Les offres d'emploi.</strong> Quand un employé partage une offre d'emploi de son entreprise, les candidats perçoivent cela comme une recommandation implicite de l'environnement de travail, générant 3x plus de candidatures qualifiées vs une publication sur la page entreprise seule.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quel obstacle à l'employee advocacy est traité par l'organisation d'un "LinkedIn Profile Day" d'entreprise ?</p>
+<ul class="quiz-options">
+<li>A) "Je ne sais pas quoi publier"</li>
+<li>B) "J'ai peur de dire quelque chose d'inapproprié"</li>
+<li>C) "Je n'ai pas le temps"</li>
+<li>D) "Mon profil n'est pas assez professionnel"</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : D) "Mon profil n'est pas assez professionnel".</strong> Le LinkedIn Profile Day collectif résout l'obstacle de la qualité du profil en fournissant un cadre, de l'aide, et une dynamique de groupe qui rend l'optimisation moins intimidante.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  '32d44ac7-c6df-4b58-9ebf-00e869b0b050': {
+    title: 'Creating Employee-Shareable Content and Best Practices',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Créer du Contenu Partageable par les Employés : Meilleures Pratiques</h1>
+<p class="lesson-intro">Le contenu d'employee advocacy ne peut pas être simplement copié-collé depuis votre page entreprise. Il doit être conçu spécifiquement pour être partagé par des individus — authentique, personnalisable, et cohérent avec la voix de chaque employé. Cette leçon vous apprend à créer un système de contenu qui fluidifie le partage employé tout en préservant l'authenticité qui fait la force de l'advocacy.</p>
+
+<h2>Les 3 Règles d'Or du Contenu Partageable par les Employés</h2>
+<h3>Règle 1 : Jamais "Corporate", Toujours "Humain"</h3>
+<p>Le contenu trop marketé ou trop formel tue l'advocacy. Si un employé ne peut pas imaginer écrire ce texte lui-même, il ne le partagera pas. Ou pire, il le partagera et ses connexions verront immédiatement que c'est du copier-coller sans âme.</p>
+<p>Test de l'authenticité : demandez à un employé de lire le contenu à voix haute. Si ça sonne "communiqué de presse", recommencez.</p>
+
+<h3>Règle 2 : Personnalisation Obligatoire</h3>
+<p>Fournissez toujours au moins 2 versions d'un même contenu :</p>
+<ul>
+<li><strong>Version A :</strong> Template avec [crochets de personnalisation] — "Ce projet m'a appris que [votre insight personnel]"</li>
+<li><strong>Version B :</strong> Texte complet modifiable — tout peut être changé sauf les informations factuelles clés</li>
+</ul>
+
+<h3>Règle 3 : Donner une Raison de Partager</h3>
+<p>L'employé doit avoir un motif personnel authentique pour partager :</p>
+<ul>
+<li>Être fier de l'accomplissement mentionné</li>
+<li>Vouloir que ses connexions bénéficient de l'information</li>
+<li>Valoriser publiquement un collègue ou un client</li>
+<li>Partager une conviction personnelle qui s'aligne avec le message</li>
+</ul>
+
+<h2>Types de Contenu par Département</h2>
+<h3>Pour l'Équipe Commerciale (Sales)</h3>
+<ul>
+<li>Témoignages clients qu'ils ont gagnés (avec accord)</li>
+<li>Stats de succès de leurs secteurs cibles</li>
+<li>Insights sur les tendances de leurs marchés</li>
+<li>Contenu de thought leadership sur les défis que vivent leurs prospects</li>
+</ul>
+
+<h3>Pour l'Équipe Technique (Développeurs, Ingénieurs)</h3>
+<ul>
+<li>Articles sur les technos utilisées (stack technique, choix d'architecture)</li>
+<li>Coulisses du développement d'une feature</li>
+<li>Opinion sur des tendances tech (IA, cloud, DevOps)</li>
+<li>Participation à des conférences ou hackathons</li>
+</ul>
+
+<h3>Pour les Ressources Humaines</h3>
+<ul>
+<li>Partage d'offres d'emploi avec leur touch personnel ("Rejoins mon équipe !")</li>
+<li>Témoignages sur la culture d'entreprise</li>
+<li>Contenu sur les avantages employés et l'environnement de travail</li>
+<li>Articles sur les tendances RH et le futur du travail</li>
+</ul>
+
+<h3>Pour le Leadership (C-level, Managers)</h3>
+<ul>
+<li>Vision stratégique et réflexions sur l'industrie</li>
+<li>Partage de grandes décisions et leur "pourquoi"</li>
+<li>Reconnaissance publique des succès de leur équipe</li>
+<li>Positions sur des enjeux sociétaux liés à votre secteur</li>
+</ul>
+
+<h2>Le Système de Content Batch : Créer 30 Posts en 3 Heures</h2>
+<p>Efficacité maximale pour l'équipe marketing :</p>
+<ol>
+<li><strong>Session mensuelle de 3h avec les ambassadeurs clés :</strong> Brainstorming des thèmes du mois, anecdotes et histoires à raconter, angles originaux sur les actualités de l'entreprise</li>
+<li><strong>Le marketing rédige les drafts :</strong> 30 posts prêts à l'emploi avec 3 variants chacun (ton formel, décontracté, question)</li>
+<li><strong>Validation en 1 semaine :</strong> Chaque ambassadeur valide ou modifie ses posts assignés</li>
+<li><strong>Publication planifiée :</strong> Hootsuite Amplify ou Buffer publie au meilleur moment pour chaque employé</li>
+</ol>
+
+<h2>Charte de Contenu Employee Advocacy</h2>
+<p>Document à distribuer à tous les participants (maximum 2 pages) :</p>
+<h3>Ce que vous POUVEZ partager</h3>
+<ul>
+<li>Contenu approuvé depuis la bibliothèque d'advocacy</li>
+<li>Vos opinions professionnelles sur des tendances du secteur</li>
+<li>Succès de l'entreprise et de vos clients (données non confidentielles)</li>
+<li>Événements professionnels auxquels vous participez</li>
+<li>Votre parcours professionnel et apprentissages</li>
+</ul>
+<h3>Ce que vous NE PARTAGEZ PAS</h3>
+<ul>
+<li>Informations financières non publiques</li>
+<li>Données clients sans accord explicite</li>
+<li>Opinions politiques au nom de l'entreprise</li>
+<li>Informations confidentielles sur les produits en développement</li>
+<li>Conflits internes ou critiques de collègues/managers</li>
+</ul>
+
+<h2>Mesurer l'Impact du Contenu d'Employee Advocacy</h2>
+<ul>
+<li><strong>Portée totale :</strong> Somme des impressions générées par tous les partages employés</li>
+<li><strong>Earned Media Value (EMV) :</strong> Valeur équivalente si cette portée avait été achetée en publicité</li>
+<li><strong>Engagement rate :</strong> Interactions / Impressions pour les posts advocacy vs posts corporate</li>
+<li><strong>Trafic web attribuable :</strong> Via UTM parameters sur les liens dans les posts d'employés</li>
+<li><strong>Leads générés :</strong> Conversations commerciales initiées via le réseau d'un employé</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Qu'est-ce que le "test de l'authenticité" pour le contenu d'employee advocacy ?</p>
+<ul class="quiz-options">
+<li>A) Vérifier que le contenu est factuel et sans erreurs</li>
+<li>B) Demander à un employé de lire le contenu à voix haute — si ça sonne "communiqué de presse", recommencer</li>
+<li>C) S'assurer que le contenu est approuvé par le département juridique</li>
+<li>D) Tester le contenu auprès d'un panel de clients avant publication</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> Le test à voix haute révèle immédiatement si le contenu sonne naturel ou corporate. Si l'employé ne peut pas l'imaginer l'avoir écrit lui-même, il ne le partagera pas authentiquement.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Dans le système de "Content Batch", combien de temps faut-il pour créer 30 posts avec variants ?</p>
+<ul class="quiz-options">
+<li>A) 1 heure par post</li>
+<li>B) 3 heures de session collective</li>
+<li>C) 1 journée complète de travail</li>
+<li>D) 2 semaines de production individuelle</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) 3 heures de session collective.</strong> La session mensuelle de 3 heures avec les ambassadeurs permet de générer 30 posts via un processus structuré : brainstorming → rédaction → validation. L'efficacité collective est clé.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Qu'est-ce que l'Earned Media Value (EMV) dans le contexte de l'employee advocacy ?</p>
+<ul class="quiz-options">
+<li>A) Le salaire des employés ambassadeurs</li>
+<li>B) La valeur équivalente si la portée obtenue avait été achetée en publicité</li>
+<li>C) Les revenus générés directement par les posts d'employés</li>
+<li>D) Le budget alloué au programme d'advocacy</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> L'EMV convertit la portée organique obtenue via l'advocacy en valeur monétaire équivalente au coût publicitaire pour atteindre la même audience. C'est un indicateur clé du ROI du programme.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Quel type de contenu est particulièrement approprié pour les employés de l'équipe technique à partager ?</p>
+<ul class="quiz-options">
+<li>A) Les offres d'emploi ouvertes dans l'entreprise</li>
+<li>B) Les résultats financiers de l'entreprise</li>
+<li>C) Les articles sur les technologies utilisées et les coulisses du développement</li>
+<li>D) Les témoignages clients des commerciaux</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C.</strong> Les développeurs et ingénieurs ont une crédibilité naturelle sur les sujets techniques. Partager des insights sur les choix technologiques ou les défis de développement attire des candidats techniques qualifiés et renforce l'autorité tech de l'entreprise.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Pourquoi est-il important de fournir au moins 2 versions de chaque contenu dans un programme d'employee advocacy ?</p>
+<ul class="quiz-options">
+<li>A) Pour respecter les règles de copyright LinkedIn</li>
+<li>B) Pour permettre une personnalisation qui préserve l'authenticité du partage</li>
+<li>C) Pour tester A/B quel message performe le mieux</li>
+<li>D) Pour s'adapter aux différentes tailles d'écran</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> Deux versions (template personnalisable + texte complet modifiable) permettent à chaque employé de choisir le niveau de personnalisation qui correspond à son style, préservant l'authenticité qui fait la force de l'advocacy.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  '0b45cc1c-fe38-4a5e-8fde-f972d48b74c2': {
+    title: 'Employee Advocacy Content Strategy: Advanced Frameworks',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Stratégie de Contenu Employee Advocacy : Frameworks Avancés</h1>
+<p class="lesson-intro">Dépasser la simple distribution de contenu prépared pour atteindre un véritable programme d'advocacy stratégique nécessite des frameworks avancés. Cette leçon couvre les approches de niveau expert que les entreprises les plus performantes utilisent pour transformer leurs employés en ambassadeurs de marque authentiques et mesurables.</p>
+
+<h2>Le Framework CARE pour l'Employee Advocacy</h2>
+<p>CARE = Content, Amplification, Recognition, Evolution. Ce framework structure un programme d'advocacy qui se renforce dans le temps :</p>
+<h3>C — Content (Contenu)</h3>
+<p>Création d'un système de contenu à 3 niveaux :</p>
+<ul>
+<li><strong>Niveau 1 — Ready-to-share :</strong> Posts 100% rédigés, employé clique simplement "Partager"</li>
+<li><strong>Niveau 2 — Template :</strong> Structure fournie, employé personnalise avec ses propres mots</li>
+<li><strong>Niveau 3 — Brief :</strong> Thème et angle fournis, employé rédige librement</li>
+</ul>
+<p>Idéalement, 50% des contenus sont au Niveau 1, 35% au Niveau 2, 15% au Niveau 3. Cette distribution équilibre facilité d'adoption et authenticité.</p>
+
+<h3>A — Amplification (Amplification)</h3>
+<p>Maximiser la portée de chaque post d'employé :</p>
+<ul>
+<li>Publier au meilleur moment pour chaque employé (selon quand son audience est en ligne)</li>
+<li>Encourager les interactions entre employés sur les posts d'advocacy (boost algorithmique)</li>
+<li>Booster les posts d'employés les plus performants avec du budget publicitaire ciblé</li>
+<li>Republier les meilleurs posts d'employés sur la page entreprise</li>
+</ul>
+
+<h3>R — Recognition (Reconnaissance)</h3>
+<p>Systèmes de reconnaissance multi-niveaux :</p>
+<ul>
+<li><strong>Quotidien :</strong> Réaction positive des managers aux posts d'employés (commentaires, likes)</li>
+<li><strong>Hebdomadaire :</strong> "Post de la semaine" dans le Slack/Teams de l'entreprise</li>
+<li><strong>Mensuel :</strong> Classement des ambassadeurs + récompense pour le top 3</li>
+<li><strong>Trimestriel :</strong> Grand prix de l'ambassadeur avec récompense significative</li>
+</ul>
+
+<h3>E — Evolution (Évolution)</h3>
+<p>Le programme doit évoluer avec les apprentissages :</p>
+<ul>
+<li>Survey trimestriel des participants (friction points, suggestions)</li>
+<li>A/B testing des formats de contenu et templates</li>
+<li>Formation continue des ambassadeurs (30 min/trimestre)</li>
+<li>Extension progressive à de nouveaux départements</li>
+</ul>
+
+<h2>LinkedIn Thought Leadership : Quand les Employés Deviennent des Experts</h2>
+<p>Au-delà de simplement partager du contenu corporate, l'étape suivante est de transformer des employés clés en véritables thought leaders LinkedIn :</p>
+<h3>Programme "Executive Voice"</h3>
+<ul>
+<li>Sélectionnez 3-5 leaders clés (CEO, Directeurs) avec le potentiel de thought leadership</li>
+<li>Assignez un ghostwriter senior de votre équipe marketing à chacun</li>
+<li>Processus : 30 min d'interview mensuelle → 4 posts rédigés → validation → publication</li>
+<li>Objectif : Profil LinkedIn personnel avec 5000+ connexions et engagement régulier</li>
+</ul>
+
+<h3>Mesure du Thought Leadership Impact</h3>
+<ul>
+<li>Social Selling Index (SSI) LinkedIn des leaders cibles</li>
+<li>Nombre d'inbound opportunities générées directement via le profil du leader</li>
+<li>Croissance du réseau du leader (connexions/mois)</li>
+<li>Mentions dans les médias sectoriels générées par leurs prises de position LinkedIn</li>
+</ul>
+
+<h2>Cas d'Usage Avancé : LinkedIn Advocacy pour le Recrutement</h2>
+<p>L'employee advocacy est particulièrement puissant pour attirer des talents :</p>
+<ul>
+<li><strong>Employee Experience Posts :</strong> Vraies histoires d'employés sur leur quotidien (authentiques, pas scriptés)</li>
+<li><strong>LinkedIn Life Page :</strong> Optimisez la page "Life" de votre page entreprise avec contenu généré par les employés</li>
+<li><strong>Glassdoor Integration :</strong> Encouragez les reviews positives et authentiques sur Glassdoor, liées à votre profil LinkedIn</li>
+<li><strong>Refer-a-Friend LinkedIn Campaign :</strong> Campagne interne encourageant les employés à référencer des candidats via LinkedIn</li>
+</ul>
+
+<h2>Conformité et Risques Légaux</h2>
+<p>Un programme d'employee advocacy expose l'entreprise à des risques légaux si mal géré :</p>
+<ul>
+<li><strong>FTC Disclosure :</strong> En B2C, les employés doivent mentionner leur relation avec l'entreprise (#employee, #ad si rémunéré)</li>
+<li><strong>Confidentialité des données :</strong> Ne jamais partager des données clients sans accord écrit explicite</li>
+<li><strong>Droit d'image :</strong> Obtenir des releases pour toutes les photos d'employés publiées</li>
+<li><strong>Non-disparagement :</strong> Rappeler que l'advocacy sur LinkedIn reste soumis au contrat de travail</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Dans le framework CARE, que représente la lettre "A" ?</p>
+<ul class="quiz-options">
+<li>A) Authenticity (Authenticité)</li>
+<li>B) Amplification</li>
+<li>C) Analytics</li>
+<li>D) Adoption</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) Amplification.</strong> CARE = Content, Amplification, Recognition, Evolution. L'amplification couvre toutes les tactiques pour maximiser la portée des posts d'employés.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Dans la distribution recommandée des niveaux de contenu, quel pourcentage devrait être "Ready-to-share" (Niveau 1) ?</p>
+<ul class="quiz-options">
+<li>A) 15%</li>
+<li>B) 35%</li>
+<li>C) 50%</li>
+<li>D) 80%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 50%.</strong> La moitié du contenu devrait être prête à l'emploi pour faciliter l'adoption. Les 50% restants (templates + briefs libres) maintiennent l'authenticité tout en permettant la personnalisation.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Dans le programme "Executive Voice", quelle est la fréquence d'interview du leader avec le ghostwriter ?</p>
+<ul class="quiz-options">
+<li>A) Quotidienne (15 min)</li>
+<li>B) Hebdomadaire (1 heure)</li>
+<li>C) Mensuelle (30 min)</li>
+<li>D) Trimestrielle (2 heures)</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) Mensuelle (30 min).</strong> 30 minutes par mois avec le ghostwriter génèrent 4 posts de qualité, soit une publication hebdomadaire. C'est le ratio optimal entre investissement du leader et résultat.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Qu'est-ce que la FTC Disclosure et pourquoi est-elle pertinente pour l'employee advocacy B2C ?</p>
+<ul class="quiz-options">
+<li>A) Une règle LinkedIn interdisant les posts commerciaux</li>
+<li>B) Une obligation légale US de mentionner sa relation avec l'entreprise quand on promeut ses produits</li>
+<li>C) Un certificat LinkedIn pour les programmes d'advocacy officiels</li>
+<li>D) Une règle RGPD sur les données employés</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> La FTC (Federal Trade Commission) exige que les employés divulguent explicitement leur relation avec l'entreprise lorsqu'ils promeuvent ses produits/services, notamment via des mentions comme #employee ou #ad.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quelle métrique mesure le succès d'un thought leader LinkedIn spécifiquement ?</p>
+<ul class="quiz-options">
+<li>A) Le nombre total de posts publiés</li>
+<li>B) Le Social Selling Index (SSI) LinkedIn du leader</li>
+<li>C) Le nombre d'abonnés de la page entreprise</li>
+<li>D) Le coût par lead généré depuis LinkedIn</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) Le Social Selling Index (SSI).</strong> Le SSI LinkedIn mesure l'efficacité d'un profil personnel sur 4 dimensions : établissement de la marque professionnelle, trouver les bonnes personnes, engagement avec des insights, et construction de relations. C'est l'indicateur le plus complet pour évaluer l'impact d'un thought leader.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  '1a50750b-7ebc-4bc8-95a3-47ec8305414d': {
+    title: 'Managing Company Page Community and Building Engagement',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Gérer la Communauté de Votre Page Entreprise et Construire l'Engagement</h1>
+<p class="lesson-intro">Avoir une page entreprise LinkedIn active ne suffit pas — vous devez construire une communauté engagée autour d'elle. Une communauté forte transforme vos followers passifs en ambassadeurs actifs, amplifie organiquement votre contenu, et crée un avantage concurrentiel durable que la publicité payante ne peut pas acheter.</p>
+
+<h2>Les Fondamentaux de la Gestion de Communauté LinkedIn</h2>
+<h3>Répondre à Tous les Commentaires (Dans les 2 Heures)</h3>
+<p>L'algorithme LinkedIn favorise les posts avec beaucoup d'interactions rapides. Répondre rapidement aux commentaires :</p>
+<ul>
+<li>Signale à LinkedIn que votre contenu génère de l'engagement (boost de portée)</li>
+<li>Montre à votre communauté qu'il y a de vraies personnes derrière la page</li>
+<li>Crée des conversations en fil qui augmentent le temps passé sur votre post</li>
+<li>Offre une opportunité de qualifier des prospects qui commentent</li>
+</ul>
+<p><strong>Template de réponse :</strong> Personnalisez chaque réponse (pas de réponse générique), ajoutez de la valeur ou posez une question de suivi, et terminez par quelque chose qui invite à continuer la conversation.</p>
+
+<h3>Modération Proactive</h3>
+<ul>
+<li>Supprimez immédiatement les commentaires spam, offensants, ou hors-sujet</li>
+<li>Signalez les profils qui harcèlent vos posts à LinkedIn</li>
+<li>Établissez des règles claires de communauté dans votre bio de page</li>
+<li>Désignez 1-2 Community Managers avec des accès admin à la page</li>
+</ul>
+
+<h2>Stratégies d'Engagement Proactif</h2>
+<h3>LinkedIn Pages Community Features</h3>
+<p>Utilisez les fonctionnalités natives de LinkedIn Pages pour l'engagement :</p>
+<ul>
+<li><strong>LinkedIn Events :</strong> Créez des événements virtuels ou en présentiel, invitez vos followers</li>
+<li><strong>LinkedIn Live :</strong> Sessions live Q&A, lancements de produits, interviews experts</li>
+<li><strong>LinkedIn Newsletter :</strong> Newsletter d'entreprise pour les followers avec contenu exclusif</li>
+<li><strong>LinkedIn Polls :</strong> Sondages pour engager et recueillir des insights de votre communauté</li>
+</ul>
+
+<h3>Engager Votre Communauté en Premier</h3>
+<p>Avant de publier votre propre contenu, interagissez avec celui des autres :</p>
+<ul>
+<li>Commentez les posts pertinents de votre secteur depuis votre page entreprise</li>
+<li>Partagez et créditez le contenu de partenaires et clients</li>
+<li>Félicitez publiquement les accomplissements de votre communauté</li>
+<li>Répondez aux questions dans les groupes LinkedIn de votre secteur</li>
+</ul>
+
+<h2>Construire l'Engagement sur le Long Terme</h2>
+<h3>Rituels de Contenu Récurrents</h3>
+<p>Créez des rendez-vous réguliers avec votre communauté :</p>
+<ul>
+<li><strong>Lundi — Insight de la semaine :</strong> Une stat, tendance, ou insight sectoriel pour démarrer la semaine</li>
+<li><strong>Mercredi — Behind the scenes :</strong> Coulisses, portrait d'employé, processus interne</li>
+<li><strong>Vendredi — Question de la communauté :</strong> Sondage ou question ouverte à votre audience</li>
+<li><strong>Mensuel — LinkedIn Live :</strong> Session live avec expert invité sur un sujet de niche</li>
+</ul>
+
+<h3>Programme "Community Spotlight"</h3>
+<p>Mettez régulièrement en valeur des membres de votre communauté :</p>
+<ul>
+<li>Client Spotlight mensuel — succès d'un client partagé avec leur accord</li>
+<li>Partener Spotlight — mise en avant d'un partenaire stratégique</li>
+<li>Expert Invité — post co-créé avec un influenceur de votre niche</li>
+</ul>
+
+<h2>Analytics d'Engagement : Ce que vous Devez Mesurer</h2>
+<ul>
+<li><strong>Taux d'engagement :</strong> (Likes + Comments + Shares) / Impressions. Objectif &gt;2%</li>
+<li><strong>Croissance des followers :</strong> % de croissance mensuel. Objectif &gt;5%/mois</li>
+<li><strong>Portée organique :</strong> Unique viewers de vos posts. Tendance à la hausse ?</li>
+<li><strong>Meilleur format :</strong> Quel type de contenu génère le plus d'engagement dans votre niche ?</li>
+<li><strong>Meilleur moment :</strong> Quand votre audience est-elle le plus active ? (Mardi-Jeudi 9h-12h souvent optimal)</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Dans quel délai maximum devriez-vous répondre aux commentaires sur votre page LinkedIn pour un impact algorithmique optimal ?</p>
+<ul class="quiz-options">
+<li>A) 30 minutes</li>
+<li>B) 2 heures</li>
+<li>C) 24 heures</li>
+<li>D) 48 heures</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) 2 heures.</strong> LinkedIn favorise les posts avec des interactions rapides. Des réponses dans les 2 heures maximisent le signal d'engagement envoyé à l'algorithme et amplifient la portée du post.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Quel est l'objectif minimum de taux d'engagement pour une page entreprise LinkedIn performante ?</p>
+<ul class="quiz-options">
+<li>A) 0.5%</li>
+<li>B) 1%</li>
+<li>C) 2%</li>
+<li>D) 5%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) &gt;2%.</strong> Un taux d'engagement supérieur à 2% indique que votre contenu résonne réellement avec votre audience. La moyenne LinkedIn est autour de 0.5-1%, donc 2%+ est une performance remarquable.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Dans le calendrier de rituels de contenu suggéré, quel type de contenu est recommandé pour le vendredi ?</p>
+<ul class="quiz-options">
+<li>A) Insight de la semaine</li>
+<li>B) Behind the scenes</li>
+<li>C) Question de la communauté ou sondage</li>
+<li>D) Annonce produit</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) Question de la communauté / sondage.</strong> Le vendredi, l'audience LinkedIn est plus détendue et interactive. Les sondages ou questions ouvertes génèrent naturellement plus d'engagement en fin de semaine.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Pourquoi le programme "Community Spotlight" est-il bénéfique pour l'engagement de votre page ?</p>
+<ul class="quiz-options">
+<li>A) Car LinkedIn paye les entreprises qui mettent en valeur leurs partenaires</li>
+<li>B) Car les personnes mentionnées partagent souvent le post, amplifiant votre portée</li>
+<li>C) Car LinkedIn favorise algorithmiquement les posts mentionnant d'autres entreprises</li>
+<li>D) Car cela réduit vos coûts de création de contenu</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> Quand vous mettez en valeur un client, partenaire, ou expert, ils partagent presque toujours le post avec leur réseau — générant une portée organique significative au-delà de vos propres followers.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quel outil LinkedIn natif vous permet d'inviter directement vos followers à des événements virtuels ou en présentiel ?</p>
+<ul class="quiz-options">
+<li>A) LinkedIn Ads Manager</li>
+<li>B) LinkedIn Events</li>
+<li>C) LinkedIn Sales Navigator</li>
+<li>D) LinkedIn Recruiter</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) LinkedIn Events.</strong> LinkedIn Events permet de créer des événements professionnels, d'inviter vos followers, et de promouvoir la participation — tant pour des événements en ligne que physiques.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  '83c488b9-2980-4f91-a2cc-ab69e9fbe71a': {
+    title: 'Showcasing Company Culture and Attracting Top Talent via LinkedIn',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Valoriser la Culture d'Entreprise et Attirer les Meilleurs Talents via LinkedIn</h1>
+<p class="lesson-intro">LinkedIn est le canal de recrutement premium pour les entreprises qui veulent attirer des talents de haut niveau. Mais la compétition pour ces talents est féroce. Les entreprises qui gagnent ne sont pas nécessairement celles qui paient le plus — ce sont celles qui communiquent le mieux sur leur culture, leurs valeurs, et l'expérience qu'elles offrent à leurs collaborateurs.</p>
+
+<h2>Pourquoi la Marque Employeur LinkedIn est Stratégique</h2>
+<p>Les chiffres parlent d'eux-mêmes :</p>
+<ul>
+<li>75% des candidats recherchent la culture d'entreprise avant de postuler</li>
+<li>Les entreprises avec une forte marque employeur LinkedIn reçoivent 50% plus de candidatures qualifiées</li>
+<li>Un candidat passif consulte en moyenne 7-8 contenus d'une entreprise avant d'envisager de postuler</li>
+<li>Les employés référencés via LinkedIn ont un taux de rétention 45% supérieur aux autres canaux</li>
+</ul>
+
+<h2>Optimiser la LinkedIn Life Page</h2>
+<p>La page "Vie" (Life tab) de votre page entreprise LinkedIn est entièrement dédiée à la marque employeur :</p>
+<ul>
+<li><strong>Header photo :</strong> Photo de vos locaux ou de votre équipe en action (pas une photo de stock)</li>
+<li><strong>Employee perspectives :</strong> 3 témoignages vidéo d'employés sur leur expérience (1-2 min chacun)</li>
+<li><strong>Company life photos :</strong> Album photos authentiques de la culture quotidienne</li>
+<li><strong>Custom modules :</strong> Mettez en avant vos avantages, valeurs, et la diversité de votre équipe</li>
+</ul>
+
+<h2>Stratégie de Contenu Marque Employeur</h2>
+<h3>"A Day in the Life" Series</h3>
+<p>Série de posts ou vidéos courtes montrant le quotidien de différents rôles dans votre entreprise :</p>
+<ul>
+<li>Filmé sur smartphone pour préserver l'authenticité</li>
+<li>L'employé parle directement à la caméra (pas de script figé)</li>
+<li>Montrez les vraies responsabilités, défis, et ce qui les rend fiers</li>
+<li>Durée : 60-90 secondes maximum</li>
+</ul>
+
+<h3>Culture Posts : Ce qui Marche en 2024</h3>
+<ul>
+<li><strong>Team building authentiques :</strong> Photos vraies de sortie d'équipe, pas des photos corporate posées</li>
+<li><strong>Celebrations of growth :</strong> Promotions internes annoncées publiquement (avec accord de l'employé)</li>
+<li><strong>Learning moments :</strong> Formations, conférences, certifications — montrez votre investissement dans les talents</li>
+<li><strong>Work from home reality :</strong> Si vous êtes remote/hybrid, montrez comment vous maintenez la connexion équipe</li>
+<li><strong>Values in action :</strong> Exemples concrets de vos valeurs vécues au quotidien (pas juste affichées)</li>
+</ul>
+
+<h2>Attirer des Candidats Passifs via LinkedIn</h2>
+<h3>Content qui Attire (Sans Offre d'Emploi Directe)</h3>
+<p>70% des meilleurs candidats sont passifs — pas activement en recherche. Pour les attirer :</p>
+<ul>
+<li>Publiez du contenu éducatif dans leur domaine d'expertise</li>
+<li>Invitez-les à des LinkedIn Live sur des sujets techniques pointus</li>
+<li>Mettez en avant vos succès techniques qui les rendent fiers de leur craft</li>
+<li>Partagez votre stack technique, vos processus, vos défis intéressants</li>
+</ul>
+
+<h3>LinkedIn Talent Insights pour Cibler les Candidats</h3>
+<p>L'outil LinkedIn Talent Insights (disponible avec LinkedIn Recruiter) permet de :</p>
+<ul>
+<li>Analyser le bassin de talent disponible pour un rôle précis dans une géographie</li>
+<li>Identifier les entreprises qui "exportent" les meilleurs talents dans votre secteur</li>
+<li>Comprendre les skills en demande vs en offre pour ajuster vos JD (Job Descriptions)</li>
+<li>Benchmarker vos niveaux de salaires vs le marché</li>
+</ul>
+
+<h2>Processus de Recrutement LinkedIn Best Practices</h2>
+<ul>
+<li><strong>Job postings optimisés :</strong> Titres clairs, bénéfices avant responsabilités, fourchette salariale incluse (+35% de candidatures)</li>
+<li><strong>Réponse rapide :</strong> Accusé de réception dans les 24h de chaque candidature</li>
+<li><strong>Profil recruteur actif :</strong> Le recruteur en charge doit avoir un profil LinkedIn complet et actif</li>
+<li><strong>InMail personnalisé :</strong> Pour les candidats passifs, un InMail qui démontre que vous connaissez leur parcours</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Quel pourcentage des meilleurs candidats sont des candidats passifs (pas activement en recherche) ?</p>
+<ul class="quiz-options">
+<li>A) 30%</li>
+<li>B) 50%</li>
+<li>C) 70%</li>
+<li>D) 90%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 70%.</strong> La majorité des talents de haut niveau ne cherchent pas activement un emploi — ils sont satisfaits dans leur poste actuel mais ouverts à des opportunités exceptionnelles. Votre marque employeur doit les attirer sans qu'ils soient en recherche active.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Quelle optimisation d'une offre d'emploi LinkedIn génère 35% de candidatures supplémentaires ?</p>
+<ul class="quiz-options">
+<li>A) Ajouter plus de responsabilités détaillées</li>
+<li>B) Inclure la fourchette salariale</li>
+<li>C) Exiger plus de certifications</li>
+<li>D) Augmenter la longueur de la description</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) Inclure la fourchette salariale.</strong> La transparence salariale augmente significativement le volume de candidatures qualifiées car elle qualifie et attire des candidats dont les attentes sont alignées, réduisant aussi le temps de recrutement.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Combien de contenus d'une entreprise un candidat passif consulte-t-il en moyenne avant d'envisager de postuler ?</p>
+<ul class="quiz-options">
+<li>A) 1-2 contenus</li>
+<li>B) 3-4 contenus</li>
+<li>C) 7-8 contenus</li>
+<li>D) 15+ contenus</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 7-8 contenus.</strong> Un candidat passif fait ses recherches avant même de s'identifier. Votre stratégie de contenu marque employeur doit être suffisamment riche pour nourrir ce parcours de découverte en 7-8 touchpoints.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Quel outil LinkedIn permet d'analyser le bassin de talent disponible pour un rôle précis dans une géographie ?</p>
+<ul class="quiz-options">
+<li>A) LinkedIn Ads Manager</li>
+<li>B) LinkedIn Campaign Manager</li>
+<li>C) LinkedIn Talent Insights</li>
+<li>D) LinkedIn Sales Navigator</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) LinkedIn Talent Insights.</strong> Cet outil (disponible avec LinkedIn Recruiter) fournit des données de marché du travail en temps réel : disponibilité des talents, salaires du marché, skills en demande, et mouvements de talents entre entreprises concurrentes.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quel est l'avantage principal des employés référencés via LinkedIn par rapport aux autres canaux de recrutement ?</p>
+<ul class="quiz-options">
+<li>A) Ils acceptent des salaires plus bas</li>
+<li>B) Ils ont un taux de rétention 45% supérieur</li>
+<li>C) Ils sont plus faciles à intégrer</li>
+<li>D) Ils nécessitent moins de formation</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) Taux de rétention 45% supérieur.</strong> Les candidats référencés via LinkedIn ont une meilleure compréhension de l'entreprise avant de rejoindre (car ils ont vu votre contenu et votre culture), générant un meilleur fit culturel et donc une rétention significativement plus élevée.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  'd19fe421-c750-41b1-b1ba-ffa8ea8b68eb': {
+    title: 'LinkedIn Employer Branding: Measuring and Scaling Your Strategy',
+    lesson_type: 'lesson',
+    content: `<div class="lesson-content">
+<h1>Marque Employeur LinkedIn : Mesurer et Scaler Votre Stratégie</h1>
+<p class="lesson-intro">Vous avez lancé votre stratégie de marque employeur LinkedIn — maintenant vient la partie la plus importante : mesurer, optimiser, et scaler. Une marque employeur sans données est de l'espoir. Avec les bons indicateurs, c'est un avantage compétitif mesurable que vous pouvez continuellement améliorer.</p>
+
+<h2>Le Framework de Mesure de la Marque Employeur LinkedIn</h2>
+<h3>Niveau 1 : Métriques de Sensibilisation</h3>
+<ul>
+<li><strong>Portée de la page entreprise :</strong> Impressions totales des posts marque employeur</li>
+<li><strong>Croissance des followers :</strong> Nouveaux abonnés/mois parmi le persona candidat cible</li>
+<li><strong>Part de voix :</strong> % de mentions de votre marque vs concurrents dans les conversations LinkedIn</li>
+<li><strong>LinkedIn Employer Brand Index :</strong> Score propriétaire LinkedIn sur votre attraction de talents</li>
+</ul>
+
+<h3>Niveau 2 : Métriques d'Engagement</h3>
+<ul>
+<li><strong>Taux d'engagement marque employeur :</strong> Sur les posts culture/RH spécifiquement</li>
+<li><strong>Commentaires qualitatifs :</strong> Sentiments positifs/négatifs dans les commentaires de vos posts culture</li>
+<li><strong>Partages employés :</strong> Nombre de posts culture partagés spontanément par les employés</li>
+<li><strong>Questions posées par des candidats :</strong> Interactions de profils correspondant à vos personas candidats</li>
+</ul>
+
+<h3>Niveau 3 : Métriques de Conversion</h3>
+<ul>
+<li><strong>Applications via LinkedIn :</strong> Volume et qualité des candidatures reçues via LinkedIn</li>
+<li><strong>Source of hire :</strong> % des recrutements ayant interagi avec votre contenu LinkedIn avant de postuler</li>
+<li><strong>Temps moyen de recrutement :</strong> Réduction du délai grâce à une meilleure notoriété employeur</li>
+<li><strong>Coût par hire LinkedIn :</strong> Budget LinkedIn / nombre d'embauches générées</li>
+</ul>
+
+<h3>Niveau 4 : Métriques de Rétention et Satisfaction</h3>
+<ul>
+<li><strong>eNPS (Employee Net Promoter Score) :</strong> "Recommanderiez-vous notre entreprise à un ami ?" (0-10)</li>
+<li><strong>Score Glassdoor :</strong> Note moyenne et tendance sur 12 mois</li>
+<li><strong>Taux de rétention à 12 mois :</strong> Pour les recrues via LinkedIn vs autres canaux</li>
+</ul>
+
+<h2>Benchmarking Concurrentiel de la Marque Employeur</h2>
+<p>LinkedIn Career Pages Insights vous permet de comparer :</p>
+<ul>
+<li>Croissance de followers vs 3-5 concurrents ciblés</li>
+<li>Taux d'engagement de vos posts culture vs industrie</li>
+<li>Talents attirés (démographies des followers) vs vos personas cibles</li>
+</ul>
+
+<h2>Scaler Votre Stratégie Marque Employeur</h2>
+<h3>Phase 1 : Foundation (Mois 1-3)</h3>
+<ul>
+<li>Optimisation complète de la page entreprise et LinkedIn Life</li>
+<li>Programme d'employee advocacy avec 5-10 ambassadeurs pilotes</li>
+<li>Calendrier éditorial marque employeur (4-6 posts/semaine)</li>
+<li>Baseline des métriques (avant/après)</li>
+</ul>
+
+<h3>Phase 2 : Growth (Mois 4-6)</h3>
+<ul>
+<li>Extension du programme advocacy à 20-30% des employés</li>
+<li>LinkedIn Ads pour amplifier les meilleurs posts organiques</li>
+<li>LinkedIn Live mensuel sur des sujets qui attirent des candidats passifs</li>
+<li>Programme "Executive Voice" pour le leadership</li>
+</ul>
+
+<h3>Phase 3 : Scale (Mois 7-12)</h3>
+<ul>
+<li>Full employee advocacy program (40%+ des employés)</li>
+<li>Budget LinkedIn Ads dédié marque employeur ($2-5k/mois)</li>
+<li>Co-création de contenu avec des influenceurs sectoriels</li>
+<li>LinkedIn Talent Insights pour l'intelligence de marché concurrentielle</li>
+</ul>
+
+<h2>ROI de la Marque Employeur LinkedIn</h2>
+<p>Calcul simplifié du ROI :</p>
+<ul>
+<li><strong>Coût moyen d'un mauvais hire :</strong> 1.5-2x le salaire annuel du poste (source : SHRM)</li>
+<li><strong>Réduction du coût par hire via LinkedIn :</strong> 50-70% vs agences de recrutement</li>
+<li><strong>Valeur de la réduction du turnover :</strong> -1 turnover évité = ROI de l'ensemble du programme annuel</li>
+</ul>
+<p>Exemple concret : Si votre programme LinkedIn évite 2 turnnovers sur 12 mois (économie de 3x salaire moyen = $180k pour des postes à $60k), et que le programme coûte $30k en budget + temps, le ROI est de 500%+.</p>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Qu'est-ce que le LinkedIn Employer Brand Index ?</p>
+<ul class="quiz-options">
+<li>A) Le nombre total de followers de votre page entreprise</li>
+<li>B) Un score propriétaire LinkedIn mesurant votre attraction de talents</li>
+<li>C) Le budget LinkedIn Ads alloué au recrutement</li>
+<li>D) Le taux de réponse aux offres d'emploi LinkedIn</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> L'Employer Brand Index est un score LinkedIn propriétaire qui mesure l'efficacité de votre marque employeur sur la plateforme, prenant en compte l'engagement, la portée, et la qualité des interactions avec des candidats potentiels.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Selon SHRM, quel est le coût moyen d'un mauvais hire en termes de salaire annuel ?</p>
+<ul class="quiz-options">
+<li>A) 0.5x le salaire annuel</li>
+<li>B) 1.5-2x le salaire annuel</li>
+<li>C) 3-4x le salaire annuel</li>
+<li>D) 5x le salaire annuel</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) 1.5-2x le salaire annuel.</strong> SHRM (Society for Human Resource Management) estime le coût d'un mauvais recrutement entre 1.5 et 2 fois le salaire annuel du poste, incluant les coûts de remplacement, formation, et perte de productivité.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Dans le framework de scaling, que se passe-t-il dans la Phase 2 (Mois 4-6) ?</p>
+<ul class="quiz-options">
+<li>A) Optimisation de la page entreprise et pilote advocacy</li>
+<li>B) Extension de l'advocacy, LinkedIn Ads, et LinkedIn Live mensuel</li>
+<li>C) Full employee advocacy à 40%+ et budget Ads de $5k/mois</li>
+<li>D) Co-création avec des influenceurs sectoriels</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> La Phase 2 est la phase de croissance : extension du programme à 20-30% des employés, amplification payante des meilleurs posts organiques, et LinkedIn Live mensuel pour attirer des candidats passifs.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Qu'est-ce que le "Source of hire" en tant que métrique de marque employeur LinkedIn ?</p>
+<ul class="quiz-options">
+<li>A) Le nombre d'offres d'emploi publiées sur LinkedIn</li>
+<li>B) Le pourcentage des recrutements ayant interagi avec votre contenu LinkedIn avant de postuler</li>
+<li>C) Le canal d'où provient le trafic vers votre page LinkedIn</li>
+<li>D) La géographie d'origine des candidats LinkedIn</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B.</strong> "Source of hire" mesure l'attribution de vos recrutements — quel % de vos nouvelles recrues avaient consommé votre contenu LinkedIn avant de postuler, prouvant l'impact direct de votre marque employeur sur le recrutement.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quel indicateur de satisfaction mesure la recommandation de l'entreprise par ses propres employés ?</p>
+<ul class="quiz-options">
+<li>A) Le taux d'engagement LinkedIn</li>
+<li>B) Le Glassdoor score</li>
+<li>C) L'eNPS (Employee Net Promoter Score)</li>
+<li>D) Le taux de rétention annuel</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) L'eNPS (Employee Net Promoter Score).</strong> L'eNPS mesure directement la probabilité que vos employés recommandent votre entreprise à leur réseau. C'est l'indicateur le plus direct de la qualité de l'expérience employé et un prédicteur fort de la marque employeur organique.</p>
+</div>
+</div>
+</div>`,
+  },
+
+  'NEW_S6_L8': {
+    title: 'Building a LinkedIn Presence That Attracts Both Clients and Talent',
+    lesson_type: 'lesson',
+    section_id: '197049dc-81aa-49d5-a783-8c85ec02eba5',
+    sort_order: 7,
+    content: `<div class="lesson-content">
+<h1>Construire une Présence LinkedIn qui Attire à la Fois Clients et Talents</h1>
+<p class="lesson-intro">Le défi ultime de la page entreprise LinkedIn est de simultanément attirer des clients B2B et des candidats de talent — deux audiences aux motivations radicalement différentes. Cette leçon vous enseigne comment aligner ces deux objectifs dans une stratégie cohérente qui maximise la valeur de chaque publication.</p>
+
+<h2>La Synchro Client-Candidat : Plus Proche qu'On Ne Pense</h2>
+<p>À première vue, attirer des clients et des talents semble nécessiter deux stratégies distinctes. En réalité, les signaux qui convainquent un prospect B2B de vous faire confiance sont souvent les mêmes qui convainquent un candidat de vous rejoindre :</p>
+<ul>
+<li><strong>Expertise :</strong> Le thought leadership attire des prospects qui veulent apprendre et des talents qui veulent travailler avec des experts</li>
+<li><strong>Culture de résultats :</strong> Les case studies de succès client montrent aux candidats une entreprise qui delivre et gagne</li>
+<li><strong>Valeurs authentiques :</strong> Une culture d'entreprise forte rassure les prospects (vous prendrez soin de leur projet) ET les candidats (vous prendrez soin d'eux)</li>
+<li><strong>Innovation :</strong> Vos prises de position avant-gardistes attirent des clients qui veulent rester ahead et des talents qui veulent travailler sur des projets ambitieux</li>
+</ul>
+
+<h2>Cartographier votre Contenu par Audience et Objectif</h2>
+<h3>Contenu Prioritairement Client (60%)</h3>
+<ul>
+<li>Case studies avec ROI chiffré</li>
+<li>Insights sectoriels et tendances marché</li>
+<li>Témoignages clients vidéo</li>
+<li>Résultats et récompenses de l'industrie</li>
+<li>Contenu éducatif qui démontre votre expertise</li>
+</ul>
+<h3>Contenu Prioritairement Candidat (20%)</h3>
+<ul>
+<li>Culture et vie interne de l'entreprise</li>
+<li>Portraits d'employés et parcours de carrière</li>
+<li>Événements teambuilding et événements d'équipe</li>
+<li>Annonces d'offres d'emploi avec contexte</li>
+<li>Avantages et environnement de travail</li>
+</ul>
+<h3>Contenu Dual-Purpose (20%)</h3>
+<ul>
+<li>Vision et mission de l'entreprise (inspire clients ET candidats)</li>
+<li>Récompenses et reconnaissances (crédibilité pour les deux)</li>
+<li>Lancements de produits/services (excite prospects ET équipes internes)</li>
+<li>Partenariats stratégiques (signale solidité aux deux audiences)</li>
+</ul>
+
+<h2>Système Éditorial Dual-Audience</h2>
+<h3>Le Calendar Intégré</h3>
+<p>Structure hebdomadaire pour une page LinkedIn à double objectif :</p>
+<ul>
+<li><strong>Lundi :</strong> Insight client / trend sectoriel (audience prospect)</li>
+<li><strong>Mardi :</strong> Portrait employé ou culture post (audience candidat)</li>
+<li><strong>Mercredi :</strong> Case study ou résultat client (dual-purpose)</li>
+<li><strong>Jeudi :</strong> Thought leadership du CEO/leadership (dual-purpose)</li>
+<li><strong>Vendredi :</strong> Question communautaire ou derrière-les-coulisses (engagement général)</li>
+</ul>
+
+<h2>Médias Sponsorisés : Cibler les Deux Audiences Simultanément</h2>
+<p>Avec LinkedIn Ads, vous pouvez cibler simultanément :</p>
+<ul>
+<li><strong>Audience A — Prospects :</strong> Directeurs et C-levels dans votre secteur cible → Content thought leadership</li>
+<li><strong>Audience B — Candidats :</strong> Professionnels avec 3-7 ans d'expérience dans votre domaine → Culture et offres d'emploi</li>
+<li><strong>Budget recommandé :</strong> 70% acquisition client / 30% marque employeur</li>
+<li><strong>Rotation du contenu :</strong> Évitez la fatigue publicitaire en alternant les créas toutes les 2-3 semaines</li>
+</ul>
+
+<h2>L'Effet Flywheel : Comment Clients et Talents se Renforcent Mutuellement</h2>
+<p>La véritable magie d'une stratégie LinkedIn duale est l'effet flywheel :</p>
+<ol>
+<li>Des clients importants attirent des talents qui veulent travailler sur des projets ambitieux</li>
+<li>Des talents exceptionnels délivrent de meilleurs résultats clients</li>
+<li>De meilleurs résultats clients génèrent plus de case studies et de testimonials</li>
+<li>Plus de preuves sociales attirent des prospects de qualité supérieure</li>
+<li>Des clients premium permettent de recruter des profils encore plus forts</li>
+</ol>
+<p>Votre stratégie LinkedIn doit alimenter chaque maillon de ce flywheel.</p>
+
+<h2>Mesurer la Performance Duale</h2>
+<ul>
+<li><strong>Split des visiteurs de page :</strong> Analyser les démographies pour comprendre le ratio prospects/candidats</li>
+<li><strong>Performance par type de contenu :</strong> Comparer l'engagement des posts "client" vs "candidat" vs "dual"</li>
+<li><strong>Attribution pipeline :</strong> Quels prospects ont interagi avec quelle type de contenu avant de convertir ?</li>
+<li><strong>Qualité des applications :</strong> Les candidats LinkedIn s'alignent-ils sur vos personas cibles ?</li>
+</ul>
+
+<h2>Quiz de Validation</h2>
+<div class="quiz-section">
+<h3>Testez votre compréhension</h3>
+<div class="quiz-question">
+<p><strong>Question 1 :</strong> Quelle proportion du contenu LinkedIn d'une page dual-objectif devrait être prioritairement orientée clients ?</p>
+<ul class="quiz-options">
+<li>A) 40%</li>
+<li>B) 50%</li>
+<li>C) 60%</li>
+<li>D) 80%</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 60%.</strong> La recommandation est 60% contenu client, 20% contenu candidat, 20% dual-purpose. L'objectif commercial prime, mais l'attractivité employeur est trop importante pour être négligée.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 2 :</strong> Quel type de contenu est considéré "dual-purpose" car il attire simultanément prospects et candidats ?</p>
+<ul class="quiz-options">
+<li>A) Les offres d'emploi</li>
+<li>B) Les case studies client</li>
+<li>C) La vision et mission de l'entreprise</li>
+<li>D) Les portraits d'employés</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) La vision et mission de l'entreprise.</strong> Une vision forte inspire à la fois les prospects (qui veulent travailler avec une entreprise avec des convictions) et les candidats (qui veulent contribuer à quelque chose de plus grand que soi).</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 3 :</strong> Dans l'effet flywheel décrit, quel est le premier maillon ?</p>
+<ul class="quiz-options">
+<li>A) Des talents exceptionnels délivrent de meilleurs résultats</li>
+<li>B) Des clients importants attirent des talents qui veulent travailler sur des projets ambitieux</li>
+<li>C) Les case studies génèrent plus de prospects qualifiés</li>
+<li>D) Des clients premium permettent de recruter des profils plus forts</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B).</strong> Le flywheel commence par l'attractivité client — des clients importants et reconnus signalent la qualité de votre travail à des candidats ambitieux qui veulent travailler sur des projets de haut niveau.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 4 :</strong> Pour un calendrier éditorial dual-audience, quel type de contenu est recommandé pour le lundi ?</p>
+<ul class="quiz-options">
+<li>A) Portrait employé (audience candidat)</li>
+<li>B) Insight client / trend sectoriel (audience prospect)</li>
+<li>C) Case study ou résultat (dual-purpose)</li>
+<li>D) Question communautaire (engagement général)</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : B) Insight client / trend sectoriel.</strong> Le lundi, votre audience professionnelle démarre sa semaine en mode business. Un insight sectoriel ou tendance marché répond directement à leur état d'esprit professionnel du début de semaine.</p>
+</div>
+<div class="quiz-question">
+<p><strong>Question 5 :</strong> Quelle répartition budgétaire est recommandée pour les LinkedIn Ads entre acquisition client et marque employeur ?</p>
+<ul class="quiz-options">
+<li>A) 50% acquisition client / 50% marque employeur</li>
+<li>B) 80% acquisition client / 20% marque employeur</li>
+<li>C) 70% acquisition client / 30% marque employeur</li>
+<li>D) 90% acquisition client / 10% marque employeur</li>
+</ul>
+<p class="quiz-answer"><strong>Réponse : C) 70% acquisition client / 30% marque employeur.</strong> Cette répartition reflète la priorité commerciale tout en maintenant un investissement suffisant en marque employeur pour alimenter le recrutement et l'effet flywheel.</p>
+</div>
+</div>
+</div>`,
+  },
+

@@ -40,6 +40,8 @@ export default async function CoursesPage() {
         cat: c.category,
         imgUrl: c.thumbnail_url ?? null,
         excerptText: (c.excerpt ?? '').slice(0, 110),
+        publicRating: c.public_rating ?? 3.5,
+        reviewCount: c.review_count ?? 0,
       }))
     : wpCourses.map(c => ({
         id: String(c.id),
@@ -48,6 +50,8 @@ export default async function CoursesPage() {
         cat: categorizeCourseName(c.title.rendered),
         imgUrl: c._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null,
         excerptText: stripHtml(c.excerpt.rendered).slice(0, 110),
+        publicRating: 3.5,
+        reviewCount: 0,
       }))
 
   const counts: Record<string, number> = { all: coursesWithCat.length }

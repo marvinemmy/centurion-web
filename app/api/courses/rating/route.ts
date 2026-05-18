@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { analyzeComplaintsForCourse } from '@/lib/complaint-analysis'
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
@@ -17,6 +18,13 @@ export async function POST(req: NextRequest) {
   )
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  // Rating recalculation is handled by Postgres trigger (trg_recalculate_rating).
+  // If a text review was submitted, run async complaint analysis (fire-and-forget).
+  if (review?.trim()) {
+    analyzeComplaintsForCourse(slug).catch(() => {})
+  }
+
   return NextResponse.json({ ok: true, rating, review })
 }
 

@@ -84,7 +84,7 @@ export default function TermsPage() {
 
             {/* ─────────────────────────────── 8 ─────────────────────────────── */}
             <h2>8. Taxes & International Transactions</h2>
-            <p>Lucky North Star LLC is registered and operated in Delaware, United States. Prices displayed on the Platform are exclusive of any applicable taxes, duties, levies, or government-imposed fees unless expressly stated otherwise.</p>
+            <p>Lucky North Star LLC is registered and operated in Wyoming, United States. Prices displayed on the Platform are exclusive of any applicable taxes, duties, levies, or government-imposed fees unless expressly stated otherwise.</p>
             <ul>
               <li><strong>US customers.</strong> You are responsible for any applicable state or local sales tax. Where required by law, applicable taxes may be collected at checkout by our payment processor.</li>
               <li><strong>EU / UK customers.</strong> Digital services sold to consumers in the European Union or United Kingdom may be subject to Value Added Tax (VAT) at the applicable local rate. Where legally required, VAT will be collected and remitted. EU and UK consumers retain statutory rights under applicable consumer protection laws to the extent those rights cannot be contractually waived; these Terms operate alongside, not in replacement of, such statutory rights.</li>
@@ -110,7 +110,7 @@ export default function TermsPage() {
             <p>Every customer who holds an active Marcus Vance account is automatically enrolled in the affiliate program and receives a unique personal referral link. No manual application is required. The following conditions govern all affiliate relationships:</p>
             <ul>
               <li><strong>Commission Rate.</strong> Affiliates earn a 40% commission on the net sale amount (excluding taxes and fees) of every confirmed, non-refunded purchase generated through their unique referral link or code.</li>
-              <li><strong>Commission Hold — J+31.</strong> Commissions are placed on hold for 31 calendar days from the date of purchase. This hold period allows the 30-day client refund window to close. Commissions are approved automatically on day 31 if the underlying order has not been refunded or charged back.</li>
+              <li><strong>Commission Hold — J+30.</strong> Commissions are placed on hold for 30 calendar days from the date of purchase. This hold period covers the client refund window. Commissions are approved automatically on day 30 if the underlying order has not been refunded or charged back.</li>
               <li><strong>Refunds & Cancellations within 30 days.</strong> If a referred purchase is refunded, cancelled, or charged back within 30 calendar days of the original transaction date, the associated commission is automatically cancelled and removed from the affiliate's balance. No appeal is available for commissions cancelled under this rule.</li>
               <li><strong>Commission Protection after 30 days.</strong> Once 30 calendar days have elapsed from the purchase date without a refund or chargeback, the commission is permanently protected and will not be reversed regardless of any subsequent customer action.</li>
               <li><strong>Active Account Requirement.</strong> Commissions are approved and paid only while the affiliate maintains an active Lucky North Star LLC account in good standing. For monthly subscribers, this means a current, paid subscription; for Lifetime Access holders, the one-time payment must remain non-refunded. If an account is cancelled, suspended, or falls into an unpaid state, pending commissions will not be approved until the account is reinstated. Commissions that remain unapproved for more than 90 days due solely to account inactivity will be permanently forfeited.</li>
@@ -185,7 +185,7 @@ export default function TermsPage() {
             {/* ─────────────────────────────── 19 ─────────────────────────────── */}
             <h2>19. Dispute Resolution — Binding Arbitration</h2>
             <p>PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS.</p>
-            <p>Except for claims that qualify for small claims court, all disputes, claims, or controversies arising out of or relating to these Terms or your use of the Platform ("Dispute") shall be resolved exclusively by final, binding arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, seated in Cheyenne, Wyoming, United States, conducted in English.</p>
+            <p>Except for claims that qualify for small claims court, all disputes, claims, or controversies arising out of or relating to these Terms or your use of the Platform ("Dispute") shall be resolved exclusively by final, binding arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, seated in Sheridan, Wyoming, United States, conducted in English.</p>
             <ul>
               <li><strong>Class Action Waiver.</strong> YOU WAIVE ANY RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION. All Disputes must be brought in your individual capacity only. This waiver is a material condition of this agreement. If this waiver is found unenforceable as to a particular claim, that claim must be litigated in court, severed from any arbitration proceeding.</li>
               <li><strong>Opt-Out.</strong> You may opt out of the arbitration agreement within 30 days of first accepting these Terms by sending written notice to: legal@marcusvance.com with subject line "Arbitration Opt-Out". Opting out does not affect any other provision of these Terms.</li>
@@ -194,7 +194,7 @@ export default function TermsPage() {
 
             {/* ─────────────────────────────── 20 ─────────────────────────────── */}
             <h2>20. Governing Law</h2>
-            <p>These Terms are governed by and construed in accordance with the laws of the State of Wyoming, United States, without regard to its conflict of law provisions. For any matter not subject to arbitration, you irrevocably submit to the exclusive personal jurisdiction and venue of the state and federal courts located in Laramie County, Wyoming. The United Nations Convention on Contracts for the International Sale of Goods does not apply to these Terms.</p>
+            <p>These Terms are governed by and construed in accordance with the laws of the State of Wyoming, United States, without regard to its conflict of law provisions. For any matter not subject to arbitration, you irrevocably submit to the exclusive personal jurisdiction and venue of the state and federal courts located in Sheridan County, Wyoming. The United Nations Convention on Contracts for the International Sale of Goods does not apply to these Terms.</p>
 
             {/* ─────────────────────────────── 21 ─────────────────────────────── */}
             <h2>21. Force Majeure</h2>

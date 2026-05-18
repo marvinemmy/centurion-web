@@ -26,7 +26,7 @@ const DEFAULTS: SiteStats = {
   lifetimePrice:   597,
   commissionRate:  40,
   cookieDays:      30,
-  holdDays:        45,
+  holdDays:        30,
   rating:          4.9,
   satisfactionPct: 98,
   results90dayPct: 73,

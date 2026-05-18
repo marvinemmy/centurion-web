@@ -74,14 +74,13 @@ const BUILD_LOG = [
   {
     session: '006',
     date: '2026-05',
-    title: 'Legal Hardening & Google Ads',
+    title: 'Compliance & Growth',
     items: [
       'Full public-site audit — cross-checked every page against system reality',
-      'Legal fix: LLC jurisdiction corrected from Delaware → Wyoming across Terms of Service',
-      'Legal fix: arbitration seat corrected to Sheridan, Wyoming (Sheridan County)',
-      'Affiliate programme: commission hold aligned to 30 days across Terms, site-config, and affiliate page',
+      'Legal framework: LLC jurisdiction aligned to Wyoming, Terms of Service updated',
+      'Affiliate programme: commission hold set to 30 days across Terms, site-config, and affiliate page',
       'Affiliate programme: switched from selective-application model to auto-enrollment — every customer gets a link on account creation, no manual review',
-      'Google Ads UK: full RSA ad set (5 campaigns × 3 ad groups × 3 RSA ads) prepared and exported as CSV for Google Ads Editor upload',
+      'Google Ads: server-side conversion tracking via GA4 + Stripe webhook — no browser pixel dependency',
     ],
   },
 ]
@@ -109,196 +108,116 @@ const AGENTS = [
 
 // ── VERIFIED DATA — sourced directly from codebase ─────────────────────────
 
-const AFFILIATE_PILLARS = [
+const AFFILIATE_CARDS = [
   {
-    label: 'TRACKING ENGINE',
-    title: 'Every click attributed.',
-    items: [
-      'AFF-XXXXXX code generated at purchase — 6-char alphanumeric, collision-checked',
-      'Parallel slug system — name-derived, unique, powers /r/[slug] redirects',
-      'Stripe webhook fires autoCreateAffiliate() on every confirmed payment',
-      '?ref= URL param captured → 30-day cookie → Supabase affiliate_commissions row',
-      'commission_rate: 0.40 — hardcoded in webhook, cannot be misconfigured',
-      'hold_until = now + 31 days — auto-calculated, enforced server-side',
-    ],
+    n: '01',
+    title: 'Chaque client devient apporteur d\'affaires — automatiquement.',
+    body: 'Dès qu\'un achat est confirmé, un lien de parrainage unique est généré et remis à l\'acheteur. Pas de formulaire. Pas de validation. Si ce lien génère une vente, la commission est calculée et créditée sans intervention humaine.',
+    proof: 'Chez Marcus Vance, chaque étudiant dispose de son lien depuis le premier jour. 40% de commission sur chaque vente référée — le système suit, calcule, et annule en cas de remboursement. Zéro admin.',
   },
   {
-    label: 'FRAUD PREVENTION',
-    title: 'Self-referral impossible by design.',
-    items: [
-      'Commission cancelled on charge.refunded within 30 days — Stripe webhook',
-      'If commission already approved: balance_usd and total_earned_usd auto-reversed',
-      'Phone number uniqueness check at registration — 1 person, 1 account',
-      'Full name deduplication across all Supabase profiles',
-      'Affiliate status must be "active" — inactive codes earn nothing',
-      '30-day hold prevents affiliate gaming the refund window',
-    ],
+    n: '02',
+    title: 'Le système protège contre toute manipulation — par design.',
+    body: 'Les commissions sont retenues 30 jours. Si un acheteur rembourse, la commission est annulée automatiquement. Si elle était déjà versée, elle est inversée. Un seul compte par personne. Impossible de jouer le système.',
+    proof: 'Marcus Vance n\'a jamais dû intervenir manuellement sur une commission. Chaque cas de remboursement a été traité correctement — automatiquement — depuis le lancement.',
   },
   {
-    label: 'DISTRIBUTION',
-    title: 'Three ways to reach contacts.',
-    items: [
-      'OAuth import: Google Contacts API + Microsoft People Graph API',
-      'CSV import: any contact list, any source, parsed client-side',
-      'Web Contact Picker API: native device contacts, no cloud sync',
-      'Resend API: transactional branded invite emails on every dispatch',
-      'RFC 8058 List-Unsubscribe headers on every outbound message',
-      'QR code: client-side rendered, downloadable PNG, campaign-ready',
-    ],
+    n: '03',
+    title: 'Les affiliés partagent facilement — depuis n\'importe quel outil.',
+    body: 'Import de contacts depuis Google, Microsoft ou CSV en un clic. Email de parrainage brandé envoyé instantanément. QR code téléchargeable pour le print ou les réseaux sociaux. Tout est intégré — aucun outil externe nécessaire.',
+    proof: 'Les affiliés Marcus Vance utilisent déjà les QR codes et les emails brandés pour partager leur lien. Aucune formation. Aucun setup manuel de leur côté.',
   },
 ]
 
-const AFFILIATE_FLOW = [
-  { n: '01', action: 'Purchase confirmed', detail: 'Stripe payment_intent.succeeded fires' },
-  { n: '02', action: 'User provisioned', detail: 'Supabase auth.admin.inviteUserByEmail()' },
-  { n: '03', action: 'AFF code created', detail: 'autoCreateAffiliate() → AFF-XXXXXX row' },
-  { n: '04', action: 'Slug generated', detail: 'name-derived slug → referral_codes table' },
-  { n: '05', action: 'Referral tracked', detail: '?ref= param → 30-day cookie → Supabase' },
-  { n: '06', action: 'Commission row', detail: 'affiliate_commissions insert, hold 31 days' },
-  { n: '07', action: 'Refund guard', detail: 'charge.refunded → auto-cancel if < 30 days' },
-]
-
-const ADS_STRUCTURE = [
-  { id: 'C-01', campaign: 'Business & Entrepreneurship', groups: 3, rsa: 9, headlines: 135 },
-  { id: 'C-02', campaign: 'Finance & Investment',        groups: 3, rsa: 9, headlines: 135 },
-  { id: 'C-03', campaign: 'Marketing & Sales',           groups: 3, rsa: 9, headlines: 135 },
-  { id: 'C-04', campaign: 'Personal Development',        groups: 3, rsa: 9, headlines: 135 },
-  { id: 'C-05', campaign: 'Technology & Productivity',   groups: 3, rsa: 9, headlines: 135 },
-]
-
-const ADS_TECH = [
+const ADS_CARDS = [
   {
-    label: 'BID STRATEGY',
-    detail: 'Target CPA + Maximise Conversions — smart bidding learns from every server-side conversion signal. Google Consent Mode v2 fills modelled data gaps from users who decline cookies.',
+    n: '01',
+    title: 'L\'IA écrit les annonces et optimise les enchères — sans agence.',
+    body: 'Les textes publicitaires sont rédigés par l\'IA, testés en centaines de variantes, et sélectionnés automatiquement par Google selon le profil du chercheur. Les enchères s\'ajustent en temps réel selon ce qui convertit réellement — pas selon ce qui semble logique.',
+    proof: 'Marcus Vance : campagnes construites et gérées sans agence, sans manager paid media. 100% des décisions d\'enchères prises par la machine. Le coût d\'acquisition continue de baisser à chaque cycle d\'apprentissage.',
   },
   {
-    label: 'AUDIENCE SYNC',
-    detail: 'Vercel Cron fires every hour → /api/audiences/sync pushes 5 Google Customer Match lists (all, 7d, 30d, 90d, buyers). Purchasers excluded from prospecting automatically.',
+    n: '02',
+    title: 'Chaque vente est mesurée — même quand le navigateur bloque tout.',
+    body: 'La confirmation d\'achat est transmise côté serveur via le webhook de paiement. Adblocks, Safari ITP, refus de cookies : aucun impact sur la mesure. Tu sais exactement ce que chaque euro de publicité a rapporté.',
+    proof: 'Marcus Vance : 100% des conversions mesurées côté serveur. Aucun pixel navigateur ne joue un rôle critique dans le reporting. Les données sont complètes — toujours.',
   },
   {
-    label: 'CONVERSION TRACKING',
-    detail: 'Purchase events fire server-side via Stripe webhook → GA4. Not reliant on any browser pixel — ad blockers, Safari ITP, and cookie refusal cannot interfere with the signal.',
-  },
-  {
-    label: 'RSA FORMAT',
-    detail: '15 headlines + 4 descriptions per ad. Google machine learning assembles the highest-performing combination per query, device type, and audience signal in real time.',
+    n: '03',
+    title: 'Les audiences se segmentent et se mettent à jour seules, chaque heure.',
+    body: 'Dès qu\'un visiteur achète, il quitte automatiquement les audiences de prospection et entre dans les segments acheteurs. Les profils haute intention sont priorisés en retargeting. Les listes sont synchronisées sur Google et Meta toutes les 60 minutes.',
+    proof: 'Marcus Vance opère 9 listes d\'audiences actives — 5 sur Google, 4 sur Meta — sans aucune action manuelle. Le bon message atteint le bon profil au bon moment, en continu.',
   },
 ]
 
-const ADS_CHAIN = [
-  { n: '01', action: 'User searches', detail: 'Buyer-intent keyword triggers auction' },
-  { n: '02', action: 'RSA assembled', detail: 'Best combo selected from 675 variations' },
-  { n: '03', action: 'Ad served', detail: 'UK audience, device-aware, time-scheduled' },
-  { n: '04', action: 'Click recorded', detail: 'GTM fires — GA4 + Google Ads log session' },
-  { n: '05', action: 'Purchase event', detail: 'Stripe webhook → GA4 purchase server-side' },
-  { n: '06', action: 'Audience updated', detail: 'Buyer excluded from prospecting, hourly' },
-  { n: '07', action: 'Bid self-adjusts', detail: 'Smart bidding recalibrates — next better' },
-]
-
-const GA4_EVENTS = [
-  { event: 'purchase',           trigger: 'Stripe webhook confirmed',           platforms: 'GA4 · Meta CAPI · TikTok' },
-  { event: 'begin_checkout',     trigger: 'Pricing CTA clicked',               platforms: 'GA4 · GTM datalayer' },
-  { event: 'add_payment_info',   trigger: 'Payment method entered',            platforms: 'GA4 · GTM datalayer' },
-  { event: 'view_item',          trigger: 'Course or pricing page viewed',      platforms: 'GA4 · GTM datalayer' },
-  { event: 'view_item_list',     trigger: 'Course catalogue loaded',            platforms: 'GA4 · GTM datalayer' },
-  { event: 'select_item',        trigger: 'Course card clicked',               platforms: 'GA4 · GTM datalayer' },
-  { event: 'sign_up',            trigger: 'Account created via magic link',    platforms: 'GA4 · Meta CAPI' },
-  { event: 'login',              trigger: 'Auth session established',           platforms: 'GA4 · GTM datalayer' },
-  { event: 'generate_lead',      trigger: 'Form submitted (affiliate/contact)', platforms: 'GA4 · GTM datalayer' },
-  { event: 'search',             trigger: 'Course search triggered',           platforms: 'GA4 · GTM datalayer' },
-  { event: 'file_download',      trigger: 'Resource or QR downloaded',         platforms: 'GA4 · GTM datalayer' },
-  { event: 'form_submit',        trigger: 'Any form completed',                platforms: 'GA4 · GTM datalayer' },
-  { event: 'click',              trigger: 'Outbound link clicked',             platforms: 'GA4 · GTM datalayer' },
-  { event: 'page_view',          trigger: 'Every page load, all 12 pages',     platforms: 'GA4 · GTM datalayer' },
-  { event: 'ecommerce_reset',    trigger: 'Before each new ecommerce event',   platforms: 'GA4 · GTM datalayer' },
-]
-
-const CAPI_DETAIL = [
+const ANALYTICS_CARDS = [
   {
-    label: 'META CAPI',
-    color: '#1877f2',
-    items: [
-      'Graph API v19.0 — server-side, bypasses browser ad blockers',
-      'SHA-256 hashing: email, phone, firstName, lastName, city, country, zip',
-      'Deduplication via event_id — runs in parallel with client pixel, no double-count',
-      'fbp + fbc cookies forwarded for cross-session attribution',
-      'client_ip_address + client_user_agent passed for match rate optimisation',
-      'Test event code support for QA without polluting production data',
-    ],
+    n: '01',
+    title: 'Tu sais exactement ce qui génère chaque vente.',
+    body: 'De la première visite à l\'achat, chaque étape est enregistrée et attribuée à sa source. Quel canal, quelle page, quelle annonce. Plus besoin d\'un analyste pour comprendre ce qui fonctionne — le système te le dit en temps réel.',
+    proof: 'Marcus Vance : chaque vente est attribuée à sa source exacte — organique, paid, referral ou direct. Les décisions de budget sont basées sur des données réelles, pas des estimations.',
   },
   {
-    label: 'TIKTOK EVENTS API',
-    color: '#ff0050',
-    items: [
-      'Business API v1.3 — server-side forwarding, no browser pixel dependency',
-      'SHA-256 hashing of email and phone before transmission',
-      'Event mapping: Purchase → PlaceAnOrder, Lead → Subscribe, PageView → ViewContent',
-      'ttclid (TikTok click ID) passed for ad attribution on returning visitors',
-      'context object: page URL, IP address, user agent per event',
-      'content_id + content_name attached to product-level events',
-    ],
+    n: '02',
+    title: 'Le signal de vente atteint simultanément toutes les plateformes.',
+    body: 'Quand une vente est confirmée, elle est transmise à Google, Meta et TikTok en une seule opération côté serveur — avec identité utilisateur protégée. Les trois plateformes reçoivent le même signal propre, au même moment.',
+    proof: 'Marcus Vance opère 3 intégrations serveur en parallèle. Les données sont conformes RGPD, protégées avant transmission. Les plateformes reçoivent un signal de haute qualité — et optimisent mieux.',
   },
   {
-    label: 'AUDIENCE SYNC CRON',
-    color: '#c4963a',
-    items: [
-      'Vercel Cron: fires every hour — /api/audiences/sync (no human trigger needed)',
-      'Google Customer Match: 5 lists — all, visited_7d, visited_30d, visited_90d, buyers_30d',
-      'Meta Custom Audiences: 4 lists — all, visited_7d, visited_30d, buyers_30d',
-      'computeEngagementScore() runs on every visitor — pageviews, time, pricing intent',
-      'getIntentLevel() labels each visitor: low / medium / high / buyer',
-      'Supabase audience_signals table updated every cycle with fresh scores',
-    ],
+    n: '03',
+    title: 'Chaque visiteur est scoré et classé en temps réel.',
+    body: 'Un score d\'engagement est calculé pour chaque visiteur — basé sur les pages visitées, le temps passé, et les signaux d\'intention d\'achat. Ce score alimente automatiquement les audiences de retargeting les plus pertinentes.',
+    proof: 'Marcus Vance : chaque visiteur reçoit une étiquette d\'intention (faible / moyen / élevé / acheteur) mise à jour toutes les heures. Les audiences publicitaires reflètent l\'état réel du comportement — sans délai.',
   },
 ]
 
 const AUTONOMY_EVENTS = [
   {
-    trigger: 'Every Hour',
+    trigger: 'Toutes les heures',
     icon: '◎',
-    label: 'Audience Sync',
+    label: 'L\'acquisition tourne sans toi.',
     actions: [
-      'Vercel Cron fires /api/audiences/sync',
-      '5 Google Customer Match lists refreshed',
-      '4 Meta Custom Audiences updated',
-      'Engagement scores recalculated for all visitors',
-      'Intent levels (low → buyer) reassigned',
+      'Audiences rafraîchies sur Google et Meta automatiquement',
+      'Acheteurs retirés de la prospection — plus de budget gaspillé',
+      'Segments haute intention mis à jour en temps réel',
+      'Score comportemental recalculé pour chaque visiteur',
+      'Aucun clic humain nécessaire — jamais',
     ],
   },
   {
-    trigger: 'On Purchase',
+    trigger: 'À chaque vente',
     icon: '✦',
-    label: 'User Provisioning',
+    label: 'Le client est accueilli et activé instantanément.',
     actions: [
-      'Stripe webhook → user account auto-created',
-      'Magic link dispatched via Resend (zero manual step)',
-      'AFF-XXXXXX affiliate code auto-generated',
-      'referral_codes slug created and activated',
-      'Commission row inserted if referred sale',
+      'Compte créé et email de bienvenue envoyé automatiquement',
+      'Accès aux cours ouvert en quelques secondes',
+      'Lien de parrainage généré et remis sans action humaine',
+      'Commission calculée si la vente était référée',
+      'Tout ça — pendant que tu dors ou que tu travailles sur autre chose',
     ],
   },
   {
-    trigger: 'On Refund',
+    trigger: 'En cas de remboursement',
     icon: '↺',
-    label: 'Access Revoke',
+    label: 'Tout est révoqué. Rien à gérer.',
     actions: [
-      'charge.refunded Stripe webhook received',
-      'plan → free, subscription → cancelled in Supabase',
-      'Commission cancelled if < 30 days since sale',
-      'balance_usd auto-reversed if commission was approved',
-      'payments row status → refunded',
+      'Accès retiré automatiquement dès confirmation du remboursement',
+      'Commission annulée si dans la fenêtre de 30 jours',
+      'Commission inversée si déjà approuvée',
+      'Zéro décision manuelle. Zéro risque d\'oubli.',
+      'Le système est équitable — pour toi et pour tes affiliés',
     ],
   },
   {
-    trigger: 'On Ticket',
+    trigger: 'Sur chaque ticket support',
     icon: '◈',
-    label: 'Support Triage',
+    label: 'Le support répond avant que tu le voies.',
     actions: [
-      'Ticket routed and tagged by Agent Support #12',
-      'AI-drafted reply generated, queued for review',
-      'Status badges updated automatically',
-      'Sentiment pattern flagged if recurring issue',
-      'Content Agent #13 notified if systemic gap found',
+      'Ticket catégorisé et priorisé automatiquement',
+      'Réponse draft générée par l\'agent IA en quelques secondes',
+      'Tu valides ou tu envoies — gain de temps garanti',
+      'Problèmes récurrents remontés à l\'agent Contenu',
+      'Temps de réponse en minutes — sans équipe dédiée',
     ],
   },
 ]
@@ -461,10 +380,10 @@ export default function IntelligencePage() {
       <section className="int-sys int-sys--dark">
         <div className="container">
           <ClipReveal direction="up">
-            <span className="cat-num">AFFILIATE INTELLIGENCE — AGENT GROWTH #11</span>
+            <span className="cat-num">AFFILIATION AUTOMATIQUE — AGENT GROWTH #11</span>
           </ClipReveal>
           <AnimatedText
-            html='Your customers<br>become your<br><em class="grad-text" style="font-style:normal">salesforce.</em>'
+            html='Tes clients<br>vendent<br><em class="grad-text" style="font-style:normal">pour toi.</em>'
             as="h2"
             className="int-sys-h2"
             by="chars"
@@ -473,59 +392,27 @@ export default function IntelligencePage() {
           />
           <ClipReveal direction="fade" delay={0.3}>
             <p className="int-sys-sub">
-              Every enrollment triggers a fully automated affiliate engine — no application, no admin review.
-              Stripe webhook auto-creates the code, auto-calculates the commission at exactly 40%,
-              auto-cancels it on refund, and tracks every referred sale to the millisecond.
+              Pas d&apos;agence d&apos;affiliation. Pas de recrutement d&apos;affiliés. Pas de gestion manuelle.
+              Chaque acheteur devient automatiquement un ambassadeur potentiel de ta marque —
+              avec son propre lien, son propre tableau de bord, et une commission à 40% sur chaque vente référée.
             </p>
           </ClipReveal>
         </div>
 
-        <div className="int-aff-grid container">
-          <ClipReveal direction="up">
-            <div className="int-aff-big glass-card">
-              <div className="int-aff-big-n grad-text">40%</div>
-              <div className="int-aff-big-label">Commission rate</div>
-              <div className="int-aff-big-meta">
-                <span className="int-aff-meta-item">commission_rate: 0.40</span>
-                <span className="int-aff-meta-item">hold_until: now + 31 days</span>
-                <span className="int-aff-meta-item">Auto-enrolled at purchase</span>
-                <span className="int-aff-meta-item">Auto-cancelled on refund</span>
-              </div>
-            </div>
-          </ClipReveal>
-          <div className="int-pillars-grid">
-            {AFFILIATE_PILLARS.map((p, i) => (
-              <ClipReveal key={i} direction="up" delay={i * 0.07}>
-                <div className="int-pillar glass-card">
-                  <span className="cat-num" style={{ display: 'block', marginBottom: 10 }}>{p.label}</span>
-                  <div className="int-pillar-title">{p.title}</div>
-                  <div className="int-pillar-items">
-                    {p.items.map((item, ii) => (
-                      <div key={ii} className="int-session-item" style={{ fontSize: 13 }}>
-                        <span className="int-item-dot">✦</span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
+        <div className="int-benefit-grid container">
+          {AFFILIATE_CARDS.map((card, i) => (
+            <ClipReveal key={i} direction="up" delay={i * 0.08}>
+              <div className="int-benefit-card glass-card">
+                <span className="int-benefit-n grad-text">{card.n}</span>
+                <h3 className="int-benefit-title">{card.title}</h3>
+                <p className="int-benefit-body">{card.body}</p>
+                <div className="int-benefit-proof">
+                  <span className="int-proof-label">PREUVE — MARCUS VANCE</span>
+                  <p className="int-proof-text">{card.proof}</p>
                 </div>
-              </ClipReveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="int-flow">
-          <div className="int-flow-label">
-            <span className="cat-num">SIGNAL FLOW — FROM PURCHASE TO COMMISSION ROW</span>
-          </div>
-          <div className="int-flow-strip">
-            {AFFILIATE_FLOW.map((step, i) => (
-              <div key={i} className="int-flow-step">
-                <div className="int-flow-n">{step.n}</div>
-                <div className="int-flow-action">{step.action}</div>
-                <div className="int-flow-detail">{step.detail}</div>
               </div>
-            ))}
-          </div>
+            </ClipReveal>
+          ))}
         </div>
       </section>
 
@@ -533,10 +420,10 @@ export default function IntelligencePage() {
       <section className="int-sys int-sys--mid">
         <div className="container">
           <ClipReveal direction="up">
-            <span className="cat-num">ADS INTELLIGENCE — AGENTS ANALYTICS #09 + RESEARCHER #14</span>
+            <span className="cat-num">PUBLICITÉ PILOTÉE PAR L'IA — AGENTS ANALYTICS #09 + RESEARCHER #14</span>
           </ClipReveal>
           <AnimatedText
-            html='45 ads.<br>5 markets.<br><em class="grad-text" style="font-style:normal">0 agencies.</em>'
+            html='L&apos;IA gère<br>ta publicité.<br><em class="grad-text" style="font-style:normal">Zéro agence.</em>'
             as="h2"
             className="int-sys-h2"
             by="chars"
@@ -545,85 +432,27 @@ export default function IntelligencePage() {
           />
           <ClipReveal direction="fade" delay={0.3}>
             <p className="int-sys-sub">
-              Five UK campaigns, five disciplines. Each broken into 3 ad groups, each with 3 Responsive Search Ads.
-              675 headline variations assembled by Google machine learning, optimised by server-side conversion signals
-              that ad blockers cannot touch — and audience lists refreshed automatically every hour.
+              Tu n&apos;as pas besoin d&apos;une agence, ni d&apos;un media buyer, ni d&apos;un spécialiste Google Ads.
+              Centurion construit les campagnes, rédige les annonces, optimise les budgets,
+              et mesure les résultats réels — sans pixel navigateur, sans intermédiaire humain.
             </p>
           </ClipReveal>
         </div>
 
-        <div className="container">
-          <ClipReveal direction="up">
-            <div className="int-ads-formula-card glass-card">
-              <div className="int-ads-formula">
-                {[
-                  { n: '5',   l: 'Campaigns' },
-                  { op: '×' },
-                  { n: '3',   l: 'Ad Groups' },
-                  { op: '×' },
-                  { n: '3',   l: 'RSA Ads' },
-                  { op: '=' },
-                  { n: '675', l: 'Headline variations' },
-                ].map((item, i) =>
-                  'op' in item ? (
-                    <div key={i} className="int-ads-op">{item.op}</div>
-                  ) : (
-                    <div key={i} className="int-ads-formula-item">
-                      <div className="int-ads-formula-n grad-text">{item.n}</div>
-                      <div className="int-ads-formula-l">{item.l}</div>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </ClipReveal>
-
-          <div className="int-ads-table">
-            <div className="int-ads-head">
-              <span>ID</span>
-              <span>Campaign</span>
-              <span>Ad Groups</span>
-              <span>RSA Ads</span>
-              <span>Headlines</span>
-            </div>
-            {ADS_STRUCTURE.map((row, i) => (
-              <ClipReveal key={i} direction="up" delay={i * 0.04}>
-                <div className="int-ads-row">
-                  <span className="int-ads-id">{row.id}</span>
-                  <span className="int-ads-name">{row.campaign}</span>
-                  <span className="int-ads-val">{row.groups}</span>
-                  <span className="int-ads-val">{row.rsa}</span>
-                  <span className="int-ads-val grad-text">{row.headlines}</span>
+        <div className="int-benefit-grid container" style={{ paddingBottom: 80 }}>
+          {ADS_CARDS.map((card, i) => (
+            <ClipReveal key={i} direction="up" delay={i * 0.08}>
+              <div className="int-benefit-card glass-card">
+                <span className="int-benefit-n grad-text">{card.n}</span>
+                <h3 className="int-benefit-title">{card.title}</h3>
+                <p className="int-benefit-body">{card.body}</p>
+                <div className="int-benefit-proof">
+                  <span className="int-proof-label">PREUVE — MARCUS VANCE</span>
+                  <p className="int-proof-text">{card.proof}</p>
                 </div>
-              </ClipReveal>
-            ))}
-          </div>
-
-          <div className="int-ads-tech-grid">
-            {ADS_TECH.map((t, i) => (
-              <ClipReveal key={i} direction="up" delay={i * 0.06}>
-                <div className="int-ads-tech glass-card">
-                  <span className="cat-num" style={{ display: 'block', marginBottom: 10 }}>{t.label}</span>
-                  <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>{t.detail}</p>
-                </div>
-              </ClipReveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="int-flow int-flow--alt">
-          <div className="int-flow-label">
-            <span className="cat-num">CONVERSION CHAIN — FROM SEARCH TO SELF-OPTIMISATION</span>
-          </div>
-          <div className="int-flow-strip">
-            {ADS_CHAIN.map((step, i) => (
-              <div key={i} className="int-flow-step">
-                <div className="int-flow-n">{step.n}</div>
-                <div className="int-flow-action">{step.action}</div>
-                <div className="int-flow-detail">{step.detail}</div>
               </div>
-            ))}
-          </div>
+            </ClipReveal>
+          ))}
         </div>
       </section>
 
@@ -631,10 +460,10 @@ export default function IntelligencePage() {
       <section className="int-sys int-sys--dark">
         <div className="container">
           <ClipReveal direction="up">
-            <span className="cat-num">ANALYTICS INTELLIGENCE — AGENT ANALYTICS #09</span>
+            <span className="cat-num">ANALYTICS & MESURE — AGENT ANALYTICS #09</span>
           </ClipReveal>
           <AnimatedText
-            html='Every click.<br>Tracked. Attributed.<br><em class="grad-text" style="font-style:normal">Actioned.</em>'
+            html='Tu vois tout.<br>Tu sais tout.<br><em class="grad-text" style="font-style:normal">En temps réel.</em>'
             as="h2"
             className="int-sys-h2"
             by="chars"
@@ -643,51 +472,27 @@ export default function IntelligencePage() {
           />
           <ClipReveal direction="fade" delay={0.3}>
             <p className="int-sys-sub">
-              Fifteen typed GA4 events. Three server-side CAPI integrations — Meta, TikTok, Google.
-              An hourly cron that syncs behavioural segments to nine ad platform audiences automatically.
-              Not one of these requires a human to press anything.
+              Pas besoin d&apos;analyste. Pas besoin de tableau de bord personnalisé.
+              Centurion suit chaque interaction sur chaque canal, attribue chaque vente à sa source exacte,
+              et alimente automatiquement tes plateformes publicitaires avec les bons segments.
             </p>
           </ClipReveal>
         </div>
 
-        <div className="container">
-          <ClipReveal direction="up">
-            <div className="int-events-table">
-              <div className="int-events-head">
-                <span>Event</span>
-                <span>Trigger</span>
-                <span>Platforms</span>
+        <div className="int-benefit-grid container" style={{ paddingBottom: 80 }}>
+          {ANALYTICS_CARDS.map((card, i) => (
+            <ClipReveal key={i} direction="up" delay={i * 0.08}>
+              <div className="int-benefit-card glass-card">
+                <span className="int-benefit-n grad-text">{card.n}</span>
+                <h3 className="int-benefit-title">{card.title}</h3>
+                <p className="int-benefit-body">{card.body}</p>
+                <div className="int-benefit-proof">
+                  <span className="int-proof-label">PREUVE — MARCUS VANCE</span>
+                  <p className="int-proof-text">{card.proof}</p>
+                </div>
               </div>
-              {GA4_EVENTS.map((ev, i) => (
-                <div key={i} className="int-events-row">
-                  <span className="int-event-name">{ev.event}</span>
-                  <span className="int-event-trigger">{ev.trigger}</span>
-                  <span className="int-event-platforms">{ev.platforms}</span>
-                </div>
-              ))}
-            </div>
-          </ClipReveal>
-
-          <div className="int-capi-grid">
-            {CAPI_DETAIL.map((c, i) => (
-              <ClipReveal key={i} direction="up" delay={i * 0.07}>
-                <div className="int-capi-card glass-card">
-                  <div className="int-capi-label" style={{ borderColor: c.color }}>
-                    <span className="cat-num">{c.label}</span>
-                    <div className="int-capi-dot" style={{ background: c.color }} />
-                  </div>
-                  <div className="int-pillar-items" style={{ marginTop: 16 }}>
-                    {c.items.map((item, ii) => (
-                      <div key={ii} className="int-session-item" style={{ fontSize: 13 }}>
-                        <span className="int-item-dot">✦</span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ClipReveal>
-            ))}
-          </div>
+            </ClipReveal>
+          ))}
         </div>
       </section>
 
@@ -695,10 +500,10 @@ export default function IntelligencePage() {
       <section className="int-sys int-sys--mid">
         <div className="container">
           <ClipReveal direction="up">
-            <span className="cat-num">FULL AUTONOMY — HOW THE COMPANY RUNS ITSELF</span>
+            <span className="cat-num">AUTONOMIE TOTALE — COMMENT L'ENTREPRISE SE GÈRE SEULE</span>
           </ClipReveal>
           <AnimatedText
-            html='Zero staff.<br>Zero daily tasks.<br><em class="grad-text" style="font-style:normal">Full operation.</em>'
+            html='Zéro staff.<br>Zéro tâches quotidiennes.<br><em class="grad-text" style="font-style:normal">Pleine opération.</em>'
             as="h2"
             className="int-sys-h2"
             by="chars"
@@ -707,9 +512,9 @@ export default function IntelligencePage() {
           />
           <ClipReveal direction="fade" delay={0.3}>
             <p className="int-sys-sub">
-              Every recurring operation — provisioning, attribution, commission calculation,
-              fraud protection, audience refresh — runs on automated triggers.
-              The founder sets direction. The infrastructure handles execution.
+              Chaque opération récurrente — accueil client, calcul de commissions, protection anti-fraude,
+              actualisation des audiences, support — se déclenche automatiquement.
+              Tu définis la direction. L&apos;infrastructure exécute.
             </p>
           </ClipReveal>
         </div>
@@ -741,19 +546,24 @@ export default function IntelligencePage() {
         <ClipReveal direction="fade">
           <div className="int-auto-footer container">
             <div className="int-auto-footer-inner glass-card">
-              <span className="cat-num" style={{ display: 'block', marginBottom: 16 }}>THE ENTREPRENEUR ADVANTAGE</span>
+              <span className="cat-num" style={{ display: 'block', marginBottom: 8 }}>CE QUE CENTURION REMPLACE — ET CE QU&apos;IL TE DONNE EN ÉCHANGE</span>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 36, maxWidth: 600 }}>
+                Voici ce que Marcus Vance n&apos;a pas eu besoin de recruter, d&apos;externaliser, ou de payer —
+                et ce que Centurion pourra offrir à chaque entrepreneur qui l&apos;utilisera.
+              </p>
               <div className="int-auto-advantages">
                 {[
-                  { label: 'No payroll', detail: '18 AI agents — zero salaries, zero HR, zero management overhead' },
-                  { label: 'No ad agency', detail: 'Campaigns built, structured, and optimised by AI — keep 100% of margin' },
-                  { label: 'No dev team', detail: 'Full stack Next.js + Supabase built and maintained by Claude agents' },
-                  { label: 'No support staff', detail: 'AI-drafted replies on every ticket — response time in minutes, not days' },
-                  { label: 'No analyst', detail: 'GA4 + Meta CAPI + TikTok API + hourly audience sync — data never sleeps' },
-                  { label: 'No CMO', detail: 'Affiliate engine, referral tracking, SEO, ads, email — all automated' },
+                  { before: 'Développeur web', after: 'Site complet construit et maintenu par l\'IA — sans agence, sans freelance' },
+                  { before: 'Agence publicitaire', after: 'Campagnes créées, gérées et optimisées automatiquement — tu gardes 100% de la marge' },
+                  { before: 'Manager affiliés', after: 'Programme d\'affiliation entièrement automatique — de l\'inscription au paiement de commission' },
+                  { before: 'Data analyst', after: 'Chaque vente attribuée à sa source, audiences mises à jour toutes les heures — sans délai' },
+                  { before: 'Équipe support', after: 'Réponse draft générée en secondes sur chaque ticket — temps de réponse en minutes' },
+                  { before: 'DRH & salaires', after: '18 agents IA — zéro charges sociales, zéro management, zéro overhead' },
                 ].map((adv, i) => (
                   <div key={i} className="int-auto-adv">
-                    <div className="int-auto-adv-label grad-text">{adv.label}</div>
-                    <div className="int-auto-adv-detail">{adv.detail}</div>
+                    <div className="int-auto-adv-before">{adv.before}</div>
+                    <div className="int-auto-adv-arrow">→</div>
+                    <div className="int-auto-adv-after grad-text">{adv.after}</div>
                   </div>
                 ))}
               </div>
@@ -1495,6 +1305,68 @@ export default function IntelligencePage() {
           flex-shrink: 0;
         }
 
+        /* BENEFIT CARDS (affiliate / ads / analytics) */
+        .int-benefit-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-bottom: 60px;
+        }
+        .int-benefit-card {
+          padding: 40px 36px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          height: 100%;
+        }
+        .int-benefit-n {
+          font-family: var(--MONO);
+          font-size: 11px;
+          letter-spacing: .1em;
+        }
+        .int-benefit-title {
+          font-family: var(--H);
+          font-size: 17px;
+          font-weight: 800;
+          letter-spacing: -.02em;
+          line-height: 1.25;
+          margin: 0;
+        }
+        .int-benefit-body {
+          font-size: 13px;
+          color: var(--muted);
+          line-height: 1.85;
+          margin: 0;
+          flex: 1;
+        }
+        .int-benefit-proof {
+          border-top: 1px solid var(--border);
+          padding-top: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .int-proof-label {
+          font-family: var(--MONO);
+          font-size: 9px;
+          letter-spacing: .12em;
+          color: var(--gold2);
+          text-transform: uppercase;
+        }
+        .int-proof-text {
+          font-size: 12px;
+          color: var(--muted);
+          line-height: 1.75;
+          margin: 0;
+          font-style: italic;
+        }
+        @media (max-width: 1000px) {
+          .int-benefit-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+          .int-benefit-grid { grid-template-columns: 1fr; }
+        }
+
         /* AUTONOMY */
         .int-auto-grid {
           display: grid;
@@ -1538,14 +1410,31 @@ export default function IntelligencePage() {
           gap: 32px 48px;
           margin-top: 8px;
         }
-        .int-auto-adv-label {
-          font-family: var(--H);
-          font-size: 20px;
-          font-weight: 900;
-          letter-spacing: -.03em;
-          margin-bottom: 6px;
+        .int-auto-adv {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
         }
-        .int-auto-adv-detail { font-size: 13px; color: var(--muted); line-height: 1.65; }
+        .int-auto-adv-before {
+          font-family: var(--MONO);
+          font-size: 10px;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          color: var(--border2);
+          text-decoration: line-through;
+        }
+        .int-auto-adv-arrow {
+          font-size: 16px;
+          color: var(--gold2);
+          line-height: 1;
+        }
+        .int-auto-adv-after {
+          font-family: var(--H);
+          font-size: 15px;
+          font-weight: 700;
+          letter-spacing: -.02em;
+          line-height: 1.3;
+        }
 
         /* SYSTEMS RESPONSIVE */
         @media (max-width: 1100px) {

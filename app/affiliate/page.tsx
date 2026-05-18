@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import ClipReveal from '@/components/ClipReveal'
 import AnimatedText from '@/components/AnimatedText'
-import AffiliateApplyForm from './AffiliateApplyForm'
 import { getSiteStats } from '@/lib/site-stats'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,10 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const steps = (commissionRate: number, holdDays: number) => [
-  { num: '01', title: 'Apply', desc: 'Fill out the application below. We review every application within 48 hours. Approval rate is selective — we work with partners, not just promoters.' },
-  { num: '02', title: 'Get your link', desc: 'Once approved, you receive a unique tracking link, a dedicated dashboard, and a full marketing kit with banners, copy, and email sequences.' },
+  { num: '01', title: 'Create an account', desc: 'Every Marcus Vance customer is automatically enrolled in the affiliate programme. No application, no review — your referral link activates the moment you join.' },
+  { num: '02', title: 'Get your link', desc: 'Find your unique tracking link and QR code in the Affiliate section of your dashboard. Marketing kit with banners, copy, and email sequences included.' },
   { num: '03', title: 'Promote', desc: 'Share your link on your blog, YouTube, email list, social media, or paid ads. We have tested creative assets that convert.' },
-  { num: '04', title: 'Earn', desc: `${commissionRate}% commission on every confirmed sale. Commissions are held for ${holdDays} days post-purchase to cover the refund window, then paid automatically every 1st of the month via Wise bank transfer.` },
+  { num: '04', title: 'Earn', desc: `${commissionRate}% commission on every confirmed sale. Commissions are validated after ${holdDays} days (refund window), then paid automatically on the 1st of the following month via Wise bank transfer.` },
 ]
 
 export default async function AffiliatePage() {
@@ -59,9 +58,9 @@ export default async function AffiliatePage() {
           </ClipReveal>
           <ClipReveal direction="fade" delay={0.5}>
             <div className="aff-hero-btns">
-              <a href="#apply" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>
-                Apply now →
-              </a>
+              <Link href="/register" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>
+                Get your link →
+              </Link>
               <a href="#details" className="btn-outline" style={{ fontSize: '14px', padding: '17px 36px' }}>
                 See details
               </a>
@@ -139,23 +138,31 @@ export default async function AffiliatePage() {
         </div>
       </section>
 
-      {/* ── APPLICATION FORM ── */}
+      {/* ── CTA ── */}
       <section className="aff-apply container" id="apply">
         <ClipReveal direction="up">
-          <span className="cat-num" style={{ display: 'block', marginBottom: 16 }}>APPLICATION — JOIN THE PROGRAM</span>
+          <span className="cat-num" style={{ display: 'block', marginBottom: 16 }}>AUTOMATIC ENROLLMENT — ZERO FRICTION</span>
           <h2 className="aff-apply-h2">
-            Ready to partner<br />
-            <em className="grad-text" style={{ fontStyle: 'normal' }}>with us?</em>
+            Already a member?<br />
+            <em className="grad-text" style={{ fontStyle: 'normal' }}>Your link is live.</em>
           </h2>
         </ClipReveal>
         <ClipReveal direction="fade" delay={0.2}>
           <p className="aff-apply-sub">
-            Tell us about your audience and how you plan to promote. We approve qualified
-            partners within 48 hours. Questions? <Link href="/contact" className="aff-apply-link">Contact us first →</Link>
+            Every Marcus Vance account comes with an affiliate link activated from day one.
+            No application, no approval wait. Log in, go to your dashboard, and start promoting today.
+            Questions? <Link href="/contact" className="aff-apply-link">Contact us →</Link>
           </p>
         </ClipReveal>
         <ClipReveal direction="up" delay={0.3}>
-          <AffiliateApplyForm />
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+            <Link href="/dashboard/affiliate" className="btn-gold" style={{ fontSize: 14 }}>
+              Access my dashboard →
+            </Link>
+            <Link href="/register" className="btn-outline" style={{ fontSize: 14 }}>
+              Create an account
+            </Link>
+          </div>
         </ClipReveal>
       </section>
 
