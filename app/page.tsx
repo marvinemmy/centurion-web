@@ -86,7 +86,7 @@ export default async function HomePage() {
   ]
 
   const testimonials = [
-    { q: "In 3 months I quit my job. I generated $12,000 applying exactly what Marcus teaches in the funnel module.", n: 'Jordan M.', role: 'Ex-employee → Entrepreneur', badge: '+$12k/mo', init: 'JM', study: '01.03' },
+    { q: "In 3 months I quit my job. I generated $11,000 applying exactly what Marcus teaches in the funnel module.", n: 'Jordan M.', role: 'Ex-employee → Entrepreneur', badge: '+$11k/mo', init: 'JM', study: '01.03' },
     { q: "My Instagram went from 200 to 18,000 followers organically in 6 weeks. Revenue: ×4.", n: 'Sarah A.', role: 'Wellness coach', badge: '×90 audience', init: 'SA', study: '02.07' },
     { q: "I tried 4 other courses before. None came close. ROI in less than 2 weeks.", n: 'Kevin T.', role: 'E-commerce', badge: '4×ROI', init: 'KT', study: '03.11' },
     { q: "Revenue ×3 in 4 months. The mindset module literally changed my life.", n: 'Marie P.', role: 'Freelance consultant', badge: '×3 revenue', init: 'MP', study: '04.13' },
@@ -229,6 +229,24 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── INTELLIGENCE STRIP ──────────── */}
+      <ClipReveal direction="fade">
+        <Link href="/intelligence" className="intel-strip">
+          <div className="intel-live">
+            <span className="intel-dot" />
+            <span className="cat-num">LIVE — 18 AI AGENTS OPERATIONAL</span>
+          </div>
+          <div className="intel-rule" />
+          <p className="intel-copy">
+            Ce site, ces cours, ce système — conçus, déployés et pilotés par intelligence artificielle.
+          </p>
+          <div className="intel-rule" />
+          <span className="intel-cta">
+            Découvrir Marcus Intelligence&nbsp;&nbsp;→
+          </span>
+        </Link>
+      </ClipReveal>
 
       {/* ── DISCIPLINES ─────────────────── */}
       <section className="disc-section">
@@ -1201,6 +1219,62 @@ export default async function HomePage() {
           margin-bottom: 32px;
         }
         .fcta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        /* ── INTELLIGENCE STRIP ─────────── */
+        .intel-strip {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+          padding: 22px var(--page-px);
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+          background: var(--bg1);
+          text-decoration: none;
+          color: inherit;
+          transition: background .25s;
+          cursor: pointer;
+        }
+        .intel-strip:hover { background: var(--glass); }
+        .intel-strip:hover .intel-cta { color: var(--gold2); }
+        .intel-strip:hover .intel-dot { animation-duration: .8s; }
+        .intel-live {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-shrink: 0;
+        }
+        .intel-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--gold2);
+          flex-shrink: 0;
+          animation: intel-pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes intel-pulse {
+          0%, 100% { opacity: 1;   transform: scale(1); }
+          50%       { opacity: .35; transform: scale(.75); }
+        }
+        .intel-rule { flex: 1; height: 1px; background: var(--border); }
+        .intel-copy {
+          font-size: 13px;
+          color: var(--muted);
+          white-space: nowrap;
+          flex-shrink: 0;
+          margin: 0;
+        }
+        .intel-cta {
+          font-family: var(--MONO);
+          font-size: 10px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: var(--border2);
+          white-space: nowrap;
+          flex-shrink: 0;
+          transition: color .2s;
+        }
+        @media (max-width: 900px) { .intel-copy { display: none; } }
+        @media (max-width: 600px) { .intel-live .cat-num { display: none; } }
 
         /* ── RESPONSIVE ─────────────────── */
         @media (max-width: 1000px) {
