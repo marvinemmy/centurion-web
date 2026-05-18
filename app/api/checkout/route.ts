@@ -12,8 +12,10 @@ const schema = z.object({
 export async function POST(request: Request) {
   try {
     const { plan, email, affiliateCode } = schema.parse(await request.json())
-    const affMeta = affiliateCode ? { affiliate_code: affiliateCode } : {}
     const stripe = getStripe()
+
+    const metadata: Record<string, string> = { plan, email }
+    if (affiliateCode) metadata.affiliate_code = affiliateCode
 
     // Find or create Stripe customer by email
     const existing = await stripe.customers.list({ email, limit: 1 })
@@ -24,7 +26,7 @@ export async function POST(request: Request) {
         amount: PLANS.lifetime.price * 100,
         currency: 'usd',
         customer: customer.id,
-        metadata: { plan, email, ...affMeta },
+        metadata,
         automatic_payment_methods: { enabled: true },
       })
       return NextResponse.json({ clientSecret: pi.client_secret })
@@ -45,7 +47,7 @@ export async function POST(request: Request) {
       payment_behavior: 'default_incomplete',
       payment_settings: { save_default_payment_method: 'on_subscription' },
       expand: ['latest_invoice.payment_intent'],
-      metadata: { plan, email, ...affMeta },
+      metadata,
     })
     const invoice = sub.latest_invoice as Stripe.Invoice & { payment_intent: Stripe.PaymentIntent | null }
     const pi = invoice.payment_intent
