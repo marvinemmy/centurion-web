@@ -11,6 +11,7 @@ import { courseSchema, breadcrumbSchema } from '@/lib/seo/structuredData'
 import type { CourseSection, Lesson } from '@/lib/lms'
 import CourseFavoriteButton from '@/components/CourseFavoriteButton'
 import CourseRatingWidget from '@/components/CourseRatingWidget'
+import StarRating from '@/components/StarRating'
 
 const CAT_LABELS: Record<string, string> = {
   marketing: 'Digital Marketing', funnels: 'Funnels & Conversion',
@@ -90,7 +91,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <Link href="/courses" className="back-link">← All courses</Link>
                 <div className="ch-meta">
                   <span className="eyebrow">{CAT_LABELS[course.category] ?? course.category}</span>
-                  <span className="ch-stars">★★★★★ <span>4.9/5</span></span>
+                  <StarRating rating={course.public_rating ?? 3.5} reviewCount={course.review_count ?? 0} showCount size={15} />
                 </div>
                 <h1 className="ch-title">{course.title}</h1>
                 {course.excerpt && <p className="ch-excerpt">{course.excerpt}</p>}
