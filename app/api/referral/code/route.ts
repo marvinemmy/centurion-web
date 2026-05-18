@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { createClient }              from '@/lib/supabase/server'
-import { generateSlug, isValidCustomSlug } from '@/lib/referral/slug'
+import { NextResponse } from 'next/server'
+import { createClient }  from '@/lib/supabase/server'
+import { generateSlug }  from '@/lib/referral/slug'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://marcusvance.com'
 
@@ -60,36 +60,3 @@ export async function GET(): Promise<NextResponse> {
   return NextResponse.json({ ...created, url: `${APP_URL}/r/${created.slug}` })
 }
 
-// PATCH — allow user to customise their slug
-export async function PATCH(req: NextRequest): Promise<NextResponse> {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-  const { slug } = (await req.json()) as { slug?: string }
-  if (!slug || !isValidCustomSlug(slug)) {
-    return NextResponse.json({ error: 'Invalid slug format. Use lowercase letters, numbers, hyphens (4–40 chars).' }, { status: 400 })
-  }
-
-  // Check availability
-  const { data: clash } = await supabase
-    .from('referral_codes')
-    .select('id, user_id')
-    .eq('slug', slug)
-    .maybeSingle()
-
-  if (clash && clash.user_id !== user.id) {
-    return NextResponse.json({ error: 'This slug is already taken.' }, { status: 409 })
-  }
-
-  const { data: updated, error } = await supabase
-    .from('referral_codes')
-    .update({ slug, updated_at: new Date().toISOString() })
-    .eq('user_id', user.id)
-    .select('id, slug')
-    .single()
-
-  if (error) return NextResponse.json({ error: 'Update failed' }, { status: 500 })
-
-  return NextResponse.json({ ...updated, url: `${APP_URL}/r/${updated.slug}` })
-}

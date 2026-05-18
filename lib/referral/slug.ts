@@ -31,8 +31,3 @@ export function isValidSlug(slug: string): boolean {
   return /^[a-z0-9][a-z0-9-]{2,62}[a-z0-9]$/.test(slug)
 }
 
-// Custom slug validation (user-chosen)
-export function isValidCustomSlug(slug: string): boolean {
-  if (slug.length < 4 || slug.length > 40) return false
-  return /^[a-z0-9][a-z0-9-]*[a-z0-9]$/.test(slug)
-}
