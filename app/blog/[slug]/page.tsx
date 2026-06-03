@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import ShareButtons from '@/components/ShareButtons'
 
 export const dynamic = 'force-dynamic'
 import { buildMeta } from '@/lib/seo/metadata'
@@ -95,7 +94,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container post-layout">
           <div>
             <div className="post-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(post.content) }} />
-            <ShareButtons title={post.title} />
           </div>
           <aside className="post-sidebar">
             <div className="sidebar-cta glass-card">
