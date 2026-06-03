@@ -237,11 +237,11 @@ export default async function HomePage() {
           </div>
           <div className="intel-rule" />
           <p className="intel-copy">
-            Ce site, ces cours, ce système — conçus, déployés et pilotés par intelligence artificielle.
+            This site, these courses, this system — designed, deployed and operated by artificial intelligence.
           </p>
           <div className="intel-rule" />
           <span className="intel-cta">
-            Découvrir Marcus Intelligence&nbsp;&nbsp;→
+            Discover ELISE Intelligence&nbsp;&nbsp;→
           </span>
         </Link>
       </ClipReveal>

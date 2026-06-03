@@ -138,7 +138,7 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // 5. i18n — pass locale to next-intl via header (flat routes, no URL rewriting)
+  // 5. i18n — force English, pass via header (flat routes, no URL rewriting)
   const localeCookie = request.cookies.get('NEXT_LOCALE')?.value
   const locale = (locales as readonly string[]).includes(localeCookie ?? '') ? localeCookie! : defaultLocale
 
@@ -147,13 +147,11 @@ export async function proxy(request: NextRequest) {
 
   const res = NextResponse.next({ request: { headers: reqHeaders } })
 
-  // Set geo locale + currency cookie on first visit
-  if (!localeCookie && country) {
-    const geoLocale = COUNTRY_TO_LOCALE[country]
-    if (geoLocale) {
-      res.cookies.set('NEXT_LOCALE', geoLocale, { path: '/', maxAge: 2592000, sameSite: 'lax' })
-    }
+  // Force English if no locale cookie set (ignore geo)
+  if (!localeCookie) {
+    res.cookies.set('NEXT_LOCALE', 'en', { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
+
   if (!request.cookies.get('currency')?.value && country) {
     res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }

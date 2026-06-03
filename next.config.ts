@@ -58,9 +58,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/formations',        destination: '/courses',          permanent: true },
-      { source: '/formations/:path*', destination: '/courses/:path*',  permanent: true },
-      { source: '/register',          destination: '/pricing',          permanent: true },
+      { source: '/formations',      destination: '/download', permanent: true },
+      { source: '/formations/:p*',  destination: '/download', permanent: true },
+      { source: '/register',        destination: '/download', permanent: true },
+      { source: '/courses',         destination: '/download', permanent: true },
+      { source: '/courses/:p*',     destination: '/download', permanent: true },
+      { source: '/podcasts',        destination: '/download', permanent: true },
+      { source: '/podcasts/:p*',    destination: '/download', permanent: true },
+      { source: '/pricing',         destination: '/download', permanent: true },
+      { source: '/contact',         destination: '/download', permanent: true },
+      { source: '/login',           destination: '/download', permanent: true },
+      { source: '/results',         destination: '/download', permanent: true },
+      { source: '/faq',             destination: '/download', permanent: true },
+      { source: '/affiliate',       destination: '/download', permanent: true },
     ]
   },
 };
