@@ -559,31 +559,29 @@ export default async function HomePage() {
               <ClipReveal direction="up">
                 <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>CENTURION APP — iOS · ANDROID · WINDOWS · macOS</span>
                 <h2 className="app-title">
-                  Tout dans<br />
-                  <em className="grad-text" style={{ fontStyle: 'normal' }}>une app.</em>
+                  Everything<br />
+                  <em className="grad-text" style={{ fontStyle: 'normal' }}>in one app.</em>
                 </h2>
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.15}>
                 <p className="app-sub">
-                  1 000 cours · Podcasts exclusifs · 18 agents IA · Mode hors-ligne · Réseau P2P Centurion
+                  1,000+ courses · Exclusive podcasts · 18 AI agents · Offline mode · Centurion P2P network
                 </p>
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.25}>
                 <div className="app-badges">
-                  {/* iOS — link to download page */}
                   <a href="/download" className="app-badge app-badge-ios">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                     <div className="app-badge-text">
-                      <span className="app-badge-sub">iPhone — ouvre dans Safari</span>
-                      <span className="app-badge-name">Ajouter à l'écran</span>
+                      <span className="app-badge-sub">iPhone — open in Safari</span>
+                      <span className="app-badge-name">Add to Home Screen</span>
                     </div>
                   </a>
-                  {/* Android — APK direct */}
                   <a href="/marcus-vance.apk" className="app-badge app-badge-android">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.38.21.8.24 1.18.09L14.5 12 4.36.15C3.98.0 3.56.03 3.18.24 2.42.68 2 1.52 2 2.5v19c0 .98.42 1.82 1.18 2.26zM16.5 13.5l2.76 2.77-9.35 5.29L16.5 13.5zm2.76-5.77L16.5 10.5 9.91 2.44l9.35 5.29zM21.5 10.5c.83.48 1 1.08 1 1.5s-.17 1.02-1 1.5l-2.5 1.5-3-3 3-3 2.5 1.5z"/></svg>
                     <div className="app-badge-text">
-                      <span className="app-badge-sub">Android — APK direct</span>
-                      <span className="app-badge-name">Télécharger</span>
+                      <span className="app-badge-sub">Android — direct APK</span>
+                      <span className="app-badge-name">Download</span>
                     </div>
                   </a>
                 </div>
