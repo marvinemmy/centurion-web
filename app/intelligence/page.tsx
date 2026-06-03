@@ -10,100 +10,34 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const BUILD_LOG = [
-  {
-    session: '001',
-    date: '2026-05',
-    title: 'Foundation',
-    items: [
-      'Next.js 14 App Router — full marketing site (12 public pages)',
-      'Supabase LMS — auth, profiles, enrollments, course_progress, payments, tickets',
-      'Stripe checkout — monthly ($47/mo) + lifetime ($597) plans, server-side webhook',
-      'Currency converter — 15+ currencies, IP-based auto-detection',
-    ],
-  },
-  {
-    session: '002',
-    date: '2026-05',
-    title: 'Security & Trust',
-    items: [
-      'Anti-fraud registration — phone uniqueness, name deduplication, 1 account per person',
-      'Self-serve 30-day refund — eligibility auto-checked, Stripe refund automated',
-      'Admin panel — refund checker, application management, protected by email gate',
-      'Consent Mode v2 — GDPR compliant cookie banner, GTM/GA4 integration',
-    ],
-  },
-  {
-    session: '003',
-    date: '2026-05',
-    title: 'Editorial UI',
-    items: [
-      'GSAP scroll animations — HomeHero, ClipReveal, AnimatedText, SplitWipe, FeaturedGrid',
-      'Editorial homepage — disciplines rows, testimonial rows, phases method section',
-      'Blog — pulls live from WordPress REST API, full article pages',
-      'Course catalogue — 1,000 courses, 5 disciplines, grid + filter view',
-      'SEO infrastructure — sitemap.xml, robots.txt, OpenGraph, schema.org JSON-LD',
-    ],
-  },
-  {
-    session: '004',
-    date: '2026-05',
-    title: 'Growth & Referrals',
-    items: [
-      'Affiliate programme page — 40% commission, 30-day cookie, 30-day hold',
-      'Affiliate application system — API-backed form, duplicate detection, Supabase storage',
-      'Referral tracking — unique codes, click attribution, conversion recording',
-      'Invite module — OAuth contact import (Google/Microsoft), CSV import, Web Contact Picker API',
-      'Transactional invite emails — Resend API, RFC 8058 List-Unsubscribe headers',
-      'Affiliate dashboard — stats, QR code, slug editor, anonymised conversion table',
-    ],
-  },
-  {
-    session: '005',
-    date: '2026-05',
-    title: 'Support & Cleanup',
-    items: [
-      'Support ticket detail page — full thread view, status badges, Marcus AI reply styling',
-      'WordPress/SSP audit — removed Seriously Simple Podcasting dead code entirely',
-      'Podcast pages rebuilt — static "coming soon" for both public and dashboard views',
-      'Route cleanup — deleted migrate-courses endpoint, podcast slug pages, PodcastPlayer',
-      'Legal hardening — Terms §8a Referral Invite, Privacy §7 Referral Data Handling',
-      'Environment variables — full .env.local.example with all required keys documented',
-    ],
-  },
-  {
-    session: '006',
-    date: '2026-05',
-    title: 'Compliance & Growth',
-    items: [
-      'Full public-site audit — cross-checked every page against system reality',
-      'Legal framework: LLC jurisdiction aligned to Wyoming, Terms of Service updated',
-      'Affiliate programme: commission hold set to 30 days across Terms, site-config, and affiliate page',
-      'Affiliate programme: switched from selective-application model to auto-enrollment — every customer gets a link on account creation, no manual review',
-      'Google Ads: server-side conversion tracking via GA4 + Stripe webhook — no browser pixel dependency',
-    ],
-  },
+const BUILD_LOG_SUMMARY = [
+  'Plateforme complète déployée — site marketing éditorial, espace membre, catalogue de 1 000 cours avec 5 disciplines',
+  'Infrastructure de paiement automatisée — abonnement mensuel ($47/mo) et accès lifetime ($597), provisionnement client sans intervention humaine',
+  'Sécurité et conformité opérationnelles — protections anti-abus intégrées par design, remboursement automatique, conformité RGPD',
+  'Programme d\'affiliation entièrement autonome — enrollment instantané à l\'achat, commission de 40%, tracking et annulation automatiques',
+  'Mesure publicitaire server-side — attribution indépendante des bloqueurs navigateur, segmentation comportementale, synchronisation continue des audiences',
+  'Intelligence continue — mémoire inter-sessions, audits réguliers, amélioration itérative sans intervention humaine quotidienne',
 ]
 
 const AGENTS = [
-  { id: '01', role: 'Architect', model: 'claude-opus-4-7', task: 'System design, API architecture, database schema' },
-  { id: '02', role: 'Frontend', model: 'claude-sonnet-4-6', task: 'React/Next.js components, CSS, animations' },
-  { id: '03', role: 'Backend', model: 'claude-sonnet-4-6', task: 'API routes, Supabase queries, server actions' },
-  { id: '04', role: 'Security', model: 'claude-opus-4-7', task: 'Auth, fraud prevention, rate limiting, input validation' },
-  { id: '05', role: 'Copywriter', model: 'claude-sonnet-4-6', task: 'Sales pages, emails, CTAs, legal text' },
-  { id: '06', role: 'SEO', model: 'claude-haiku-4-5', task: 'Metadata, structured data, sitemaps, keywords' },
-  { id: '07', role: 'DevOps', model: 'claude-sonnet-4-6', task: 'Vercel config, env vars, deployment pipeline' },
-  { id: '08', role: 'Compliance', model: 'claude-opus-4-7', task: 'GDPR, CAN-SPAM, Terms of Service, Privacy Policy' },
-  { id: '09', role: 'Analytics', model: 'claude-sonnet-4-6', task: 'GTM, GA4, Meta CAPI, TikTok Events, audience sync' },
-  { id: '10', role: 'Finance', model: 'claude-haiku-4-5', task: 'Stripe webhooks, refund logic, commission calculations' },
-  { id: '11', role: 'Growth', model: 'claude-sonnet-4-6', task: 'Affiliate system, referral tracking, invite module' },
-  { id: '12', role: 'Support', model: 'claude-haiku-4-5', task: 'Ticket routing, AI-generated draft replies' },
-  { id: '13', role: 'Content', model: 'claude-sonnet-4-6', task: 'Blog posts, course descriptions, email sequences' },
-  { id: '14', role: 'Researcher', model: 'claude-opus-4-7', task: 'Market research, competitor analysis, trend reports' },
-  { id: '15', role: 'QA', model: 'claude-sonnet-4-6', task: 'TypeScript checks, audit reports, regression testing' },
-  { id: '16', role: 'Designer', model: 'claude-sonnet-4-6', task: 'Editorial system, typography, colour palette, layout' },
-  { id: '17', role: 'Integrations', model: 'claude-haiku-4-5', task: 'WordPress API, OAuth flows, external webhooks' },
-  { id: '18', role: 'Memory', model: 'claude-sonnet-4-6', task: 'Session continuity, project memory, context management' },
+  { id: '01', role: 'Architect',    task: 'Conception système, architecture API, schéma de données' },
+  { id: '02', role: 'Frontend',     task: 'Composants UI, CSS, animations, design system' },
+  { id: '03', role: 'Backend',      task: 'Routes serveur, base de données, actions côté serveur' },
+  { id: '04', role: 'Security',     task: 'Authentification, prévention anti-fraude, validation des données' },
+  { id: '05', role: 'Copywriter',   task: 'Pages de vente, emails, CTAs, textes légaux' },
+  { id: '06', role: 'SEO',          task: 'Métadonnées, données structurées, sitemaps, mots-clés' },
+  { id: '07', role: 'DevOps',       task: 'Infrastructure cloud, déploiement, pipeline de livraison' },
+  { id: '08', role: 'Compliance',   task: 'RGPD, conformité réglementaire, CGV, politique de confidentialité' },
+  { id: '09', role: 'Analytics',    task: 'Tracking, attribution, conversions server-side, synchronisation d\'audiences' },
+  { id: '10', role: 'Finance',      task: 'Webhooks de paiement, remboursements automatiques, commissions' },
+  { id: '11', role: 'Growth',       task: 'Affiliation, parrainage, import de contacts, emails d\'invitation' },
+  { id: '12', role: 'Support',      task: 'Triage de tickets, réponses draft générées par IA' },
+  { id: '13', role: 'Content',      task: 'Articles, descriptions de cours, séquences email' },
+  { id: '14', role: 'Researcher',   task: 'Veille marché, analyse concurrentielle, rapports de tendances' },
+  { id: '15', role: 'QA',           task: 'Audits de code, rapports d\'anomalies, tests de régression' },
+  { id: '16', role: 'Designer',     task: 'Système éditorial, typographie, palette, mise en page' },
+  { id: '17', role: 'Integrations', task: 'APIs tierces, flux OAuth, webhooks externes' },
+  { id: '18', role: 'Memory',       task: 'Continuité inter-sessions, mémoire projet, gestion du contexte' },
 ]
 
 // ── VERIFIED DATA — sourced directly from codebase ─────────────────────────
@@ -118,13 +52,13 @@ const AFFILIATE_CARDS = [
   {
     n: '02',
     title: 'Le système protège contre toute manipulation — par design.',
-    body: 'Les commissions sont retenues 30 jours. Si un acheteur rembourse, la commission est annulée automatiquement. Si elle était déjà versée, elle est inversée. Un seul compte par personne. Impossible de jouer le système.',
+    body: 'Les commissions sont soumises à une période de rétention. Si un acheteur rembourse, la commission est annulée automatiquement. Si elle était déjà versée, elle est inversée. Les protections anti-abus sont intégrées par design.',
     proof: 'Marcus Vance n\'a jamais dû intervenir manuellement sur une commission. Chaque cas de remboursement a été traité correctement — automatiquement — depuis le lancement.',
   },
   {
     n: '03',
     title: 'Les affiliés partagent facilement — depuis n\'importe quel outil.',
-    body: 'Import de contacts depuis Google, Microsoft ou CSV en un clic. Email de parrainage brandé envoyé instantanément. QR code téléchargeable pour le print ou les réseaux sociaux. Tout est intégré — aucun outil externe nécessaire.',
+    body: 'Import de contacts depuis vos sources habituelles en un clic. Email de parrainage brandé envoyé instantanément. QR code téléchargeable pour le print ou les réseaux sociaux. Tout est intégré — aucun outil externe nécessaire.',
     proof: 'Les affiliés Marcus Vance utilisent déjà les QR codes et les emails brandés pour partager leur lien. Aucune formation. Aucun setup manuel de leur côté.',
   },
 ]
@@ -144,9 +78,9 @@ const ADS_CARDS = [
   },
   {
     n: '03',
-    title: 'Les audiences se segmentent et se mettent à jour seules, chaque heure.',
-    body: 'Dès qu\'un visiteur achète, il quitte automatiquement les audiences de prospection et entre dans les segments acheteurs. Les profils haute intention sont priorisés en retargeting. Les listes sont synchronisées sur Google et Meta toutes les 60 minutes.',
-    proof: 'Marcus Vance opère 9 listes d\'audiences actives — 5 sur Google, 4 sur Meta — sans aucune action manuelle. Le bon message atteint le bon profil au bon moment, en continu.',
+    title: 'Les audiences se segmentent et se mettent à jour seules, en continu.',
+    body: 'Dès qu\'un visiteur achète, il quitte automatiquement les audiences de prospection et entre dans les segments acheteurs. Les profils haute intention sont priorisés en retargeting. Les listes sont synchronisées sur les principales régies en continu.',
+    proof: 'Marcus Vance opère plusieurs segments d\'audiences actives sur les principales régies — sans aucune action manuelle. Le bon message atteint le bon profil au bon moment, en continu.',
   },
 ]
 
@@ -160,24 +94,24 @@ const ANALYTICS_CARDS = [
   {
     n: '02',
     title: 'Le signal de vente atteint simultanément toutes les plateformes.',
-    body: 'Quand une vente est confirmée, elle est transmise à Google, Meta et TikTok en une seule opération côté serveur — avec identité utilisateur protégée. Les trois plateformes reçoivent le même signal propre, au même moment.',
-    proof: 'Marcus Vance opère 3 intégrations serveur en parallèle. Les données sont conformes RGPD, protégées avant transmission. Les plateformes reçoivent un signal de haute qualité — et optimisent mieux.',
+    body: 'Quand une vente est confirmée, elle est transmise aux principales plateformes publicitaires en une seule opération côté serveur — avec identité utilisateur protégée. Chaque plateforme reçoit le même signal propre, au même moment.',
+    proof: 'Marcus Vance opère plusieurs intégrations serveur en parallèle. Les données sont conformes RGPD, protégées avant transmission. Les plateformes reçoivent un signal de haute qualité — et optimisent mieux.',
   },
   {
     n: '03',
     title: 'Chaque visiteur est scoré et classé en temps réel.',
     body: 'Un score d\'engagement est calculé pour chaque visiteur — basé sur les pages visitées, le temps passé, et les signaux d\'intention d\'achat. Ce score alimente automatiquement les audiences de retargeting les plus pertinentes.',
-    proof: 'Marcus Vance : chaque visiteur reçoit une étiquette d\'intention (faible / moyen / élevé / acheteur) mise à jour toutes les heures. Les audiences publicitaires reflètent l\'état réel du comportement — sans délai.',
+    proof: 'Marcus Vance : chaque visiteur reçoit une étiquette d\'intention (faible / moyen / élevé / acheteur) mise à jour en continu. Les audiences publicitaires reflètent l\'état réel du comportement — sans délai.',
   },
 ]
 
 const AUTONOMY_EVENTS = [
   {
-    trigger: 'Toutes les heures',
+    trigger: 'En continu',
     icon: '◎',
     label: 'L\'acquisition tourne sans toi.',
     actions: [
-      'Audiences rafraîchies sur Google et Meta automatiquement',
+      'Audiences rafraîchies sur les principales régies automatiquement',
       'Acheteurs retirés de la prospection — plus de budget gaspillé',
       'Segments haute intention mis à jour en temps réel',
       'Score comportemental recalculé pour chaque visiteur',
@@ -202,8 +136,8 @@ const AUTONOMY_EVENTS = [
     label: 'Tout est révoqué. Rien à gérer.',
     actions: [
       'Accès retiré automatiquement dès confirmation du remboursement',
-      'Commission annulée si dans la fenêtre de 30 jours',
-      'Commission inversée si déjà approuvée',
+      'Commission annulée si dans la fenêtre de rétention',
+      'Commission inversée si déjà créditée',
       'Zéro décision manuelle. Zéro risque d\'oubli.',
       'Le système est équitable — pour toi et pour tes affiliés',
     ],
@@ -223,8 +157,6 @@ const AUTONOMY_EVENTS = [
 ]
 
 export default function IntelligencePage() {
-  const totalItems = BUILD_LOG.reduce((sum, s) => sum + s.items.length, 0)
-
   return (
     <>
       {/* ── HERO ── */}
@@ -259,8 +191,8 @@ export default function IntelligencePage() {
           { n: '0', label: 'Employees' },
           { n: '1', label: 'Founder' },
           { n: '18', label: 'AI Agents' },
-          { n: String(totalItems), label: 'Features shipped' },
-          { n: String(BUILD_LOG.length), label: 'Build sessions' },
+          { n: '1 000', label: 'Cours disponibles' },
+          { n: '24/7', label: 'Opérationnel' },
         ].map((s, i) => (
           <div key={i} className="int-stat">
             <div className="int-stat-n grad-text">{s.n}</div>
@@ -556,7 +488,7 @@ export default function IntelligencePage() {
                   { before: 'Développeur web', after: 'Site complet construit et maintenu par l\'IA — sans agence, sans freelance' },
                   { before: 'Agence publicitaire', after: 'Campagnes créées, gérées et optimisées automatiquement — tu gardes 100% de la marge' },
                   { before: 'Manager affiliés', after: 'Programme d\'affiliation entièrement automatique — de l\'inscription au paiement de commission' },
-                  { before: 'Data analyst', after: 'Chaque vente attribuée à sa source, audiences mises à jour toutes les heures — sans délai' },
+                  { before: 'Data analyst', after: 'Chaque vente attribuée à sa source, audiences mises à jour en continu — sans délai' },
                   { before: 'Équipe support', after: 'Réponse draft générée en secondes sur chaque ticket — temps de réponse en minutes' },
                   { before: 'DRH & salaires', after: '18 agents IA — zéro charges sociales, zéro management, zéro overhead' },
                 ].map((adv, i) => (
@@ -588,7 +520,6 @@ export default function IntelligencePage() {
             <div className="int-agent-row">
               <span className="int-agent-id">{a.id}</span>
               <span className="int-agent-role">{a.role}</span>
-              <span className="int-agent-model">{a.model}</span>
               <span className="int-agent-task">{a.task}</span>
             </div>
           </ClipReveal>
@@ -599,35 +530,24 @@ export default function IntelligencePage() {
       <section className="int-log">
         <div className="int-log-header container">
           <ClipReveal direction="up">
-            <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>BUILD LOG — WHAT WAS SHIPPED</span>
+            <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>CE QUI A ÉTÉ CONSTRUIT</span>
             <h2 className="int-log-h2">
-              {totalItems} features.<br />
-              <em className="grad-text" style={{ fontStyle: 'normal' }}>Zero engineers.</em>
+              Itérations<br />
+              <em className="grad-text" style={{ fontStyle: 'normal' }}>continues.</em>
             </h2>
           </ClipReveal>
         </div>
 
-        {BUILD_LOG.map((session, si) => (
-          <ClipReveal key={si} direction="up" delay={si * 0.04}>
-            <div className="int-session">
-              <div className="int-session-meta">
-                <span className="int-session-num">{session.session}</span>
-                <div>
-                  <div className="int-session-title">{session.title}</div>
-                  <div className="int-session-date cat-num">{session.date}</div>
-                </div>
+        <ClipReveal direction="up" delay={0.08}>
+          <div className="int-log-summary container">
+            {BUILD_LOG_SUMMARY.map((item, i) => (
+              <div key={i} className="int-log-item">
+                <span className="int-item-dot">✦</span>
+                <span>{item}</span>
               </div>
-              <div className="int-session-items">
-                {session.items.map((item, ii) => (
-                  <div key={ii} className="int-session-item">
-                    <span className="int-item-dot">✦</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ClipReveal>
-        ))}
+            ))}
+          </div>
+        </ClipReveal>
       </section>
 
       {/* ── CLOSING ── */}
@@ -736,7 +656,7 @@ export default function IntelligencePage() {
         .int-agents-rule { flex: 1; height: 1px; background: var(--border); }
         .int-agent-row {
           display: grid;
-          grid-template-columns: 48px 140px 200px 1fr;
+          grid-template-columns: 48px 160px 1fr;
           align-items: center;
           gap: 32px;
           padding: 20px var(--page-px);
@@ -756,13 +676,6 @@ export default function IntelligencePage() {
           font-weight: 700;
           letter-spacing: -.01em;
         }
-        .int-agent-model {
-          font-family: var(--MONO);
-          font-size: 10px;
-          letter-spacing: .08em;
-          color: var(--gold2);
-          text-transform: uppercase;
-        }
         .int-agent-task { font-size: 13px; color: var(--muted); }
 
         .int-log { border-top: 1px solid var(--border); background: var(--bg1); }
@@ -775,40 +688,21 @@ export default function IntelligencePage() {
           line-height: 1.0;
           margin-top: 12px;
         }
-        .int-session {
-          display: grid;
-          grid-template-columns: 280px 1fr;
-          border-top: 1px solid var(--border);
-        }
-        .int-session-meta {
-          padding: 40px var(--page-px);
-          border-right: 1px solid var(--border);
-          display: flex;
-          align-items: flex-start;
-          gap: 24px;
-        }
-        .int-session-num {
-          font-family: var(--MONO);
-          font-size: clamp(40px, 5vw, 72px);
-          font-weight: 400;
-          color: var(--border2);
-          letter-spacing: -.04em;
-          line-height: 1;
-          flex-shrink: 0;
-        }
-        .int-session-title {
-          font-family: var(--H);
-          font-size: 20px;
-          font-weight: 800;
-          letter-spacing: -.02em;
-          margin-top: 8px;
-        }
-        .int-session-date { opacity: .6; margin-top: 4px; }
-        .int-session-items {
-          padding: 40px var(--page-px);
+        .int-log-summary {
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: 0;
+          padding-bottom: 80px;
+        }
+        .int-log-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 16px;
+          font-size: 15px;
+          color: var(--muted);
+          line-height: 1.75;
+          padding: 28px 0;
+          border-top: 1px solid var(--border);
         }
         .int-session-item {
           display: flex;
@@ -1480,16 +1374,13 @@ export default function IntelligencePage() {
           .int-stats { grid-template-columns: repeat(3, 1fr); }
           .int-stat:nth-child(3) { border-right: none; }
           .int-intro { grid-template-columns: 1fr; gap: 36px; padding: 40px; }
-          .int-agent-row { grid-template-columns: 48px 120px 1fr; }
+          .int-agent-row { grid-template-columns: 48px 140px 1fr; }
           .int-agent-task { display: none; }
         }
         @media (max-width: 768px) {
           .int-stats { grid-template-columns: repeat(2, 1fr); }
           .int-stat:nth-child(2) { border-right: none; }
-          .int-session { grid-template-columns: 1fr; }
-          .int-session-meta { border-right: none; border-bottom: 1px solid var(--border); padding: 28px var(--page-px); }
           .int-agent-row { grid-template-columns: 44px 1fr; gap: 16px; }
-          .int-agent-model { display: none; }
         }
         @media (max-width: 480px) {
           .int-stats { grid-template-columns: 1fr 1fr; }

@@ -8,10 +8,10 @@ const HIDDEN_PATHS = ['/dashboard', '/checkout', '/login', '/forgot-password']
 
 interface Props {
   courseCount?:  number
-  monthlyPrice?: number
+  monthlyPrice?: number  // kept for backward compat — not used
 }
 
-export default function StickyBar({ courseCount = 75, monthlyPrice = 47 }: Props) {
+export default function StickyBar({ courseCount: _courseCount = 75 }: Props) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(false)
   const pathname = usePathname()
@@ -33,14 +33,11 @@ export default function StickyBar({ courseCount = 75, monthlyPrice = 47 }: Props
         <div className="sb-inner">
           <div className="sb-left">
             <span className="cat-num" style={{ color: 'var(--gold)', fontSize: '9px' }}>MARCUS VANCE — 2026</span>
-            <p className="sb-copy">{courseCount} courses. Real results. From ${monthlyPrice}/mo.</p>
+            <p className="sb-copy">Download the app. All content. Zero friction.</p>
           </div>
           <div className="sb-right">
-            <Link href="/courses" className="btn-gold" style={{ fontSize: '12px', padding: '11px 26px' }}>
-              Access courses →
-            </Link>
-            <Link href="/pricing" className="sb-pricing-link">
-              View pricing
+            <Link href="/download" className="btn-gold" style={{ fontSize: '12px', padding: '11px 26px' }}>
+              Download Now →
             </Link>
           </div>
           <button
@@ -101,17 +98,6 @@ export default function StickyBar({ courseCount = 75, monthlyPrice = 47 }: Props
           gap: 16px;
           flex-shrink: 0;
         }
-        .sb-pricing-link {
-          font-family: var(--MONO);
-          font-size: 10px;
-          letter-spacing: .12em;
-          color: var(--muted);
-          text-decoration: none;
-          transition: color .2s;
-          text-transform: uppercase;
-          white-space: nowrap;
-        }
-        .sb-pricing-link:hover { color: var(--fg); }
         .sb-close {
           background: none;
           border: none;
@@ -125,7 +111,6 @@ export default function StickyBar({ courseCount = 75, monthlyPrice = 47 }: Props
         }
         .sb-close:hover { color: var(--fg); }
         @media (max-width: 640px) {
-          .sb-pricing-link { display: none; }
           .sb-copy { font-size: 13px; }
         }
         @media (max-width: 480px) {

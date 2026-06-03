@@ -51,12 +51,10 @@ export default function Nav() {
   useEffect(() => { setMenuOpen(false); setOpenDropdown(null) }, [pathname])
 
   const links = [
-    { href: '/courses',   label: t('formations') },
-    { href: '/podcasts',  label: t('podcast') },
     { href: '/about',     label: t('about') },
     { href: '/blog',      label: t('blog') },
-    { href: '/results',   label: t('results') },
-    { href: '/pricing',   label: t('pricing') },
+    { href: '/intelligence', label: 'ELISE' },
+    { href: '/download',  label: 'Download' },
   ]
 
   const featuredLocales = ['en', 'fr', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko']
@@ -168,8 +166,8 @@ export default function Nav() {
               <Link href={'/login'} className="v-nav-signin">
                 {t('signIn')}
               </Link>
-              <Link href={'/pricing'} className="v-nav-cta">
-                {t('start')}
+              <Link href={'/download'} className="v-nav-cta">
+                Download App
               </Link>
             </>
           )}
@@ -205,7 +203,7 @@ export default function Nav() {
                 <Link href={'/login'} className="btn-outline" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('signIn')}
                 </Link>
-                <Link href={'/pricing'} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
+                <Link href={'/download'} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
                   {t('getStarted')}
                 </Link>
               </div>

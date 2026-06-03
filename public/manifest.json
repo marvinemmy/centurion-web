@@ -1,0 +1,53 @@
+{
+  "name": "Marcus Vance — Build Your Empire",
+  "short_name": "Marcus Vance",
+  "description": "1 000 cours business, marketing et mindset. Accès illimité.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "categories": ["education", "business", "productivity"],
+  "lang": "fr",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/opengraph-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Marcus Vance Academy — 1 000 cours"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cours",
+      "url": "/courses",
+      "description": "Tous les cours"
+    },
+    {
+      "name": "Podcasts",
+      "url": "/podcasts",
+      "description": "Écouter les podcasts"
+    },
+    {
+      "name": "Tarifs",
+      "url": "/pricing",
+      "description": "Accès illimité"
+    }
+  ]
+}

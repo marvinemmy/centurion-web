@@ -24,31 +24,17 @@ export default async function Footer() {
             <div className="footer-col">
               <p className="footer-col-heading">{t('formations')}</p>
               <Link href="/courses">{t('allFormations')}</Link>
-              <Link href="/courses?cat=marketing">Digital Marketing</Link>
-              <Link href="/courses?cat=funnels">Funnels &amp; Conversion</Link>
-              <Link href="/courses?cat=business">Online Business</Link>
-              <Link href="/pricing">{tNav('pricing')}</Link>
+              <Link href="/download">Download App</Link>
             </div>
             <div className="footer-col">
               <p className="footer-col-heading">{t('resources')}</p>
               <Link href="/blog">{tNav('blog')}</Link>
-              <Link href="/podcasts">{tNav('podcast')}</Link>
-              <Link href="/results">{tNav('results')}</Link>
               <Link href="/about">{tNav('about')}</Link>
-              <Link href="/affiliate">Affiliate</Link>
-              <Link href="/faq">{tNav('faq')}</Link>
-              <Link href="/contact">{tNav('contact')}</Link>
             </div>
             <div className="footer-col">
-              <p className="footer-col-heading">{t('legal')}</p>
-              <Link href="/privacy">{t('privacy')}</Link>
-              <Link href="/terms">{t('terms')}</Link>
-              <Link href="/refund">{t('refund')}</Link>
-            </div>
-            <div className="footer-col">
-              <p className="footer-col-heading">Company</p>
-              <Link href="/intelligence" style={{ color: 'var(--gold2)' }}>✦ Marcus Intelligence</Link>
-              <Link href="/team">The Team — 18 Agents</Link>
+              <p className="footer-col-heading">Platform</p>
+              <Link href="/download" style={{ color: 'var(--gold2)', fontWeight: 700 }}>↓ Download App</Link>
+              <Link href="/intelligence" style={{ color: 'var(--gold2)' }}>✦ ELISE Intelligence</Link>
             </div>
           </div>
         </div>

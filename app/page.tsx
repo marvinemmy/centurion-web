@@ -7,7 +7,6 @@ import ClipReveal from '@/components/ClipReveal'
 import AnimatedText from '@/components/AnimatedText'
 import AnimatedCounter from '@/components/AnimatedCounter'
 import NewsletterForm from '@/components/NewsletterForm'
-import FeaturedGrid from '@/components/FeaturedGrid'
 import SplitWipe from '@/components/SplitWipe'
 import { getPosts, getCourses, getCourseImageUrl, categorizeCourseName, stripHtml } from '@/lib/wordpress'
 import { IMG } from '@/lib/storage'
@@ -102,17 +101,16 @@ export default async function HomePage() {
       {/* ── MARQUEE ─────────────────────── */}
       <div className="marquee-wrap">
         <div className="marquee-inner">
-          {['DIGITAL MARKETING', 'FUNNELS', 'ONLINE BUSINESS', 'CONTENT CREATION', 'MINDSET', 'GROWTH HACKING', 'COPYWRITING', 'AUTOMATION', 'E-COMMERCE', 'PERSONAL BRANDING'].flatMap((t, i) => [
+          {['CENTURION NETWORK', 'P2P INTELLIGENCE', 'ELISE AI', '18 AGENTS', 'COURSES', 'PODCASTS', 'DISTRIBUTED NODES', 'OFFLINE-READY', 'ALL PLATFORMS', 'SOVEREIGN SYSTEM'].flatMap((t, i) => [
             <span key={`a-${i}`} className="marquee-item">{t} <span className="dot">·</span></span>,
           ])}
-          {['DIGITAL MARKETING', 'FUNNELS', 'ONLINE BUSINESS', 'CONTENT CREATION', 'MINDSET', 'GROWTH HACKING', 'COPYWRITING', 'AUTOMATION', 'E-COMMERCE', 'PERSONAL BRANDING'].map((t, i) => (
+          {['CENTURION NETWORK', 'P2P INTELLIGENCE', 'ELISE AI', '18 AGENTS', 'COURSES', 'PODCASTS', 'DISTRIBUTED NODES', 'OFFLINE-READY', 'ALL PLATFORMS', 'SOVEREIGN SYSTEM'].map((t, i) => (
             <span key={`b-${i}`} className="marquee-item">{t} <span className="dot">·</span></span>
           ))}
         </div>
       </div>
 
-      {/* ── FEATURED COURSES GRID ────────── */}
-      <FeaturedGrid courses={featuredCourses} />
+      {/* Featured courses removed — LMS is in the app */}
 
       {/* ── STATEMENT FULL-BLEED ─────────── */}
       <section className="stmt-section">
@@ -156,10 +154,10 @@ export default async function HomePage() {
             <ClipReveal direction="fade" delay={0.4}>
               <p className="stmt-sub">{tStmt('sub')}</p>
               <div className="stmt-actions">
-                <Link href="/courses" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
-                  {tCta('primary')}
+                <Link href="/download" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
+                  Download App
                 </Link>
-                <Link href="/pricing" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
+                <Link href="/about" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
                   {tCta('secondary')}
                 </Link>
               </div>
@@ -264,7 +262,7 @@ export default async function HomePage() {
           const count = courses.filter(c => c.category === cat.key).length
           return (
             <ClipReveal key={i} direction="up" delay={i * 0.04}>
-              <Link href={`/courses?cat=${cat.key}`} className="disc-row">
+              <Link href="/download" className="disc-row">
                 <span className="disc-num">{cat.num}</span>
                 <div className="disc-main">
                   <h3 className="disc-label">{cat.label}</h3>
@@ -291,7 +289,7 @@ export default async function HomePage() {
             </h2>
           </ClipReveal>
           <ClipReveal direction="fade">
-            <Link href="/results" className="btn-text">{tTestimonials('seeAll')}</Link>
+            <Link href="/download" className="btn-text">Download App →</Link>
           </ClipReveal>
         </div>
 
@@ -448,8 +446,8 @@ export default async function HomePage() {
                   {tPod('memberBadge')}
                 </div>
                 <div className="phome-actions">
-                  <Link href="/pricing" className="btn-gold" style={{ fontSize: 14 }}>{tPod('cta1')}</Link>
-                  <Link href="/podcasts" className="btn-outline" style={{ fontSize: 13 }}>{tPod('cta2')}</Link>
+                  <Link href="/download" className="btn-gold" style={{ fontSize: 14 }}>Download App</Link>
+                  <Link href="/about" className="btn-outline" style={{ fontSize: 13 }}>{tPod('cta2')}</Link>
                 </div>
               </ClipReveal>
             </div>
@@ -478,7 +476,7 @@ export default async function HomePage() {
                       <span key={topic} className="phome-topic-pill">{topic}</span>
                     ))}
                   </div>
-                  <Link href="/podcasts" className="btn-gold" style={{ fontSize: 13, marginTop: 24, display: 'inline-flex' }}>
+                  <Link href="/download" className="btn-gold" style={{ fontSize: 13, marginTop: 24, display: 'inline-flex' }}>
                     {tPod('previewCta')}
                   </Link>
                 </div>
@@ -493,7 +491,7 @@ export default async function HomePage() {
                 <ClipReveal direction="fade">
                   <span className="cat-num">{tPod('allSeriesLabel')} — {podSeries.length} {tPod('showsSuffix')}</span>
                 </ClipReveal>
-                <Link href="/podcasts" className="btn-text">{tPod('seeAll')}</Link>
+                <Link href="/download" className="btn-text">{tPod('seeAll')}</Link>
               </div>
               <div className="phome-series-grid">
                 {podSeries.slice(0, 3).map((s, i) => (
@@ -553,6 +551,72 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── APP DOWNLOAD ─────────────────── */}
+      <section className="app-section">
+        <div className="container">
+          <div className="app-inner">
+            <div className="app-text">
+              <ClipReveal direction="up">
+                <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>CENTURION APP — iOS · ANDROID · WINDOWS · macOS</span>
+                <h2 className="app-title">
+                  Tout dans<br />
+                  <em className="grad-text" style={{ fontStyle: 'normal' }}>une app.</em>
+                </h2>
+              </ClipReveal>
+              <ClipReveal direction="fade" delay={0.15}>
+                <p className="app-sub">
+                  1 000 cours · Podcasts exclusifs · 18 agents IA · Mode hors-ligne · Réseau P2P Centurion
+                </p>
+              </ClipReveal>
+              <ClipReveal direction="fade" delay={0.25}>
+                <div className="app-badges">
+                  {/* iOS — link to download page */}
+                  <a href="/download" className="app-badge app-badge-ios">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    <div className="app-badge-text">
+                      <span className="app-badge-sub">iPhone — ouvre dans Safari</span>
+                      <span className="app-badge-name">Ajouter à l'écran</span>
+                    </div>
+                  </a>
+                  {/* Android — APK direct */}
+                  <a href="/marcus-vance.apk" className="app-badge app-badge-android">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.38.21.8.24 1.18.09L14.5 12 4.36.15C3.98.0 3.56.03 3.18.24 2.42.68 2 1.52 2 2.5v19c0 .98.42 1.82 1.18 2.26zM16.5 13.5l2.76 2.77-9.35 5.29L16.5 13.5zm2.76-5.77L16.5 10.5 9.91 2.44l9.35 5.29zM21.5 10.5c.83.48 1 1.08 1 1.5s-.17 1.02-1 1.5l-2.5 1.5-3-3 3-3 2.5 1.5z"/></svg>
+                    <div className="app-badge-text">
+                      <span className="app-badge-sub">Android — APK direct</span>
+                      <span className="app-badge-name">Télécharger</span>
+                    </div>
+                  </a>
+                </div>
+              </ClipReveal>
+            </div>
+            <ClipReveal direction="up" delay={0.1}>
+              <div className="app-mockup">
+                <div className="app-phone">
+                  <div className="app-phone-notch" />
+                  <div className="app-phone-screen">
+                    <div className="app-screen-header">
+                      <span className="app-screen-eyebrow">MARCUS VANCE</span>
+                      <div className="app-screen-rule" />
+                    </div>
+                    <div className="app-screen-hero">
+                      <span className="app-screen-num">1 000</span>
+                      <span className="app-screen-label">COURSES</span>
+                    </div>
+                    {['Courses', 'Podcasts', 'AI Agents', 'P2P Network', 'ELISE'].map((cat, i) => (
+                      <div key={cat} className="app-screen-row" style={{ animationDelay: `${i * 0.1}s` }}>
+                        <span className="app-screen-row-num">{String(i+1).padStart(2,'0')}</span>
+                        <span className="app-screen-row-cat">{cat}</span>
+                        <span className="app-screen-row-count">→</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ClipReveal>
+          </div>
+        </div>
+      </section>
+
       {/* ── FINAL CTA ────────────────────── */}
       <section className="fcta-section">
         <div className="container">
@@ -573,10 +637,10 @@ export default async function HomePage() {
           <ClipReveal direction="fade" delay={0.3}>
             <p className="fcta-sub">{tCta('sub')}</p>
             <div className="fcta-actions">
-              <Link href="/courses" className="btn-gold" style={{ fontSize: '15px', padding: '18px 44px' }}>
-                {tCta('primary')}
+              <Link href="/download" className="btn-gold" style={{ fontSize: '15px', padding: '18px 44px' }}>
+                Download App
               </Link>
-              <Link href="/pricing" className="btn-outline" style={{ fontSize: '14px', padding: '18px 36px' }}>
+              <Link href="/about" className="btn-outline" style={{ fontSize: '14px', padding: '18px 36px' }}>
                 {tCta('secondary')}
               </Link>
             </div>
@@ -588,6 +652,37 @@ export default async function HomePage() {
       </section>
 
       <style>{`
+        /* ── APP DOWNLOAD ─────────────────── */
+        .app-section { border-top: 1px solid var(--border); background: var(--bg1); }
+        .app-inner { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; padding: 80px var(--page-px); }
+        .app-title { font-family: var(--H); font-size: clamp(40px,5vw,72px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.0; margin-top: 16px; margin-bottom: 24px; }
+        .app-sub { font-size: 14px; color: var(--fg2); line-height: 1.7; max-width: 480px; margin-bottom: 32px; }
+        .app-badges { display: flex; gap: 16px; flex-wrap: wrap; }
+        .app-badge { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: var(--bg); border: 1px solid var(--border2); border-radius: 14px; text-decoration: none; color: var(--fg); transition: border-color .2s, background .2s; }
+        .app-badge:hover { border-color: var(--gold2); background: var(--glass); }
+        .app-badge-text { display: flex; flex-direction: column; }
+        .app-badge-sub { font-size: 10px; color: var(--muted); letter-spacing: .05em; }
+        .app-badge-name { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+        /* Phone mockup */
+        .app-mockup { display: flex; justify-content: center; }
+        .app-phone { width: 260px; height: 520px; background: var(--bg); border-radius: 36px; border: 1.5px solid var(--border2); overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); }
+        .app-phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 28px; background: var(--bg); border-radius: 0 0 16px 16px; z-index: 10; border: 1px solid var(--border); border-top: none; }
+        .app-phone-screen { padding: 44px 20px 20px; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+        .app-screen-header { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .app-screen-eyebrow { font-size: 8px; font-weight: 700; letter-spacing: 3px; color: var(--gold2); }
+        .app-screen-rule { flex: 1; height: 1px; background: var(--border); }
+        .app-screen-hero { text-align: center; padding: 16px 0; }
+        .app-screen-num { display: block; font-family: var(--MONO); font-size: 42px; font-weight: 900; color: var(--gold2); letter-spacing: -2px; line-height: 1; }
+        .app-screen-label { font-size: 8px; font-weight: 700; letter-spacing: 3px; color: var(--muted); }
+        .app-screen-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); }
+        .app-screen-row-num { font-family: var(--MONO); font-size: 10px; color: var(--muted); width: 20px; }
+        .app-screen-row-cat { flex: 1; font-size: 11px; font-weight: 700; color: var(--fg); }
+        .app-screen-row-count { font-size: 9px; color: var(--gold2); font-weight: 600; }
+        @media (max-width: 900px) {
+          .app-inner { grid-template-columns: 1fr; gap: 48px; }
+          .app-mockup { display: none; }
+        }
+
         /* ── STATEMENT ──────────────────── */
         .stmt-section {
           position: relative;

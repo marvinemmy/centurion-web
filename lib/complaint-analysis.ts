@@ -80,51 +80,58 @@ If no recurring complaints exist, respond with an empty array: []`,
   const triggered = patterns.filter(p => p.count >= 3)
   if (triggered.length === 0) return
 
+  // Fetch all existing patterns for this course in one query instead of N queries
+  const { data: existingPatterns } = await supabase
+    .from('complaint_patterns')
+    .select('id, topic, occurrence_count')
+    .eq('course_slug', courseSlug)
+    .in('topic', triggered.map(p => p.topic))
+    .neq('status', 'resolved')
+
+  const existingMap = new Map((existingPatterns ?? []).map(e => [e.topic, e]))
+
+  const toInsert: typeof triggered = []
+  const toUpdate: { id: string; count: number; reviewIds: string[] }[] = []
+
   for (const pattern of triggered) {
-    // Upsert complaint pattern (avoid duplicates by topic)
-    const { data: existing } = await supabase
-      .from('complaint_patterns')
-      .select('id, occurrence_count')
-      .eq('course_slug', courseSlug)
-      .eq('topic', pattern.topic)
-      .neq('status', 'resolved')
-      .maybeSingle()
-
-    let patternId: string
-
+    const existing = existingMap.get(pattern.topic)
     if (existing) {
-      // Update count if higher
       if (pattern.count > existing.occurrence_count) {
-        await supabase
-          .from('complaint_patterns')
-          .update({
-            occurrence_count: pattern.count,
-            review_ids: pattern.reviewIds,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', existing.id)
+        toUpdate.push({ id: existing.id, count: pattern.count, reviewIds: pattern.reviewIds })
       }
-      patternId = existing.id
     } else {
-      // New pattern — insert and trigger correction cell
-      const { data: inserted } = await supabase
-        .from('complaint_patterns')
-        .insert({
-          course_slug: courseSlug,
-          topic: pattern.topic,
-          occurrence_count: pattern.count,
-          review_ids: pattern.reviewIds,
-          status: 'investigating',
-        })
-        .select('id')
-        .single()
-
-      if (!inserted) continue
-      patternId = inserted.id
-
-      // Fire content correction agent (async, fire-and-forget via edge function)
-      await triggerCorrectionCell(courseSlug, patternId, pattern.topic, reviewTexts)
+      toInsert.push(pattern)
     }
+  }
+
+  const now = new Date().toISOString()
+
+  // Batch insert new patterns + batch update changed patterns in parallel
+  const [insertedResult] = await Promise.all([
+    toInsert.length > 0
+      ? supabase
+          .from('complaint_patterns')
+          .insert(toInsert.map(p => ({
+            course_slug: courseSlug,
+            topic: p.topic,
+            occurrence_count: p.count,
+            review_ids: p.reviewIds,
+            status: 'investigating',
+          })))
+          .select('id, topic')
+      : Promise.resolve({ data: [] as { id: string; topic: string }[], error: null }),
+    ...toUpdate.map(u =>
+      supabase.from('complaint_patterns').update({
+        occurrence_count: u.count,
+        review_ids: u.reviewIds,
+        updated_at: now,
+      }).eq('id', u.id)
+    ),
+  ])
+
+  // Fire correction cells only for newly inserted patterns
+  for (const row of (insertedResult.data ?? [])) {
+    await triggerCorrectionCell(courseSlug, row.id, row.topic, reviewTexts)
   }
 }
 

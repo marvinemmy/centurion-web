@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 export interface CourseItem {
@@ -130,7 +131,7 @@ export default function DashboardCoursesGrid({ courses, initialFavorites }: Prop
 
                 {/* Thumbnail / placeholder */}
                 {c.image_url ? (
-                  <img src={c.image_url} alt={c.title} className="dcg-thumb" />
+                  <Image src={c.image_url} alt={c.title} width={400} height={225} className="dcg-thumb" />
                 ) : (
                   <div className="dcg-thumb-ph" style={{ background: `linear-gradient(135deg,${accentColor}18,${accentColor}06)`, borderBottom: `1px solid ${accentColor}22` }}>
                     <span style={{ color: accentColor, fontSize: 11, letterSpacing: '.1em', fontFamily: 'var(--MONO)' }}>{c.category.toUpperCase()}</span>

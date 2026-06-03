@@ -6,7 +6,8 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { lessonId } = await req.json()
+  const body = await req.json()
+  const { lessonId } = body as { lessonId: string }
   if (!lessonId) return NextResponse.json({ error: 'Missing lessonId' }, { status: 400 })
 
   // Verify user has an active paid plan before writing progress
@@ -15,16 +16,13 @@ export async function POST(req: NextRequest) {
   const hasPaidAccess = plan === 'monthly' || plan === 'lifetime' || plan === 'elite' || plan === 'pro'
   if (!hasPaidAccess) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
-  // 1. Save lesson completion
-  await supabase.from('lesson_progress').upsert(
-    { user_id: user.id, lesson_id: lessonId, completed_at: new Date().toISOString() },
-    { onConflict: 'user_id,lesson_id' }
-  )
+  // Parse optional body fields
+  const { sectionId, timeSpentSeconds, timeSpentS } = body as { lessonId: string; sectionId?: string; timeSpentSeconds?: number; timeSpentS?: number }
 
-  // 2. Get lesson → course info
+  // 1. Get lesson → course info first (needed for course_slug which is NOT NULL)
   const { data: lesson } = await supabase
     .from('lessons')
-    .select('course_id')
+    .select('course_id, section_id')
     .eq('id', lessonId)
     .single()
 
@@ -37,6 +35,21 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (!course) return NextResponse.json({ ok: true })
+
+  // 2. Save lesson completion (enhanced with section + time tracking)
+  await supabase.from('lesson_progress').upsert(
+    {
+      user_id:     user.id,
+      lesson_id:   lessonId,
+      course_slug: course.slug,
+      section_id:  sectionId ?? lesson.section_id ?? null,
+      completed:   true,
+      completed_at: new Date().toISOString(),
+      time_spent_s: timeSpentS ?? timeSpentSeconds ?? 0,
+      updated_at:  new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  )
 
   // 3. Count total lessons and completed lessons for this course
   const [{ count: totalLessons }, { count: completedLessons }] = await Promise.all([

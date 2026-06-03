@@ -15,7 +15,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const SB   = 'https://vymqilweddwdsqqoyqaq.supabase.co'
 const KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5bXFpbHdlZGR3ZHNxcW95cWFxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODA4ODQ5MCwiZXhwIjoyMDkzNjY0NDkwfQ.98lOK0w29LT2F8gHVBpSHFawizePF-K-Dc7PudjGH0o'
 const CREDS = path.join(process.env.USERPROFILE || process.env.HOME, '.claude', '.credentials.json')
-const CHECKPOINT = path.join(__dirname, 'checkpoint.json')
 const CONCURRENCY = 4
 
 function getToken() {
@@ -98,11 +97,9 @@ async function main() {
   })
   console.log(`📊 Quiz: ${quizLessons.length} | JSON invalide: ${badQuiz.length}`)
 
-  // 3. Leçons failed du checkpoint (sans contenu)
-  const cp = JSON.parse(fs.readFileSync(CHECKPOINT, 'utf8'))
-  const failedIds = new Set(cp.failed.map(f => f.id))
+  // 3. Leçons sans contenu
   const allLessonsNoContent = await fetchPages('/lessons?select=id,title,course_id,lesson_type&content=is.null')
-  const toRetry = allLessonsNoContent.filter(l => failedIds.has(l.id) || true) // retry all without content
+  const toRetry = allLessonsNoContent
   console.log(`📊 Leçons sans contenu: ${toRetry.length}`)
 
   const total = truncated.length + badQuiz.length + toRetry.length

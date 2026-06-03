@@ -10,8 +10,6 @@ import SmoothScroll from "@/components/SmoothScroll"
 import Cursor from "@/components/Cursor"
 import StickyBar from "@/components/StickyBar"
 import CookieBanner from "@/components/CookieBanner"
-import { CurrencyProvider } from "@/components/CurrencyProvider"
-import { getDefaultCurrency } from "@/lib/currency"
 import { getSiteStats }       from "@/lib/site-stats"
 import GTMLoader              from "@/components/GTMLoader"
 import TrackingProvider       from "@/components/TrackingProvider"
@@ -25,6 +23,12 @@ const SITE   = 'https://marcusvance.com'
 export const metadata: Metadata = {
   title: { default: "Marcus Vance — Build Skills That Generate Income", template: "%s | Marcus Vance" },
   description: "Join 12,400+ entrepreneurs who built real revenue with Marcus Vance. 1,000 premium courses in digital marketing, funnels & online business. Start today.",
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Marcus Vance',
+  },
   metadataBase: new URL(SITE),
   alternates:   { canonical: SITE },
   openGraph: {
@@ -79,8 +83,7 @@ gtag('set','url_passthrough',true);
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const headersList     = await headers()
-  const country         = headersList.get('x-vercel-ip-country') ?? 'US'
-  const defaultCurrency = getDefaultCurrency(country)
+  const country         = headersList.get('x-vercel-ip-country') ?? 'US'  // eslint-disable-line @typescript-eslint/no-unused-vars
   const siteStats       = await getSiteStats()
   const locale          = await getLocale()
   const messages        = await getMessages()
@@ -163,10 +166,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   try{ console.log(w,s); console.log(m,ms); }catch(e){}
 })();
 ` }} />
+        {/* PWA Service Worker */}
+        <Script id="pwa-sw" strategy="afterInteractive">{`
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+              navigator.serviceWorker.register('/sw.js').catch(() => {})
+            })
+          }
+        `}</Script>
         <NavigationProgress />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <NextIntlClientProvider locale={locale} messages={messages}>
-        <CurrencyProvider defaultCurrency={defaultCurrency}>
           <SmoothScroll>
             <Cursor />
             <Nav />
@@ -179,7 +189,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {/* Visitor ID init + consent-gated pixel loader */}
             <TrackingProvider />
           </SmoothScroll>
-        </CurrencyProvider>
         </NextIntlClientProvider>
       </body>
     </html>

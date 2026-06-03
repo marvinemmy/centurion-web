@@ -1,7 +1,7 @@
-{
+﻿{
     "meta": {
-        "siteTitle": "Marcus Vance — Build Skills That Generate Income",
-        "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
+        "siteTitle": "Centurion — Courses. Podcasts. Intelligence.",
+        "siteDesc": "Download Centurion. 1,000+ courses, exclusive podcasts, 18 AI agents, P2P distributed network. Powered by ELISE."
     },
     "nav": {
         "formations": "Courses",
@@ -22,49 +22,49 @@
     },
     "hero": {
         "phase": "PHASE — 001",
-        "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
-        "line1main": "BUILD",
-        "line1alt": " SKILLS",
-        "line2em": "THAT",
-        "line2main": " GENERATE",
-        "line3": "INCOME.",
-        "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset — everything you need to level up.",
-        "ctaPrimary": "Explore courses",
-        "ctaSecondary": "See results",
-        "stat1": "Trained students",
+        "phaseLabel": "DOWNLOAD / ACCESS / EXECUTE / CONNECT",
+        "line1main": "DOWNLOAD",
+        "line1alt": " THE",
+        "line2em": "CENTURION",
+        "line2main": "",
+        "line3": "APP.",
+        "sub": "1,000+ courses. Exclusive podcasts. 18 Centurion agents. Your node in the P2P intelligence network powered by ELISE.",
+        "ctaPrimary": "Download App",
+        "ctaSecondary": "Explore Courses",
+        "stat1": "Active users",
         "stat2": "Satisfaction rate",
-        "stat3": "Premium courses",
-        "stat4": "Revenue multiplied",
+        "stat3": "Courses available",
+        "stat4": "App rating",
         "scroll": "SCROLL"
     },
     "phases": [
         {
-            "phase": "PHASE/LEARN",
+            "phase": "DOWNLOAD",
             "num": "001",
-            "title": "Master the\nfundamentals.",
-            "desc": "Each course goes from solid basics to advanced strategies. No vague content — only actionable systems.",
-            "tag": "FOUNDATIONS"
+            "title": "Download.\nInstall in seconds.",
+            "desc": "One tap. Available on Windows, macOS, iOS, and Android. Your entire system goes live the moment you install.",
+            "tag": "INSTALL"
         },
         {
-            "phase": "PHASE/EXECUTE",
+            "phase": "ACCESS",
             "num": "002",
-            "title": "Apply.\nImmediately.",
-            "desc": "Each module ends with a concrete action. You leave with a plan in hand, not just notes.",
-            "tag": "ACTION"
+            "title": "Access\neverything.",
+            "desc": "1,000+ courses, exclusive podcasts, AI tools — offline-ready and synced across devices. No paywalls, no limits.",
+            "tag": "ACCESS"
         },
         {
-            "phase": "PHASE/SCALE",
+            "phase": "EXECUTE",
             "num": "003",
-            "title": "Multiply\nyour results.",
-            "desc": "Once the system is in place, you know how to scale it. More clients, more revenue, less effort.",
-            "tag": "GROWTH"
+            "title": "Execute.\nImmediately.",
+            "desc": "Apply the frameworks. Run the courses. Listen to the podcasts. Your 18 Centurion agents handle everything else automatically.",
+            "tag": "EXECUTE"
         },
         {
-            "phase": "PHASE/PROFIT",
+            "phase": "CONNECT",
             "num": "004",
-            "title": "Build\nyour empire.",
-            "desc": "The final goal: a revenue machine that runs itself. Sustainable online business, real financial freedom.",
-            "tag": "RESULTS"
+            "title": "Become\na node.",
+            "desc": "Your device joins the Centurion P2P network. Contribute RAM and memory. Power ELISE. Sovereign distributed intelligence — you own the system.",
+            "tag": "NETWORK"
         }
     ],
     "courses": {
@@ -83,21 +83,21 @@
         }
     },
     "modules": {
-        "sectionLabel": "MODULES — FULL CATALOGUE",
-        "sectionTitle": "Everything you need\nto succeed online.",
-        "methodLabel": "THE METHOD — FOUR PHASES",
+        "sectionLabel": "COURSES — FULL CATALOGUE",
+        "sectionTitle": "Everything you need,\nin one app.",
+        "methodLabel": "THE SYSTEM — FOUR PHASES",
         "disc001": "SEO, paid ads, email, brand strategy",
         "disc002": "Conversion, landing pages, lead gen",
-        "disc003": "Online business systems & strategy",
+        "disc003": "Business systems & strategy",
         "disc004": "Copywriting, video, storytelling",
         "disc005": "Productivity, focus, mental models"
     },
     "statement": {
-        "catNum": "CAT — 1.07",
-        "line1": "KNOWLEDGE",
-        "line2": "CONVERTS TO",
-        "line3": "INCOME.",
-        "sub": "We don't sell courses. We sell systems that generate revenue. The difference is fundamental."
+        "catNum": "SYS — 2026",
+        "line1": "COURSES.",
+        "line2": "PODCASTS.",
+        "line3": "INTELLIGENCE.",
+        "sub": "One app. Three pillars. Download Centurion and become a node in the P2P distributed intelligence network powered by ELISE."
     },
     "testimonials": {
         "sectionLabel": "FIELD NOTES — STUDENT RESULTS",
@@ -115,13 +115,13 @@
         "relatedArticles": "Related articles"
     },
     "cta": {
-        "storage": "VERTICAL STORAGE — 2026",
-        "line1": "START LEARNING.",
-        "line2": "STOP WAITING.",
-        "sub": "Every day without action is a day of lost revenue. Join the 12,400 entrepreneurs who chose to build.",
-        "primary": "Access courses →",
-        "secondary": "See pricing",
-        "note": "30-DAY GUARANTEE · IMMEDIATE ACCESS · NO COMMITMENT"
+        "storage": "CENTURION — 2026",
+        "line1": "DOWNLOAD.",
+        "line2": "CONNECT.",
+        "sub": "1,000+ courses. Exclusive podcasts. 18 Centurion agents operating on your behalf. Become a node in the ELISE P2P network.",
+        "primary": "Download App →",
+        "secondary": "Explore Courses",
+        "note": "FREE DOWNLOAD · ALL PLATFORMS · OFFLINE-READY"
     },
     "formations": {
         "heroLabel": "PREMIUM COURSES",
@@ -146,7 +146,7 @@
         "noResultsEmpty": "No course found."
     },
     "footer": {
-        "tagline": "Transform your life through digital entrepreneurship. Premium training, real results.",
+        "tagline": "Courses. Podcasts. Distributed intelligence. One app.",
         "formations": "Courses",
         "allFormations": "All courses",
         "resources": "Resources",
@@ -207,7 +207,7 @@
         "eyebrow": "WEEKLY INSIGHTS — NEWSLETTER",
         "title": "The playbook,",
         "titleEm": "delivered weekly.",
-        "sub": "Marketing strategies, business models, and growth hacks — straight to your inbox. No spam. Unsubscribe anytime.",
+        "sub": "Centurion network updates, ELISE intelligence briefings, and platform releases — straight to your inbox. No spam. Unsubscribe anytime.",
         "legal": "NO SPAM · UNSUBSCRIBE ANYTIME · WEEKLY"
     },
     "pricing": {
@@ -279,12 +279,12 @@
         "label": "PODCAST — EXCLUSIVE AUDIO",
         "title": "The playbook,",
         "titleEm": "on audio.",
-        "sub": "Marketing strategies, business systems, mindset — distilled into focused episodes. Exclusive for Monthly and Lifetime members.",
-        "check1": "Marketing & Growth strategies",
-        "check2": "Business systems & funnels",
-        "check3": "Mindset & performance",
+        "sub": "Exclusive series, archived episodes, intelligence — delivered to your app. Available offline, synced across all your devices.",
+        "check1": "Exclusive series & archived episodes",
+        "check2": "Business intelligence & strategy",
+        "check3": "AI, technology & Centurion network",
         "check4": "New episodes every week",
-        "memberBadge": "INCLUDED WITH MEMBERSHIP · FREE 3-MIN PREVIEW",
+        "memberBadge": "INCLUDED IN THE APP · OFFLINE-READY",
         "cta1": "Subscribe to listen →",
         "cta2": "Explore all series →",
         "statSeries": "Series",
@@ -294,7 +294,7 @@
         "showsSuffix": "SHOWS",
         "seeAll": "See all →",
         "placeholderTitle": "Listen to the full library",
-        "placeholderSub": "Subscribe to unlock every series, every episode — marketing, business, mindset, and more.",
+        "placeholderSub": "Download the app to unlock every series, every episode — strategy, intelligence, Centurion network, and more.",
         "previewCta": "Preview episodes →",
         "statCoursesIncluded": "Courses included",
         "signIn": "Sign in",
@@ -308,7 +308,7 @@
         "heroLabel": "PODCAST — MARCUS VANCE",
         "heroTitle": "Business",
         "heroTitleEm": "intelligence.",
-        "heroSub": "Weekly conversations on marketing, mindset, and building a profitable online business.",
+        "heroSub": "Exclusive episodes on strategy, intelligence, and the Centurion network — available in the app.",
         "listenOn": "LISTEN ON",
         "latestEpisode": "Latest episode",
         "allEpisodes": "All episodes →",

@@ -103,7 +103,7 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
           <div className="vh-strip-dot" />
           <span className="mono">EST. 2014</span>
           <div className="vh-strip-dot" />
-          <span className="mono">DIGITAL EDUCATION</span>
+          <span className="mono">CENTURION PLATFORM</span>
         </div>
         <div className="vh-strip-right">
           <span className="mono">001 / 2026</span>
@@ -117,11 +117,11 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
         <div className="vh-col-headline">
           <div className="vh-headline-wrap">
             {[
-              { weight: 'bold',   text: 'BUILD' },
-              { weight: 'thin',   text: 'SKILLS' },
-              { weight: 'italic', text: 'THAT' },
-              { weight: 'bold',   text: 'GENERATE' },
-              { weight: 'bold',   text: 'INCOME.' },
+              { weight: 'bold',   text: 'COURSES.' },
+              { weight: 'thin',   text: 'PODCASTS.' },
+              { weight: 'italic', text: 'INTELLIGENCE.' },
+              { weight: 'bold',   text: 'ONE' },
+              { weight: 'bold',   text: 'APP.' },
             ].map((line, i) => (
               <div
                 key={i}
@@ -152,9 +152,9 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
 
             {/* Floating chips */}
             <div className="vh-chip vh-chip-tl">
-              <span className="cat-num">LEARN</span>
-              <span className="cat-num">EXECUTE</span>
-              <span className="cat-num">PROFIT</span>
+              <span className="cat-num">COURSES</span>
+              <span className="cat-num">PODCASTS</span>
+              <span className="cat-num">AI NETWORK</span>
             </div>
             <div className="vh-chip vh-chip-br">
               <div className="vh-chip-stat">
@@ -177,10 +177,10 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
         <div className="vh-bottom-left">
           <p className="vh-desc">{t('sub')}</p>
           <div className="vh-cta">
-            <Link href="/courses" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
+            <Link href="/download" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
               {t('ctaPrimary')}
             </Link>
-            <Link href="/pricing" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
+            <Link href="/courses" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
               {t('ctaSecondary')}
             </Link>
           </div>
