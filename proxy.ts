@@ -48,10 +48,46 @@ function isProtected(pathname: string) {
   return PROTECTED.some(p => pathname === p || pathname.startsWith(p + '/'))
 }
 
+const VC_COOKIE   = '_vc'
+const CONV_COOKIE = '_conv'
+const VC_MAX_AGE  = 34_128_000
+
+function vcCookieHeader(value: number): string {
+  return [`${VC_COOKIE}=${value}`, `Max-Age=${VC_MAX_AGE}`, 'Path=/', 'SameSite=Lax', 'Secure'].join('; ')
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const ip      = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '0.0.0.0'
   const country = request.headers.get('x-vercel-ip-country') ?? ''
+
+  // 0. Landing A/B rotation — home route only
+  let pendingVcCookie: string | null = null
+  if (pathname === '/') {
+    const vcRaw  = request.cookies.get(VC_COOKIE)?.value
+    const conv   = request.cookies.get(CONV_COOKIE)?.value
+    const cur    = vcRaw ? parseInt(vcRaw, 10) : 0
+    const next   = isNaN(cur) ? 1 : cur + 1
+    pendingVcCookie = vcCookieHeader(next)
+
+    let rewriteTo: string | null = null
+    if (conv !== '1') {
+      const utm = request.nextUrl.searchParams.get('utm_source')?.toLowerCase() ?? ''
+      if      (utm === 'google')    rewriteTo = '/l/b'
+      else if (utm === 'linkedin')  rewriteTo = '/l/c'
+      else if (next === 2)          rewriteTo = '/l/b'
+      else if (next === 3)          rewriteTo = '/l/c'
+      else if (next >= 4)           rewriteTo = '/l/d'
+    }
+
+    if (rewriteTo) {
+      const url = request.nextUrl.clone()
+      url.pathname = rewriteTo
+      const res = NextResponse.rewrite(url)
+      res.headers.append('Set-Cookie', pendingVcCookie)
+      return res
+    }
+  }
 
   // 1. Honeypot trap
   if (pathname.startsWith('/trap')) {
@@ -122,11 +158,8 @@ export async function proxy(request: NextRequest) {
     res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
-  // Capturer le code affilié depuis ?aff= et le stocker 30 jours
-  const affCode = request.nextUrl.searchParams.get('aff')?.toUpperCase()
-  if (affCode && /^AFF-[A-Z0-9]{4,10}$/.test(affCode)) {
-    res.cookies.set('mv_aff', affCode, { path: '/', maxAge: 2592000, sameSite: 'lax', httpOnly: false })
-  }
+  // Append visit-count cookie for home pass-through
+  if (pendingVcCookie) res.headers.append('Set-Cookie', pendingVcCookie)
 
   return res
 }
