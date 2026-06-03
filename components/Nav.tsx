@@ -3,21 +3,18 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
 import { locales, localeNames } from '@/i18n/config'
 import { currencies, type CurrencyCode } from '@/lib/currency'
 import { useCurrency } from './CurrencyProvider'
-import { createClient } from '@/lib/supabase/client'
 
 export default function Nav() {
   const t = useTranslations('nav')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<'lang' | 'curr' | null>(null)
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
   const pathname = usePathname()
-  const router = useRouter()
   const currentLocale = useLocale()
   const { currency, setCurrency, symbol } = useCurrency()
 
@@ -26,18 +23,6 @@ export default function Nav() {
     setOpenDropdown(null)
     window.location.reload()
   }
-
-  useEffect(() => {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return
-    const supabase = createClient()
-    supabase.auth.getSession().then(({ data }) => {
-      setIsLoggedIn(!!data.session)
-    })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsLoggedIn(!!session)
-    })
-    return () => subscription.unsubscribe()
-  }, [])
 
   const langOpen = openDropdown === 'lang'
   const currOpen = openDropdown === 'curr'
@@ -154,23 +139,9 @@ export default function Nav() {
             )}
           </div>
 
-          <Link href={'/contact'} className="v-nav-contact">
-            <span className="mono" style={{ fontSize: '10px' }}>CONTACT</span>
+          <Link href={'/download'} className="v-nav-cta">
+            Download App
           </Link>
-          {isLoggedIn ? (
-            <Link href="/dashboard" className="v-nav-cta v-nav-cta--auth">
-              {t('myDashboard')}
-            </Link>
-          ) : (
-            <>
-              <Link href={'/login'} className="v-nav-signin">
-                {t('signIn')}
-              </Link>
-              <Link href={'/download'} className="v-nav-cta">
-                Download App
-              </Link>
-            </>
-          )}
           <button
             className={`v-burger${menuOpen ? ' open' : ''}`}
             onClick={() => setMenuOpen(m => !m)}
@@ -191,23 +162,11 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
-            <Link href={'/contact'} className="v-mm-link">Contact</Link>
           </div>
           <div className="v-mm-footer">
-            {isLoggedIn ? (
-              <Link href="/dashboard" className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
-                {t('myDashboard')}
-              </Link>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
-                <Link href={'/login'} className="btn-outline" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
-                  {t('signIn')}
-                </Link>
-                <Link href={'/download'} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
-                  {t('getStarted')}
-                </Link>
-              </div>
-            )}
+            <Link href={'/download'} className="btn-gold" style={{ justifyContent: 'center', width: '100%', fontSize: '14px' }}>
+              Download App
+            </Link>
           </div>
         </div>
       </div>

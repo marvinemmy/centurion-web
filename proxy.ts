@@ -3,7 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { locales, defaultLocale } from './i18n/config'
 import { getDefaultCurrency } from './lib/currency'
 
-const PROTECTED = ['/dashboard', '/admin']
+const PROTECTED = ['/admin']
 
 const BOT_PATTERNS = /bot|crawler|spider|scrapy|curl|wget|python-requests|python\/|axios|go-http|java\/|ruby|perl|php|httpclient|okhttp|libwww|lwp-|zgrab|masscan|nmap|nuclei|sqlmap|nikto|dirbuster|gobuster|wfuzz/i
 
@@ -129,12 +129,7 @@ export async function proxy(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
 
     if (isProtected(pathname) && !user) {
-      const loginUrl = new URL('/login', request.url)
-      loginUrl.searchParams.set('redirect', pathname)
-      return NextResponse.redirect(loginUrl)
-    }
-    if (user && (pathname === '/login')) {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
+      return NextResponse.redirect(new URL('/download', request.url))
     }
   }
 
