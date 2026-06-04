@@ -73,11 +73,15 @@ export async function proxy(request: NextRequest) {
     let rewriteTo: string | null = null
     if (conv !== '1') {
       const utm = request.nextUrl.searchParams.get('utm_source')?.toLowerCase() ?? ''
-      if      (utm === 'google')    rewriteTo = '/l/b'
+      if (utm === 'google')         rewriteTo = '/l/b'
       else if (utm === 'linkedin')  rewriteTo = '/l/c'
-      else if (next === 2)          rewriteTo = '/l/b'
-      else if (next === 3)          rewriteTo = '/l/c'
-      else if (next >= 4)           rewriteTo = '/l/d'
+      else {
+        // Cycle: 1→A, 2→B, 3→C, 4→D, 5→A, 6→B ...
+        const cycle = ((next - 1) % 4) + 1
+        if      (cycle === 2) rewriteTo = '/l/b'
+        else if (cycle === 3) rewriteTo = '/l/c'
+        else if (cycle === 4) rewriteTo = '/l/d'
+      }
     }
 
     if (rewriteTo) {
