@@ -4,34 +4,12 @@ import Link from 'next/link'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Download Marcus Vance — Windows, macOS, iOS, Android',
+  title: 'Download Marcus Vance — iOS & Android',
   description:
-    'One app. All courses. All podcasts. AI-powered coaching. Available on Windows, macOS, iOS, and Android. Download free and start today.',
+    'One app. All courses. All podcasts. AI-powered coaching. Available on iOS and Android. Download free and start today.',
 }
 
 const PLATFORMS = [
-  {
-    name: 'Windows',
-    label: 'EXE Installer',
-    href: '/marcus-vance-setup.exe',
-    buttonText: 'Download for Windows',
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
-      </svg>
-    ),
-  },
-  {
-    name: 'macOS',
-    label: 'DMG Installer',
-    href: '/marcus-vance.dmg',
-    buttonText: 'Download for macOS',
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 2c4.418 0 8 3.582 8 8s-3.582 8-8 8-8-3.582-8-8 3.582-8 8-8zm-.5 2v1.5h1V6h-1zm0 3v7h1V11h-1zm-3 2.5v1h7v-1H8.5z" />
-      </svg>
-    ),
-  },
   {
     name: 'iOS',
     label: 'App Store',
@@ -181,8 +159,10 @@ export default function DownloadPage() {
         }
         .dl-platform-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 20px;
+          max-width: 640px;
+          margin: 0 auto;
         }
         .dl-card {
           display: flex;
@@ -328,7 +308,6 @@ export default function DownloadPage() {
 
         /* ── RESPONSIVE ─── */
         @media (max-width: 1000px) {
-          .dl-platform-grid { grid-template-columns: repeat(2, 1fr); }
           .dl-features-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
