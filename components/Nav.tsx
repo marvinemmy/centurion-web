@@ -38,6 +38,7 @@ export default function Nav() {
   const links = [
     { href: '/about',     label: t('about') },
     { href: '/blog',      label: t('blog') },
+    { href: '/l/marcus',  label: 'MARCUS AI' },
     { href: '/intelligence', label: 'ELISE' },
     { href: '/download',  label: 'Download' },
   ]

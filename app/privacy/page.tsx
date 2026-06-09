@@ -48,7 +48,7 @@ export default function PrivacyPage() {
               <li><strong>OAuth contact access</strong>: If you connect Google or Microsoft contacts to import potential invitees, we request read-only access for the duration of the import only. We do not store OAuth tokens beyond the session, and we do not retain the full contact list — only the addresses you individually select to invite.</li>
               <li><strong>Referral click tracking</strong>: When someone follows your referral link, we record the visit with a hashed IP address and set a 90-day tracking cookie solely to attribute a subsequent purchase to your referral code. No personal data is shared with you about who clicked your link.</li>
             </ul>
-            <p>The legal basis for this processing is our legitimate interest in operating the affiliate programme (Article 6(1)(f) GDPR) and, for recipients in the EU/EEA, your (the inviting user's) representation that you have a pre-existing personal relationship with the recipient.</p>
+            <p>The legal basis for this processing is our legitimate interest in operating the affiliate programme. For recipients in the EU/EEA, your (the inviting user's) representation that you have a pre-existing personal relationship with the recipient is required.</p>
 
             <h2>8. Third-Party Services</h2>
             <p>We share data with trusted third party processors including payment gateways (Stripe), affiliate payout services (Wise), email delivery services (Resend), and analytics providers. These third party service providers are contractually bound to protect your data and may not use it for any other purpose.</p>

@@ -1,16 +1,6 @@
-import { createClient } from '@supabase/supabase-js'
 import { unstable_cache } from 'next/cache'
 
-// All columns are used when rendering the player — no overfetch here
-const PODCAST_COLS = 'id,slug,series_title,episode_number,episode_title,description,duration_sec,audio_url,artwork_url,category,published_at'
-
-function getClient() {
-  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim()
-  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim()
-  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim()
-  const key = serviceKey || anonKey
-  return createClient(url, key, { auth: { persistSession: false } })
-}
+const CDN_URL = 'https://cdn.jsdelivr.net/gh/marvinemmy/mv-podcast-audio@main/podcasts.json'
 
 export interface Podcast {
   id: string
@@ -35,18 +25,16 @@ export interface PodcastSeries {
   episodes: Podcast[]
 }
 
+async function fetchAllEpisodes(): Promise<Podcast[]> {
+  const res = await fetch(CDN_URL, { next: { revalidate: 3600 } })
+  if (!res.ok) return []
+  return res.json()
+}
+
 async function _getAllPodcastSeries(): Promise<PodcastSeries[]> {
-  const supabase = getClient()
-  const { data, error } = await supabase
-    .from('podcasts')
-    .select(PODCAST_COLS)
-    .order('series_title', { ascending: true })
-    .order('episode_number', { ascending: true })
-
-  if (error || !data) return []
-
+  const data = await fetchAllEpisodes()
   const map = new Map<string, PodcastSeries>()
-  for (const ep of data as Podcast[]) {
+  for (const ep of data) {
     if (!map.has(ep.series_title)) {
       const slugPrefix = ep.slug.replace(/-ep\d+$/, '')
       map.set(ep.series_title, {
@@ -62,44 +50,33 @@ async function _getAllPodcastSeries(): Promise<PodcastSeries[]> {
     series.episodes.push(ep)
     series.episode_count++
   }
-
   return Array.from(map.values())
 }
 
 export const getAllPodcastSeries = unstable_cache(
   _getAllPodcastSeries,
   ['podcast-series-all'],
-  { revalidate: 1800, tags: ['podcasts'] }
+  { revalidate: 3600, tags: ['podcasts'] }
 )
 
 export const getPodcastEpisode = unstable_cache(
   async (slug: string): Promise<Podcast | null> => {
-    const supabase = getClient()
-    const { data, error } = await supabase
-      .from('podcasts')
-      .select(PODCAST_COLS)
-      .eq('slug', slug)
-      .single()
-    if (error || !data) return null
-    return data as Podcast
+    const data = await fetchAllEpisodes()
+    return data.find(ep => ep.slug === slug) ?? null
   },
   ['podcast-episode'],
-  { revalidate: 1800, tags: ['podcasts'] }
+  { revalidate: 3600, tags: ['podcasts'] }
 )
 
 export const getSeriesEpisodes = unstable_cache(
   async (seriesTitle: string): Promise<Podcast[]> => {
-    const supabase = getClient()
-    const { data, error } = await supabase
-      .from('podcasts')
-      .select(PODCAST_COLS)
-      .eq('series_title', seriesTitle)
-      .order('episode_number', { ascending: true })
-    if (error || !data) return []
-    return data as Podcast[]
+    const data = await fetchAllEpisodes()
+    return data
+      .filter(ep => ep.series_title === seriesTitle)
+      .sort((a, b) => a.episode_number - b.episode_number)
   },
   ['podcast-series-episodes'],
-  { revalidate: 1800, tags: ['podcasts'] }
+  { revalidate: 3600, tags: ['podcasts'] }
 )
 
 export function formatDuration(sec: number | null): string {
