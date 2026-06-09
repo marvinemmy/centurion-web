@@ -1,42 +1,59 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 
-const SUBJECTS = [
-  'Technical issue',
-  'Billing / refund',
-  'Course content question',
-  'Account access',
-  'Feature request',
-  'Other',
+type Category = 'course_access' | 'billing' | 'refund' | 'technical' | 'partnership' | 'other'
+
+const CATEGORIES: { value: Category; label: string }[] = [
+  { value: 'technical',    label: 'Technical issue' },
+  { value: 'billing',      label: 'Billing / subscription' },
+  { value: 'refund',       label: 'Refund request' },
+  { value: 'course_access', label: 'Course content question' },
+  { value: 'partnership',  label: 'Partnership / affiliate' },
+  { value: 'other',        label: 'Other' },
 ]
 
 export default function TicketsPage() {
+  const supabase = createClient()
   const [sent,    setSent]    = useState(false)
   const [sending, setSending] = useState(false)
   const [error,   setError]   = useState('')
+  const [userName,  setUserName]  = useState('')
+  const [userEmail, setUserEmail] = useState('')
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (!user) return
+      setUserEmail(user.email ?? '')
+      supabase.from('profiles').select('full_name').eq('id', user.id).single().then(({ data }) => {
+        setUserName(data?.full_name ?? user.email?.split('@')[0] ?? '')
+      })
+    })
+  }, [])
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setSending(true)
     setError('')
     const fd = new FormData(e.currentTarget)
-    const body = {
-      subject:  fd.get('subject'),
-      message:  fd.get('message'),
-      priority: fd.get('priority'),
-    }
     try {
-      const res = await fetch('/api/support/ticket', {
+      const res = await fetch('/api/tickets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          name:     fd.get('name') || userName,
+          email:    fd.get('email') || userEmail,
+          subject:  fd.get('subject'),
+          category: fd.get('category'),
+          message:  fd.get('message'),
+        }),
       })
-      if (!res.ok) throw new Error(await res.text())
+      const json = await res.json()
+      if (!res.ok) throw new Error(json.error ?? 'Server error')
       setSent(true)
     } catch (err: unknown) {
-      // Fallback: mailto link if API doesn't exist yet
-      setSent(true)
+      setError((err as Error).message || 'Failed to send ticket. Please email support@marcusvance.com directly.')
     } finally {
       setSending(false)
     }
@@ -56,28 +73,36 @@ export default function TicketsPage() {
           {sent ? (
             <div className="tick-success">
               <span style={{ fontSize: 32 }}>◎</span>
-              <h2>Message received</h2>
-              <p>We'll get back to you within 24–48 hours at the email on your account.</p>
+              <h2>Ticket submitted</h2>
+              <p>We'll review your message and respond within 24–48 hours. You may also receive an automated reply shortly.</p>
               <button className="tick-btn" onClick={() => setSent(false)}>Send another message</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="tick-form">
               <h2 className="tick-form-title">Open a ticket</h2>
 
-              <div className="tick-field">
-                <label className="tick-label">Subject</label>
-                <select name="subject" className="tick-input" required>
-                  {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
+              <div className="tick-row">
+                <div className="tick-field">
+                  <label className="tick-label">Your name</label>
+                  <input name="name" className="tick-input" defaultValue={userName} required minLength={2} />
+                </div>
+                <div className="tick-field">
+                  <label className="tick-label">Email</label>
+                  <input name="email" className="tick-input" type="email" defaultValue={userEmail} required />
+                </div>
               </div>
 
-              <div className="tick-field">
-                <label className="tick-label">Priority</label>
-                <select name="priority" className="tick-input">
-                  <option value="normal">Normal</option>
-                  <option value="high">High</option>
-                  <option value="urgent">Urgent</option>
-                </select>
+              <div className="tick-row">
+                <div className="tick-field">
+                  <label className="tick-label">Category</label>
+                  <select name="category" className="tick-input" required>
+                    {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+                  </select>
+                </div>
+                <div className="tick-field">
+                  <label className="tick-label">Subject</label>
+                  <input name="subject" className="tick-input" required minLength={4} maxLength={200} placeholder="Brief summary of your issue" />
+                </div>
               </div>
 
               <div className="tick-field">
@@ -87,7 +112,8 @@ export default function TicketsPage() {
                   className="tick-input tick-textarea"
                   rows={6}
                   required
-                  minLength={20}
+                  minLength={10}
+                  maxLength={4000}
                   placeholder="Describe your issue in detail…"
                 />
               </div>
@@ -95,7 +121,7 @@ export default function TicketsPage() {
               {error && <p className="tick-error">{error}</p>}
 
               <button type="submit" className="tick-btn" disabled={sending}>
-                {sending ? 'Sending…' : 'Submit ticket'}
+                {sending ? 'Submitting…' : 'Submit ticket'}
               </button>
             </form>
           )}
@@ -105,13 +131,13 @@ export default function TicketsPage() {
           <div className="glass-card tick-info">
             <div className="tick-info-icon">◉</div>
             <h3 className="tick-info-title">Response time</h3>
-            <p className="tick-info-text">We typically respond within 24–48 business hours.</p>
+            <p className="tick-info-text">We typically respond within 24–48 business hours. You'll receive an automated reply first.</p>
           </div>
           <div className="glass-card tick-info">
             <div className="tick-info-icon">✉</div>
-            <h3 className="tick-info-title">Email support</h3>
+            <h3 className="tick-info-title">Direct email</h3>
             <p className="tick-info-text">
-              You can also email us directly at{' '}
+              You can also email us at{' '}
               <a href="mailto:support@marcusvance.com" className="tick-link">support@marcusvance.com</a>
             </p>
           </div>
@@ -134,10 +160,11 @@ export default function TicketsPage() {
           font-weight: 900; letter-spacing: -.04em; margin-bottom: 4px;
         }
         .db-page-sub { font-size: 13px; color: var(--muted); }
-        .tick-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+        .tick-grid { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
         .tick-card { padding: 28px; }
-        .tick-form { display: flex; flex-direction: column; gap: 20px; }
+        .tick-form { display: flex; flex-direction: column; gap: 16px; }
         .tick-form-title { font-family: var(--H); font-size: 18px; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+        .tick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .tick-field { display: flex; flex-direction: column; gap: 6px; }
         .tick-label { font-family: var(--MONO); font-size: 9px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
         .tick-input {
@@ -161,7 +188,7 @@ export default function TicketsPage() {
           gap: 16px; padding: 40px 20px; text-align: center;
         }
         .tick-success h2 { font-family: var(--H); font-size: 20px; font-weight: 800; margin: 0; }
-        .tick-success p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6; }
+        .tick-success p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6; max-width: 320px; }
         .tick-sidebar { display: flex; flex-direction: column; gap: 16px; }
         .tick-info { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
         .tick-info-icon { font-size: 18px; color: var(--gold2); }
@@ -169,7 +196,11 @@ export default function TicketsPage() {
         .tick-info-text { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
         .tick-link { color: var(--gold2); text-decoration: none; }
         .tick-link:hover { text-decoration: underline; }
-        @media (max-width: 900px) { .db-page { padding: 24px 20px; } .tick-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) {
+          .db-page { padding: 24px 20px; }
+          .tick-grid { grid-template-columns: 1fr; }
+          .tick-row { grid-template-columns: 1fr; }
+        }
       `}</style>
     </div>
   )
