@@ -51,9 +51,19 @@ export default function PrivacyPage() {
             <p>The legal basis for this processing is our legitimate interest in operating the affiliate programme (Article 6(1)(f) GDPR) and, for recipients in the EU/EEA, your (the inviting user's) representation that you have a pre-existing personal relationship with the recipient.</p>
 
             <h2>8. Third-Party Services</h2>
-            <p>We use third-party processors including payment gateways (Stripe), affiliate payout services (Wise), email delivery services (Resend), and analytics providers. These parties are contractually bound to protect your data.</p>
+            <p>We share data with trusted third party processors including payment gateways (Stripe), affiliate payout services (Wise), email delivery services (Resend), and analytics providers. These third party service providers are contractually bound to protect your data and may not use it for any other purpose.</p>
 
-            <h2>9. Contact</h2>
+            <h2>9. California Privacy Rights (CCPA)</h2>
+            <p>If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA):</p>
+            <ul>
+              <li><strong>Right to Know:</strong> You may request information about the categories and specific pieces of personal data we have collected about you, the sources, our business purposes for collecting it, and the categories of third parties with whom we share it.</li>
+              <li><strong>Right to Delete:</strong> You may request deletion of your personal data, subject to certain exceptions.</li>
+              <li><strong>Right to Opt-Out:</strong> We do not sell your personal data to third parties. You may still submit an opt-out request via our <Link href="/contact">contact page</Link>.</li>
+              <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising your CCPA rights.</li>
+            </ul>
+            <p>To exercise your California privacy rights, contact us via the <Link href="/contact">contact page</Link>. We will respond within 45 days as required by California law.</p>
+
+            <h2>10. Contact</h2>
             <p>For any privacy questions, <Link href="/contact">contact our team</Link> and we will respond within 30 days.</p>
           </div>
         </div>

@@ -115,7 +115,7 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
 
         {/* ── LEFT: Headline column ────────────────── */}
         <div className="vh-col-headline">
-          <div className="vh-headline-wrap">
+          <h1 className="vh-headline-wrap">
             {[
               { weight: 'bold',   text: 'COURSES.' },
               { weight: 'thin',   text: 'PODCASTS.' },
@@ -134,7 +134,7 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
                 </span>
               </div>
             ))}
-          </div>
+          </h1>
         </div>
 
         {/* ── RIGHT: Image + meta column ──────────── */}
