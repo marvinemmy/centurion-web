@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { href: '/dashboard',              label: 'Overview',   icon: '◈' },
   { href: '/dashboard/courses',      label: 'Courses',    icon: '▦' },
   { href: '/dashboard/podcasts',     label: 'Podcasts',   icon: '◉' },
-  { href: '/affiliate/dashboard',    label: 'Affiliate',  icon: '◇' },
+  { href: '/dashboard/affiliate',     label: 'Affiliate',  icon: '◇' },
   { href: '/dashboard/billing',      label: 'Billing',    icon: '◐' },
   { href: '/dashboard/tickets',      label: 'Support',    icon: '◎' },
   { href: '/dashboard/settings',     label: 'Settings',   icon: '⊙' },
