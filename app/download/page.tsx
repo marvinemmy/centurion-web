@@ -59,7 +59,7 @@ export default function DownloadPage() {
               <div className="dl-card-desc">
                 Download the APK file directly to your Android device. No Play Store required.
               </div>
-              <a href="/marcus-vance.apk" className="dl-btn btn-gold" download>
+              <a href="https://lnsgroup.dev/download/marcus-vance-latest.apk" className="dl-btn btn-gold" download>
                 Download APK ↓
               </a>
               <div className="dl-nocc-badge">
