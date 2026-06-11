@@ -6,7 +6,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Infrastructure You Own. Intelligence You Control. — Marcus Vance',
   description:
-    'Centurion runs 18 autonomous agents on your behalf. P2P distributed. No central dependency. Download the node and own your AI infrastructure.',
+    'AI-powered P2P distributed platform. 1,400+ courses, exclusive podcasts, personal AI advisor. Download the Android APK and own your intelligence network.',
   robots: { index: true, follow: true },
 }
 
@@ -26,10 +26,10 @@ const LIVE_FEED = [
 ]
 
 const TECH_STATS = [
-  { value: '18', label: 'Autonomous agents', sub: 'always active' },
+  { value: '1,400+', label: 'Courses available', sub: 'across all disciplines' },
   { value: 'P2P', label: 'Distributed network', sub: 'no central point of failure' },
-  { value: '24/7', label: 'Continuous operation', sub: 'zero downtime' },
-  { value: '0', label: 'Human dependencies', sub: 'in daily operations' },
+  { value: '24/7', label: 'AI advisor active', sub: 'always online' },
+  { value: '0', label: 'Credit card required', sub: 'free to download' },
 ]
 
 const PILLARS = [
@@ -44,8 +44,8 @@ const PILLARS = [
     id: 'SYS/02',
     title: 'Autonomous intelligence.',
     body:
-      '18 agents coordinate continuously — analytics, growth, security, content, DevOps. They share context, self-correct, and improve without human intervention.',
-    tags: ['18 AGENTS', 'AUTONOMOUS', 'SELF-HEALING'],
+      'AI advisor and P2P network coordinate continuously — analytics, growth, content, DevOps. The system shares context, self-corrects, and improves over time.',
+    tags: ['AI ADVISOR', 'AUTONOMOUS', 'SELF-HEALING'],
   },
   {
     id: 'SYS/03',
@@ -67,7 +67,7 @@ export default function LandingCPage() {
             <div className="lc-status-bar">
               <span className="lc-status-dot" />
               <span className="cat-num" style={{ color: 'var(--gold2)' }}>SYSTEM STATUS — OPERATIONAL</span>
-              <span className="cat-num" style={{ opacity: .45, marginLeft: 'auto' }}>18/18 AGENTS ACTIVE</span>
+              <span className="cat-num" style={{ opacity: .45, marginLeft: 'auto' }}>AI ADVISOR ACTIVE</span>
             </div>
 
             <h1 className="lc-h1">
@@ -77,7 +77,7 @@ export default function LandingCPage() {
             </h1>
 
             <p className="lc-sub">
-              Centurion runs 18 autonomous agents on your behalf. P2P distributed.
+              AI-powered P2P platform. 1,400+ courses, exclusive podcasts, personal AI advisor.
               No central dependency. Download the node.
             </p>
 
@@ -86,7 +86,7 @@ export default function LandingCPage() {
             </div>
 
             <div className="lc-tech-note">
-              <span className="cat-num" style={{ color: 'var(--gold2)' }}>$ ./centurion --install --platform=all</span>
+              <span className="cat-num" style={{ color: 'var(--gold2)' }}>$ ./centurion --install --platform=android · No credit card required</span>
             </div>
           </div>
 
@@ -156,7 +156,7 @@ export default function LandingCPage() {
         <div className="lc-agents-header container">
           <span className="cat-num">ACTIVE AGENT ROSTER — CENTURION NETWORK</span>
           <div className="lc-rule" />
-          <span className="cat-num" style={{ opacity: .5, whiteSpace: 'nowrap' }}>18 NODES</span>
+          <span className="cat-num" style={{ opacity: .5, whiteSpace: 'nowrap' }}>AI NODES</span>
         </div>
         <div className="lc-agent-grid">
           {[
@@ -193,7 +193,7 @@ export default function LandingCPage() {
             </p>
             <DownloadButtons size="lg" />
             <p className="cat-num" style={{ marginTop: 20, opacity: .35 }}>
-              All platforms · Offline-capable · Autonomous by default
+              Android APK · Offline-capable · No credit card required
             </p>
           </div>
         </div>

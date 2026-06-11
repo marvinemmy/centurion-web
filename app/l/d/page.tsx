@@ -6,17 +6,17 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Your Competitors Aren\'t Waiting. — Marcus Vance',
   description:
-    '12,400+ operators already running the system. Average 3.4× output increase in 90 days. Download the Marcus Vance app and close the gap.',
+    '1,400+ courses, exclusive podcasts, built-in AI advisor. P2P distributed platform. Download the Android APK free — no credit card required.',
   robots: { index: true, follow: true },
 }
 
 const STATS = [
-  { value: '12,400+', label: 'Active operators', detail: 'running the system today' },
-  { value: '3.4×',   label: 'Output increase', detail: 'average in 90 days' },
-  { value: '90',     label: 'Days to results', detail: 'median time to measurable ROI' },
-  { value: '1,000+', label: 'Course hours', detail: 'across 5 disciplines' },
-  { value: '18',     label: 'AI agents', detail: 'operating on your behalf' },
-  { value: '47+',    label: 'Countries', detail: 'operators worldwide' },
+  { value: '1,400+', label: 'Courses', detail: 'across all disciplines' },
+  { value: 'AI',     label: 'Advisor built-in', detail: 'answers any question' },
+  { value: '90',     label: 'Days to results', detail: 'consistent execution' },
+  { value: 'P2P',    label: 'Distributed network', detail: 'you own your node' },
+  { value: '0',      label: 'Credit card required', detail: 'free to download' },
+  { value: '100%',   label: 'Offline-capable', detail: 'learn anywhere' },
 ]
 
 const ADVANTAGES = [
@@ -30,9 +30,9 @@ const ADVANTAGES = [
   {
     num: '02',
     title: 'Grow faster.',
-    body: 'Proven frameworks from 12,400+ operators who have already done it. No experimentation tax. No years of trial and error. The path is documented — download and follow it.',
+    body: 'Proven frameworks built into every course. No experimentation tax. No years of trial and error. The path is documented — download and follow it.',
     kpi: '90',
-    kpiLabel: 'days to ROI',
+    kpiLabel: 'days to execute',
   },
   {
     num: '03',
@@ -43,12 +43,7 @@ const ADVANTAGES = [
   },
 ]
 
-const OPERATORS = [
-  { init: 'JM', name: 'Jordan M.', role: 'Entrepreneur', result: '+$11k/mo in 3 months' },
-  { init: 'SA', name: 'Sarah A.',  role: 'Wellness coach', result: '×90 audience in 6 weeks' },
-  { init: 'KT', name: 'Kevin T.',  role: 'E-commerce', result: '4× ROI in under 2 weeks' },
-  { init: 'MP', name: 'Marie P.',  role: 'Consultant', result: '×3 revenue in 4 months' },
-]
+const OPERATORS: { init: string; name: string; role: string; result: string }[] = []
 
 export default function LandingDPage() {
   return (
@@ -61,7 +56,7 @@ export default function LandingDPage() {
             <div className="ld-hero-text">
               <div className="ld-ticker">
                 <span className="ld-ticker-dot" />
-                <span className="cat-num">LIVE — 12,400+ OPERATORS RUNNING THE SYSTEM</span>
+                <span className="cat-num">LIVE — 1,400+ COURSES · AI ADVISOR ACTIVE</span>
               </div>
 
               <h1 className="ld-h1">
@@ -71,15 +66,15 @@ export default function LandingDPage() {
               </h1>
 
               <p className="ld-sub">
-                12,400+ operators already running the system. Average user reports
-                3.4× output increase in 90 days. The gap widens daily.
-                Courses, podcasts, AI agents — all in your pocket.
+                1,400+ premium courses, exclusive podcasts, and a built-in AI advisor —
+                all in your pocket. The gap between you and the competition
+                widens every day you wait.
               </p>
 
               <div className="ld-cta-area">
                 <DownloadButtons size="lg" />
                 <p className="cat-num" style={{ marginTop: 16, opacity: .45 }}>
-                  Free download · All platforms · No setup required
+                  Free download · Android APK · No credit card required
                 </p>
               </div>
             </div>
@@ -110,7 +105,7 @@ export default function LandingDPage() {
               </div>
               <div className="ld-dash-footer">
                 <span className="cat-num" style={{ opacity: .4, fontSize: 9 }}>Last updated: 2026-06-03 · 22:47 UTC</span>
-                <span className="cat-num" style={{ color: 'var(--gold2)', fontSize: 9 }}>47 COUNTRIES ACTIVE</span>
+                <span className="cat-num" style={{ color: 'var(--gold2)', fontSize: 9 }}>NO CREDIT CARD REQUIRED</span>
               </div>
             </div>
           </div>
@@ -159,21 +154,26 @@ export default function LandingDPage() {
           <div className="ld-proof-header">
             <div>
               <span className="cat-num" style={{ display: 'block', marginBottom: 8 }}>
-                OPERATOR RESULTS — VERIFIED
+                WHAT YOU GET — INCLUDED IN THE FREE DOWNLOAD
               </span>
               <h2 className="ld-proof-h2">
-                Real operators.<br />
-                <span className="grad-text">Real numbers.</span>
+                1,400+ courses.<br />
+                <span className="grad-text">All included.</span>
               </h2>
             </div>
             <div className="ld-proof-count">
-              <div className="ld-proof-count-n grad-text">12,400+</div>
-              <div className="cat-num" style={{ opacity: .6 }}>operators worldwide</div>
+              <div className="ld-proof-count-n grad-text">1,400+</div>
+              <div className="cat-num" style={{ opacity: .6 }}>premium courses</div>
             </div>
           </div>
 
           <div className="ld-operator-grid">
-            {OPERATORS.map((op, i) => (
+            {[
+              { init: '01', name: 'Marketing & Funnels', role: 'Strategy', result: 'Full library included' },
+              { init: '02', name: 'Business Systems', role: 'Operations', result: 'End-to-end frameworks' },
+              { init: '03', name: 'Mindset & Leadership', role: 'Personal development', result: 'Proven methodology' },
+              { init: '04', name: 'AI & Technology', role: 'Modern tools', result: 'Built-in AI advisor' },
+            ].map((op, i) => (
               <div key={i} className="ld-operator glass-card">
                 <div className="ld-op-avatar">{op.init}</div>
                 <div className="ld-op-info">

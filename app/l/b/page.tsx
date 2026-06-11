@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 const METRICS = [
   { value: '< 60s', label: 'Time to first lesson' },
-  { value: '1,000+', label: 'Courses available instantly' },
-  { value: '18', label: 'AI agents working for you' },
+  { value: '1,400+', label: 'Courses available instantly' },
+  { value: 'AI', label: 'Advisor built-in' },
   { value: '90', label: 'Days to measurable results' },
 ]
 
@@ -34,7 +34,7 @@ const VALUE_BLOCKS = [
     num: '03',
     title: 'Real results.',
     body:
-      '12,400+ active nodes. Average 3.4× output increase in 90 days. Courses, podcasts, and AI agents — all in one download.',
+      'Courses, podcasts, and AI advisor — all in one download. Apply the frameworks, track your progress, and build compounding results.',
   },
 ]
 
@@ -64,7 +64,7 @@ export default function LandingBPage() {
             <DownloadButtons size="lg" />
           </div>
 
-          <p className="lb-note cat-num">Free download · All platforms · Offline-ready</p>
+          <p className="lb-note cat-num">Free download · Android APK · Offline-ready · No credit card required</p>
         </div>
 
         {/* Kinetic background lines */}
@@ -103,9 +103,9 @@ export default function LandingBPage() {
             </div>
             <div className="lb-framework-right">
               {[
-                { step: 'STEP/01', action: 'Download.', detail: 'One tap. Available on all four platforms instantly.' },
-                { step: 'STEP/02', action: 'Access everything.', detail: '1,000+ courses, exclusive podcasts, AI tools, P2P network — no paywalls.' },
-                { step: 'STEP/03', action: 'Execute.', detail: 'Apply the frameworks. Run the courses. Your 18 Centurion agents handle the rest.' },
+                { step: 'STEP/01', action: 'Download.', detail: 'One tap. Android APK — direct install, no Play Store required.' },
+                { step: 'STEP/02', action: 'Access everything.', detail: '1,400+ courses, exclusive podcasts, AI advisor, P2P network — no paywalls.' },
+                { step: 'STEP/03', action: 'Execute.', detail: 'Apply the frameworks. Run the courses. Your AI advisor handles the rest.' },
                 { step: 'STEP/04', action: 'Scale.', detail: 'The system compounds. Results accelerate over time.' },
               ].map((s, i) => (
                 <div key={i} className="lb-step">
@@ -165,7 +165,7 @@ export default function LandingBPage() {
           <div className="lb-final-inner">
             <div className="lb-final-text">
               <span className="cat-num" style={{ display: 'block', marginBottom: 16 }}>
-                DOWNLOAD NOW — FREE ON ALL PLATFORMS
+                DOWNLOAD NOW — FREE · ANDROID APK
               </span>
               <h2 className="lb-final-h2">
                 Move faster.<br />
@@ -179,7 +179,7 @@ export default function LandingBPage() {
             <div className="lb-final-cta">
               <DownloadButtons size="lg" />
               <p className="cat-num" style={{ marginTop: 20, opacity: 0.4 }}>
-                Windows · macOS · iOS · Android
+                Android APK · No credit card required
               </p>
             </div>
           </div>
