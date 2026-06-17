@@ -45,9 +45,10 @@ export default async function Footer() {
             <a href="https://www.youtube.com/@marcusvanceofficial" aria-label="YT — YouTube" target="_blank" rel="noopener noreferrer">YT</a>
             <a href="https://www.linkedin.com/in/marcusvance" aria-label="LI — LinkedIn" target="_blank" rel="noopener noreferrer">LI</a>
             <a href="/vault" aria-label="Accès admin" className="footer-vault-link">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <rect x="1.5" y="5.5" width="9" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.2" fill="none"/>
-                <path d="M4 5.5V3.5a2 2 0 0 1 4 0v2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="7.5" width="12" height="7" rx="2" stroke="currentColor" strokeWidth="1.4" fill="none"/>
+                <path d="M5 7.5V5a3 3 0 0 1 6 0v2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
+                <circle cx="8" cy="11" r="1.2" fill="currentColor"/>
               </svg>
             </a>
           </div>
@@ -129,11 +130,11 @@ export default async function Footer() {
         .footer-socials a:hover { color: var(--gold2); }
         .footer-vault-link {
           display: flex; align-items: center; justify-content: center;
-          color: rgba(255,255,255,.12) !important;
-          transition: color .3s !important;
+          color: var(--muted) !important;
+          transition: color .2s !important;
           padding: 2px;
         }
-        .footer-vault-link:hover { color: rgba(196,150,58,.4) !important; }
+        .footer-vault-link:hover { color: var(--gold2) !important; }
         @media (max-width: 900px) {
           .footer-top { grid-template-columns: 1fr; gap: 40px; }
           .footer-cols { grid-template-columns: repeat(2, 1fr); }
