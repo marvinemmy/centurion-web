@@ -55,7 +55,7 @@ export default async function AboutPage() {
             <ClipReveal direction="fade" delay={0.3}>
               <p className="ab-hero-sub">
                 The platform, the courses, the podcasts, the AI — built from scratch over 12 years.
-                Download Centurion and access everything in one app.
+                Download Marcus Vance and access everything in one app.
               </p>
             </ClipReveal>
           </div>

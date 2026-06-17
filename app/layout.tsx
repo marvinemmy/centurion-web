@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from 'react'
 import Script from 'next/script'
 import { headers } from "next/headers"
 import { getLocale, getMessages } from 'next-intl/server'
@@ -13,6 +14,7 @@ import CookieBanner from "@/components/CookieBanner"
 import { getSiteStats }       from "@/lib/site-stats"
 import GTMLoader              from "@/components/GTMLoader"
 import TrackingProvider       from "@/components/TrackingProvider"
+import RefTracker             from "@/components/RefTracker"
 import NavigationProgress     from "@/components/NavigationProgress"
 import { orgAndWebsite }      from "@/lib/seo/structuredData"
 import { rtlLocales }         from "@/i18n/config"
@@ -188,6 +190,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <GTMLoader gtmId={GTM_ID} />
             {/* Visitor ID init + consent-gated pixel loader */}
             <TrackingProvider />
+            {/* Affiliate referral tracking (?ref=CODE → POST /api/affiliate/ref) */}
+            <Suspense><RefTracker /></Suspense>
           </SmoothScroll>
         </NextIntlClientProvider>
       </body>
