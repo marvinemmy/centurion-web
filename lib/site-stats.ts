@@ -18,7 +18,7 @@ export interface SiteStats {
 
 // Fallback values used when DB or WordPress API is unreachable
 const DEFAULTS: SiteStats = {
-  courseCount:     1000,
+  courseCount:     877,
   disciplineCount: 5,
   studentCount:    12354,
   affiliateCount:  200,

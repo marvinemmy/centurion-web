@@ -3,15 +3,32 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://analytics.tiktok.com https://snap.licdn.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https: http:",
+  "media-src 'self' https://cdn.jsdelivr.net https://marcus-vance-api.onrender.com blob:",
+  "frame-src 'self' https://www.youtube.com https://www.google.com",
+  "connect-src 'self' https://api.anthropic.com https://*.supabase.co https://www.google-analytics.com https://cdn.jsdelivr.net https://marcus-vance-api.onrender.com https://api.groq.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join('; ')
+
 const securityHeaders = [
-  { key: 'X-Content-Type-Options',      value: 'nosniff' },
-  { key: 'X-Frame-Options',             value: 'DENY' },
-  { key: 'X-XSS-Protection',            value: '1; mode=block' },
-  { key: 'Referrer-Policy',             value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy',          value: 'camera=(), microphone=(), geolocation=(), payment=(self)' },
-  { key: 'Strict-Transport-Security',   value: 'max-age=63072000; includeSubDomains; preload' },
-  { key: 'Cross-Origin-Opener-Policy',  value: 'same-origin-allow-popups' },
-  { key: 'Cross-Origin-Resource-Policy',value: 'cross-origin' },
+  { key: 'X-Content-Type-Options',        value: 'nosniff' },
+  { key: 'X-Frame-Options',               value: 'DENY' },
+  { key: 'X-XSS-Protection',              value: '1; mode=block' },
+  { key: 'Referrer-Policy',               value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy',            value: 'camera=(), microphone=(), geolocation=(), payment=(self)' },
+  { key: 'Strict-Transport-Security',     value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'Cross-Origin-Opener-Policy',    value: 'same-origin-allow-popups' },
+  { key: 'Cross-Origin-Resource-Policy',  value: 'cross-origin' },
+  { key: 'Content-Security-Policy',       value: CSP },
 ]
 
 const nextConfig: NextConfig = {

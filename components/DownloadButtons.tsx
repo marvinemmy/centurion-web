@@ -8,7 +8,7 @@ export default function DownloadButtons({ size = 'lg' }: DownloadButtonsProps) {
   return (
     <div className={`db-wrap db-wrap--${size}`}>
       <a
-        href="https://lnsgroup.dev/download/marcus-vance-latest.apk"
+        href="https://marcus-vance-api.onrender.com/download/marcus-vance-latest.apk"
         className="db-btn db-btn--primary"
         download
       >

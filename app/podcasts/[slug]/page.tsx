@@ -43,11 +43,16 @@ export default async function PodcastSlugPage({ params }: Props) {
     // Supabase unavailable — treat as guest (preview mode)
   }
 
-  const playerEpisodes = episodes.map(e => ({
+  // Security: when in preview mode, strip audio URLs from locked episodes
+  // so they are never included in the server-rendered HTML.
+  // Only the first episode gets its real audio_url; locked episodes receive
+  // an empty string — PodcastPlayer blocks access to them client-side anyway,
+  // but this prevents the URLs from leaking to unauthenticated visitors.
+  const playerEpisodes = episodes.map((e, i) => ({
     slug:           e.slug,
     episode_number: e.episode_number,
     episode_title:  e.episode_title,
-    audio_url:      e.audio_url,
+    audio_url:      (!isMember && i > 0) ? '' : e.audio_url,
     duration_sec:   e.duration_sec,
   }))
 

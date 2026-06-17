@@ -478,7 +478,7 @@ function SectionApp() {
 ✦ 20 langues`}</Code>
       </Card>
       <Card title="Architecture App">
-        <Row k="API base URL" v="lnsgroup.dev / Render.com" />
+        <Row k="API base URL" v="marcus-vance-api.onrender.com" />
         <Row k="Auth flow" v="Login → JWT → Bearer header" />
         <Row k="Sync" v="Supabase Realtime + REST fallback" />
         <Row k="Push" v="FCM (Firebase Cloud Messaging)" />
@@ -623,7 +623,7 @@ function SectionServer() {
     <div className="v-section">
       <Card title="Infrastructure serveur">
         <Row k="Hébergement" v="Render.com (migré de GCP)" highlight />
-        <Row k="URL" v="lnsgroup.dev" highlight />
+        <Row k="URL" v="marcus-vance-api.onrender.com" highlight />
         <Row k="Framework" v="FastAPI (Python 3.11)" />
         <Row k="Base de données" v="PostgreSQL (Supabase)" />
         <Row k="ORM" v="SQLAlchemy async" />
@@ -675,7 +675,7 @@ function SectionInfra() {
     <div className="v-section">
       <Card title="Hébergements">
         <Row k="Web (marcusvance.com)" v="Vercel — Edge Network" highlight />
-        <Row k="API (lnsgroup.dev)" v="Render.com — Docker" highlight />
+        <Row k="API (marcus-vance-api.onrender.com)" v="Render.com — Python FastAPI" highlight />
         <Row k="Base de données" v="Supabase — AWS us-east-1" />
         <Row k="Stockage media" v="Supabase Storage (S3 compatible)" />
         <Row k="Email" v="Resend — relay SMTP" />

@@ -1,10 +1,52 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
+// ---------------------------------------------------------------------------
+// In-memory rate limiter: max 60 requests per user per minute.
+// Resets on server restart — acceptable as a first line of defence.
+// ---------------------------------------------------------------------------
+interface RateEntry { count: number; resetAt: number }
+const rateLimitMap = new Map<string, RateEntry>()
+const RATE_LIMIT_MAX = 60
+const RATE_LIMIT_WINDOW_MS = 60_000 // 1 minute
+
+function checkRateLimit(userId: string): { allowed: boolean; retryAfterMs: number } {
+  const now  = Date.now()
+  const entry = rateLimitMap.get(userId)
+
+  if (!entry || now >= entry.resetAt) {
+    // New window
+    rateLimitMap.set(userId, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return { allowed: true, retryAfterMs: 0 }
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return { allowed: false, retryAfterMs: entry.resetAt - now }
+  }
+
+  entry.count++
+  return { allowed: true, retryAfterMs: 0 }
+}
+
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  // Rate limit check
+  const { allowed, retryAfterMs } = checkRateLimit(user.id)
+  if (!allowed) {
+    return NextResponse.json(
+      { error: 'Too Many Requests' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.ceil(retryAfterMs / 1000)),
+          'X-RateLimit-Limit': String(RATE_LIMIT_MAX),
+        },
+      }
+    )
+  }
 
   const body = await req.json()
   const { lessonId } = body as { lessonId: string }

@@ -1,4 +1,3 @@
-'use server'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 
@@ -69,14 +68,20 @@ export async function POST(req: NextRequest) {
 
   // If passed: also mark lesson as completed in lesson_progress
   if (passed) {
+    interface LessonWithCourse {
+      course_id:  string
+      section_id: string | null
+      course:     { slug: string } | null
+    }
+
     const { data: lesson } = await service
       .from('lessons')
       .select('course_id, section_id, course:courses(slug)')
       .eq('id', lessonId)
-      .single()
+      .single() as { data: LessonWithCourse | null; error: unknown }
 
     if (lesson) {
-      const courseSlug = (lesson as any).course?.slug ?? ''
+      const courseSlug = lesson.course?.slug ?? ''
       await service.from('lesson_progress').upsert({
         user_id:     user.id,
         lesson_id:   lessonId,

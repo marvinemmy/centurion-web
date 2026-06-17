@@ -34,7 +34,7 @@ const PILLARS = [
   {
     num: '01',
     title: 'Courses & Podcasts.',
-    desc: 'The app hosts 1,000+ courses and exclusive podcast series. Access everything offline, synced across all your devices. Your learning, your pace — no platform dependency.',
+    desc: 'The app hosts 877 courses and exclusive podcast series. Access everything offline, synced across all your devices. Your learning, your pace — no platform dependency.',
   },
   {
     num: '02',
@@ -49,7 +49,7 @@ const PILLARS = [
 ]
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Download the app.', desc: 'Install Centurion on your device. Available on Windows, macOS, iOS, and Android.' },
+  { step: '01', title: 'Download the app.', desc: 'Install Centurion on your Android device. Direct APK download — no Play Store required.' },
   { step: '02', title: 'Earn credits passively.', desc: 'Your device contributes during idle periods (night, standby, charging + WiFi). Credits accumulate automatically.' },
   { step: '03', title: 'Unlock courses.', desc: 'Credits unlock courses proportionally to your contribution. The more you contribute, the more you access.' },
   { step: '04', title: 'Power ELISE.', desc: 'Your contribution feeds ELISE\'s training pipeline. You are a node in a distributed intelligence network.' },
@@ -95,7 +95,7 @@ export default function IntelligencePage() {
           { n: '18',    label: 'AI Agents' },
           { n: 'P2P',   label: 'Network type' },
           { n: '24/7',  label: 'Operational' },
-          { n: '1,000+', label: 'Courses available' },
+          { n: '877+',   label: 'Courses available' },
           { n: '0',     label: 'Central dependency' },
         ].map((s, i) => (
           <div key={i} className="int-stat">

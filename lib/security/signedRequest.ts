@@ -1,6 +1,24 @@
 import { createHmac, timingSafeEqual } from 'crypto'
 
-const SECRET = process.env.REQUEST_SIGNING_SECRET ?? 'dev-secret-change-in-production'
+// In production, REQUEST_SIGNING_SECRET MUST be set — fail loudly at startup
+// rather than silently falling back to a known, insecure value.
+function resolveSecret(): string {
+  const secret = process.env.REQUEST_SIGNING_SECRET
+  if (!secret) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(
+        '[signedRequest] REQUEST_SIGNING_SECRET is not set. ' +
+        'This environment variable is required in production. ' +
+        'Set it to a cryptographically random string of at least 32 characters.'
+      )
+    }
+    // Development fallback — acceptable only outside production
+    return 'dev-secret-change-in-production'
+  }
+  return secret
+}
+
+const SECRET = resolveSecret()
 const MAX_AGE_MS = 30_000 // 30 seconds — reject stale requests
 
 export interface SignedToken {

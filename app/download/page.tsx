@@ -24,7 +24,7 @@ const INSTALL_STEPS = [
   { n: '3', text: 'Android will warn "Install from unknown sources" — tap Settings.' },
   { n: '4', text: 'Enable "Install unknown apps" for your browser or file manager.' },
   { n: '5', text: 'Go back and tap Install.' },
-  { n: '6', text: 'Once installed, open Marcus Vance and log in with your license key.' },
+  { n: '6', text: 'Once installed, open Marcus Vance and create your account or log in.' },
 ]
 
 export default function DownloadPage() {
@@ -59,7 +59,7 @@ export default function DownloadPage() {
               <div className="dl-card-desc">
                 Download the APK file directly to your Android device. No Play Store required.
               </div>
-              <a href="https://lnsgroup.dev/download/marcus-vance-latest.apk" className="dl-btn btn-gold" download>
+              <a href="https://marcus-vance-api.onrender.com/download/marcus-vance-latest.apk" className="dl-btn btn-gold" download>
                 Download APK ↓
               </a>
               <div className="dl-nocc-badge">
