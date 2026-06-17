@@ -4,8 +4,8 @@ import ClipReveal from '@/components/ClipReveal'
 import AnimatedText from '@/components/AnimatedText'
 
 export const metadata: Metadata = {
-  title: 'ELISE Intelligence — Centurion AI Network',
-  description: '18 autonomous AI agents. P2P distributed network. Every node contributes RAM and memory to train ELISE — the intelligence behind Centurion.',
+  title: 'ELISE Intelligence — Marcus Vance AI Network',
+  description: '18 autonomous AI agents. P2P distributed network. Every node contributes RAM and memory to train ELISE — the intelligence behind Marcus Vance.',
   robots: { index: true, follow: true },
 }
 
@@ -39,17 +39,17 @@ const PILLARS = [
   {
     num: '02',
     title: 'P2P Node Network.',
-    desc: 'Every device running Centurion becomes a node in the distributed network. During idle periods — night, standby, charging — your device contributes RAM and memory to the network.',
+    desc: 'Every device running Marcus Vance becomes a node in the distributed network. During idle periods — night, standby, charging — your device contributes RAM and memory to the network.',
   },
   {
     num: '03',
     title: 'ELISE Training.',
-    desc: 'The RAM and memory contributed by nodes feed ELISE — the AI at the core of Centurion. The more nodes contribute, the more powerful the intelligence becomes. You are part of the system.',
+    desc: 'The RAM and memory contributed by nodes feed ELISE — the AI at the core of Marcus Vance. The more nodes contribute, the more powerful the intelligence becomes. You are part of the system.',
   },
 ]
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Download the app.', desc: 'Install Centurion on your Android device. Direct APK download — no Play Store required.' },
+  { step: '01', title: 'Download the app.', desc: 'Install Marcus Vance on your Android device. Direct APK download — no Play Store required.' },
   { step: '02', title: 'Earn credits passively.', desc: 'Your device contributes during idle periods (night, standby, charging + WiFi). Credits accumulate automatically.' },
   { step: '03', title: 'Unlock courses.', desc: 'Credits unlock courses proportionally to your contribution. The more you contribute, the more you access.' },
   { step: '04', title: 'Power ELISE.', desc: 'Your contribution feeds ELISE\'s training pipeline. You are a node in a distributed intelligence network.' },
@@ -63,7 +63,7 @@ export default function IntelligencePage() {
         <div className="container">
           <ClipReveal direction="fade">
             <span className="cat-num" style={{ display: 'block', marginBottom: 20 }}>
-              ELISE — CENTURION INTELLIGENCE NETWORK
+              ELISE — MARCUS VANCE INTELLIGENCE NETWORK
             </span>
           </ClipReveal>
           <AnimatedText
@@ -76,7 +76,7 @@ export default function IntelligencePage() {
           />
           <ClipReveal direction="fade" delay={0.5}>
             <p className="int-sub">
-              ELISE is the AI at the core of Centurion. She runs on a P2P distributed network
+              ELISE is the AI at the core of Marcus Vance. She runs on a P2P distributed network
               powered by nodes — devices of users who download the app. Every node contributes
               RAM and memory. Every contribution earns credits that unlock courses.
             </p>
@@ -175,7 +175,7 @@ export default function IntelligencePage() {
           </div>
           <ClipReveal direction="fade" delay={0.2}>
             <p className="int-cond-note cat-num">
-              During active use, Centurion switches to passive standby mode — minimal contribution, node stays live.
+              During active use, Marcus Vance switches to passive standby mode — minimal contribution, node stays live.
             </p>
           </ClipReveal>
         </div>

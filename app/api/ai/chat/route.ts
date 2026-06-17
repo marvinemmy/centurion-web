@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! })
 
-const SYSTEM = `You are MARCUS, the AI assistant for the Centurion app by Marcus Vance.
+const SYSTEM = `You are MARCUS, the AI assistant for the Marcus Vance app.
 You help members with: course navigation, the P2P contribution network, podcast discovery, business questions, marketing, funnels, and productivity.
 Be concise and actionable — 2-4 sentences max unless detail is explicitly needed.
 Respond in the user's language (detect from their message).

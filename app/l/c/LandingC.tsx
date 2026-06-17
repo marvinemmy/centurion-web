@@ -294,7 +294,7 @@ export default function LandingC() {
           </h2>
           <p className="lc2-cta-sub">
             No cloud lock-in. No subscription to a platform you don't control.
-            Centurion installs on your device and operates as your own distributed intelligence node.
+            Marcus Vance installs on your device and operates as your own distributed intelligence node.
           </p>
           <DownloadButtons size="lg" />
           <p className="cat-num" style={{ marginTop: 20, opacity: .35 }}>

@@ -23,8 +23,8 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
 const SITE   = 'https://marcusvance.com'
 
 export const metadata: Metadata = {
-  title: { default: "Centurion — Courses. Podcasts. Intelligence.", template: "%s | Centurion" },
-  description: "Download Centurion. 1,000+ courses, exclusive podcasts, 18 AI agents. Become a node in the P2P distributed intelligence network powered by ELISE.",
+  title: { default: "Marcus Vance — Courses. Podcasts. Intelligence.", template: "%s | Marcus Vance" },
+  description: "Download Marcus Vance. 1,000+ courses, exclusive podcasts, 18 AI agents. Become a node in the P2P distributed intelligence network powered by ELISE.",
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -37,16 +37,16 @@ export const metadata: Metadata = {
     siteName:    "Marcus Vance",
     type:        "website",
     title:       "Marcus Vance — Courses. Podcasts. Intelligence.",
-    description: "Download Centurion. Courses, podcasts, and AI agents — all in one app.",
+    description: "Download Marcus Vance. Courses, podcasts, and AI agents — all in one app.",
     url:         SITE,
-    images: [{ url: `${SITE}/opengraph-image.png`, width: 1200, height: 630, alt: "Centurion — Courses. Podcasts. Intelligence." }],
+    images: [{ url: `${SITE}/opengraph-image.png`, width: 1200, height: 630, alt: "Marcus Vance — Courses. Podcasts. Intelligence." }],
   },
   twitter: {
     card:        "summary_large_image",
     site:        "@marcusvance",
     creator:     "@marcusvance",
-    title:       "Centurion — Courses. Podcasts. Intelligence.",
-    description: "Download Centurion. Courses, podcasts, and AI agents — all in one app.",
+    title:       "Marcus Vance — Courses. Podcasts. Intelligence.",
+    description: "Download Marcus Vance. Courses, podcasts, and AI agents — all in one app.",
     images:      [`${SITE}/opengraph-image.png`],
   },
   robots: {

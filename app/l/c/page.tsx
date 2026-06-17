@@ -21,7 +21,7 @@ const PHASES = [
   {
     num: '001', phase: 'DEPLOY',
     title: 'Deploy\nyour node.',
-    desc: 'The moment you download the app, you become part of the Centurion P2P network. Your device becomes an active node — sharing intelligence, earning credits, and compounding its value over time.',
+    desc: 'The moment you download the app, you become part of the Marcus Vance P2P network. Your device becomes an active node — sharing intelligence, earning credits, and compounding its value over time.',
     tag: 'P2P',
   },
   {
@@ -33,13 +33,13 @@ const PHASES = [
   {
     num: '003', phase: 'ADVISE',
     title: 'Deploy\nyour AI.',
-    desc: 'ELISE — your personal AI advisor — is always active. Ask it anything about business, marketing, funnels, mindset. It draws from your course library and the full Centurion knowledge base.',
+    desc: 'ELISE — your personal AI advisor — is always active. Ask it anything about business, marketing, funnels, mindset. It draws from your course library and the full Marcus Vance knowledge base.',
     tag: 'AI ADVISOR',
   },
   {
     num: '004', phase: 'SCALE',
     title: 'Run\nthe network.',
-    desc: 'As your P2P node grows in value, so does your network. Centurion is not a learning platform — it\'s a sovereign infrastructure for intelligence and revenue generation.',
+    desc: 'As your P2P node grows in value, so does your network. Marcus Vance is not just a learning platform — it\'s a sovereign infrastructure for intelligence and revenue generation.',
     tag: 'SOVEREIGN',
   },
 ]
@@ -61,7 +61,7 @@ const RESULTS = [
   { q: 'ROI over the last 12 months is 847%. Best investment of my career.', n: 'Aïcha N.', role: 'Digital agency', badge: '×8.5 ROI', init: 'AN', study: '06' },
 ]
 
-const MQ = ['INTELLIGENCE YOU OWN','AI ADVISOR','P2P NETWORK','18 AGENTS ACTIVE','1,400+ COURSES','ELISE SYSTEM','OFFLINE-CAPABLE','DISTRIBUTED NODES','CENTURION NETWORK','SOVEREIGN SYSTEM']
+const MQ = ['INTELLIGENCE YOU OWN','AI ADVISOR','P2P NETWORK','18 AGENTS ACTIVE','1,400+ COURSES','ELISE SYSTEM','OFFLINE-CAPABLE','DISTRIBUTED NODES','MARCUS VANCE NETWORK','SOVEREIGN SYSTEM']
 
 export default function LandingCPage() {
   return (
@@ -288,7 +288,7 @@ export default function LandingCPage() {
           <div className="lc-app-inner">
             <div className="lc-app-text">
               <ClipReveal direction="up">
-                <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>CENTURION — YOUR SOVEREIGN SYSTEM</span>
+                <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>MARCUS VANCE — YOUR SOVEREIGN SYSTEM</span>
                 <h2 className="lc-app-title">
                   Your network.<br />
                   <em className="grad-text" style={{ fontStyle: 'normal' }}>Your rules.</em>
@@ -337,7 +337,7 @@ export default function LandingCPage() {
         <div className="container">
           <ClipReveal direction="fade">
             <div className="lc-fcta-label">
-              <span className="cat-num">CENTURION NETWORK — 2026</span>
+              <span className="cat-num">MARCUS VANCE NETWORK — 2026</span>
               <div className="lc-fcta-rule" />
             </div>
           </ClipReveal>
