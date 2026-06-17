@@ -10,12 +10,19 @@ export default function RefTracker() {
     const ref = searchParams.get('ref')
     if (!ref) return
 
-    const code = ref.trim().toUpperCase().slice(0, 20)
+    // Valider format : alphanumérique + tirets uniquement
+    const code = ref.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20)
     if (!code) return
 
-    // Persist so checkout can attribute the referral even after navigation
     try {
+      // Déduplication : ne pas renvoyer si déjà reporté ce code dans les 24h
+      const sentKey = `mvn_ref_sent_${code}`
+      const lastSent = sessionStorage.getItem(sentKey)
+      const now = Date.now()
+      if (lastSent && now - parseInt(lastSent) < 86_400_000) return
+
       sessionStorage.setItem('mvn_ref', code)
+      sessionStorage.setItem(sentKey, String(now))
     } catch {}
 
     // Fire-and-forget — failures are silently ignored
