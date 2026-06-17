@@ -460,9 +460,14 @@ export async function POST(req: NextRequest) {
         ctrl.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`))
 
       try {
-        // Auth + load memory context
+        // Auth obligatoire — endpoint payant (tokens Claude)
         const supabase = await createClient()
         const { data: { user } } = await supabase.auth.getUser()
+        if (!user) {
+          send({ error: 'Authentication required', done: true })
+          ctrl.close()
+          return
+        }
 
         let memoryContext = ''
         if (user) {
