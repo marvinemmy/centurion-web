@@ -565,7 +565,7 @@ export default async function HomePage() {
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.15}>
                 <p className="app-sub">
-                  877 courses · Exclusive podcasts · 18 AI agents · Offline mode · Centurion P2P network
+                  877 courses · Exclusive podcasts · 18 AI agents · Offline mode · Marcus Vance P2P network
                 </p>
               </ClipReveal>
               <ClipReveal direction="fade" delay={0.25}>
