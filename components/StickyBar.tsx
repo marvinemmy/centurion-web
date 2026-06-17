@@ -32,8 +32,8 @@ export default function StickyBar({ courseCount: _courseCount = 75 }: Props) {
       <div className={`sb-bar${visible ? ' sb-visible' : ''}`} role="complementary" aria-label="Course offer">
         <div className="sb-inner">
           <div className="sb-left">
-            <span className="cat-num" style={{ color: 'var(--gold)', fontSize: '9px' }}>MARCUS VANCE — 2026</span>
-            <p className="sb-copy">Download the app. All content. Zero friction.</p>
+            <span className="cat-num" style={{ color: 'var(--gold)', fontSize: '9px' }}>12,400+ ENTREPRENEURS ACTIVE</span>
+            <p className="sb-copy">877 courses · All podcasts · AI coaching — free APK download.</p>
           </div>
           <div className="sb-right">
             <Link href="/download" className="btn-gold" style={{ fontSize: '12px', padding: '11px 26px' }}>

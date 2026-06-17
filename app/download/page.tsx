@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 export const revalidate = 86400
 
@@ -115,14 +114,39 @@ export default function DownloadPage() {
         </div>
       </section>
 
-      {/* Secondary CTA */}
-      <section className="dl-signin">
+      {/* Repeat CTA after features — capture intent at bottom of page */}
+      <section className="dl-bottom-cta">
+        <div className="container dl-bottom-cta-inner">
+          <div>
+            <h2 className="dl-bottom-cta-title">Ready to start?</h2>
+            <p className="dl-bottom-cta-sub">Direct APK — no Play Store, no credit card.</p>
+          </div>
+          <a
+            href="https://github.com/marvinemmy/marcus-vance-network/releases/latest/download/marcus-vance-latest.apk"
+            className="dl-btn btn-gold"
+            download
+            style={{ width: 'auto', padding: '16px 40px' }}
+          >
+            Download APK ↓
+          </a>
+        </div>
+      </section>
+
+      {/* Social proof strip */}
+      <section className="dl-proof">
         <div className="container">
-          <div className="dl-signin-inner">
-            <p className="dl-signin-text">Already have an account?</p>
-            <Link href="/login" className="btn-text">
-              Sign in →
-            </Link>
+          <div className="dl-proof-inner">
+            {[
+              { n: '12,400+', label: 'Entrepreneurs active' },
+              { n: '877',     label: 'Premium courses' },
+              { n: '111',     label: 'Podcast episodes' },
+              { n: '18',      label: 'AI agents running' },
+            ].map(s => (
+              <div key={s.label} className="dl-proof-stat">
+                <span className="dl-proof-n">{s.n}</span>
+                <span className="dl-proof-lbl">{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -365,20 +389,80 @@ export default function DownloadPage() {
           line-height: 1.7;
         }
 
-        /* ── SIGN IN ─── */
-        .dl-signin {
-          padding: 48px 0;
+        /* ── BOTTOM CTA ─── */
+        .dl-bottom-cta {
+          padding: 64px 0;
+          border-top: 1px solid var(--border);
+          background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(196,150,58,.06) 0%, transparent 65%);
         }
-        .dl-signin-inner {
+        .dl-bottom-cta-inner {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 20px;
+          justify-content: space-between;
+          gap: 32px;
           flex-wrap: wrap;
         }
-        .dl-signin-text {
-          font-size: 15px;
+        .dl-bottom-cta-title {
+          font-family: var(--H);
+          font-size: clamp(28px, 4vw, 48px);
+          font-weight: 900;
+          letter-spacing: -.04em;
+          line-height: 1;
+          margin-bottom: 8px;
+        }
+        .dl-bottom-cta-sub {
+          font-size: 14px;
           color: var(--muted);
+        }
+        @media (max-width: 640px) {
+          .dl-bottom-cta-inner { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ── SOCIAL PROOF ─── */
+        .dl-proof {
+          padding: 56px 0;
+          border-top: 1px solid var(--border);
+          background: var(--bg1);
+        }
+        .dl-proof-inner {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1px;
+          background: var(--border);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          overflow: hidden;
+        }
+        .dl-proof-stat {
+          background: var(--bg1);
+          padding: 28px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+          transition: background .25s;
+        }
+        .dl-proof-stat:hover { background: var(--bg2); }
+        .dl-proof-n {
+          font-family: var(--H);
+          font-size: clamp(28px, 4vw, 44px);
+          font-weight: 900;
+          letter-spacing: -.04em;
+          background: linear-gradient(135deg, var(--gold), var(--gold2));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          line-height: 1;
+        }
+        .dl-proof-lbl {
+          font-family: var(--MONO);
+          font-size: 9px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        @media (max-width: 640px) {
+          .dl-proof-inner { grid-template-columns: repeat(2, 1fr); }
         }
 
         /* ── RESPONSIVE ─── */
