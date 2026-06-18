@@ -161,6 +161,7 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
   const r4 = useReveal(); const r5 = useReveal(); const r6 = useReveal()
   const r7 = useReveal(); const r8 = useReveal()
   const r9 = useReveal(); const r10 = useReveal()
+  const r11 = useReveal()
 
   useMagneticButton(btnRef)
   useHeroParallax(bgRef, orbRef)
@@ -621,7 +622,7 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
           SECTION 8 — ABOUT MARCUS
       ══════════════════════════════════════ */}
       <section style={S.about} aria-label="About Marcus Vance">
-        <div ref={r9} style={S.revealSection}>
+        <div ref={r11} style={S.revealSection}>
           <div style={S.aboutInner}>
 
             {/* Left — story + quote */}

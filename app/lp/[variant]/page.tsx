@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getLocale, getTranslations } from 'next-intl/server'
 import { LP_VARIANTS, getVariantContent, type LpVariant } from '@/lib/ab'
 import LpPage from '@/components/lp/LpPage'
 
@@ -17,12 +16,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { variant } = await params
   if (!LP_VARIANTS.includes(variant as LpVariant)) return {}
-  const locale = await getLocale()
-  const content = getVariantContent(variant as LpVariant, locale)
+  const content = getVariantContent(variant as LpVariant, 'en')
   return {
     title: content.meta.title,
     description: content.meta.desc,
-    robots: { index: false, follow: false }, // no-index LP variants (avoid duplicate content)
+    robots: { index: false, follow: false },
     openGraph: {
       title: content.meta.title,
       description: content.meta.desc,
@@ -38,12 +36,13 @@ export default async function LandingPage({ params }: Props) {
     notFound()
   }
 
-  const locale = await getLocale()
-  const t = await getTranslations('lp')
+  const rawMessages = (await import('@/messages/en.json')).default as Record<string, unknown>
+  const lp = (rawMessages.lp ?? {}) as Record<string, string>
+  const t = (key: string): string => lp[key] ?? ''
 
+  const locale = 'en'
   const content = getVariantContent(variant as LpVariant, locale)
 
-  // Gather shared UI strings from messages/
   const uiStrings: Record<string, string> = {
     dl: t('dl'),
     dlSub: t('dlSub'),
@@ -62,7 +61,6 @@ export default async function LandingPage({ params }: Props) {
     stick: t('stick'), stickBtn: t('stickBtn'),
     lastEyebrow: t('lastEyebrow'), lastNote: t('lastNote'),
     proof: t('proof'),
-    // App details
     appDetailsEyebrow: t('appDetailsEyebrow'), appDetailsTitle: t('appDetailsTitle'), appDetailsSub: t('appDetailsSub'),
     cat1: t('cat1'), cat1desc: t('cat1desc'),
     cat2: t('cat2'), cat2desc: t('cat2desc'),
@@ -72,7 +70,6 @@ export default async function LandingPage({ params }: Props) {
     podcastDetail: t('podcastDetail'),
     quizBadge: t('quizBadge'), offlineBadge: t('offlineBadge'),
     syncBadge: t('syncBadge'), aiBadge: t('aiBadge'),
-    // Credits
     creditsEyebrow: t('creditsEyebrow'), creditsTitle: t('creditsTitle'), creditsSub: t('creditsSub'),
     p2pTitle: t('p2pTitle'), p2pSub: t('p2pSub'),
     p2pStep1: t('p2pStep1'), p2pStep2: t('p2pStep2'), p2pStep3: t('p2pStep3'), p2pStep4: t('p2pStep4'),
@@ -82,7 +79,6 @@ export default async function LandingPage({ params }: Props) {
     gemsItem1: t('gemsItem1'), gemsItem2: t('gemsItem2'), gemsItem3: t('gemsItem3'), gemsItem4: t('gemsItem4'),
     gemsCta: t('gemsCta'),
     gemsUnlimitedLabel: t('gemsUnlimitedLabel'),
-    // About Marcus
     aboutEyebrow: t('aboutEyebrow'), aboutTitle: t('aboutTitle'), aboutSub: t('aboutSub'),
     aboutStat1: t('aboutStat1'), aboutStat1Label: t('aboutStat1Label'),
     aboutStat2: t('aboutStat2'), aboutStat2Label: t('aboutStat2Label'),
