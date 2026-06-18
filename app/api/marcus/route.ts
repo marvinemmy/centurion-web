@@ -327,14 +327,39 @@ async function runTranslate(text: string, targetLanguage: string): Promise<strin
 
 function runCalculate(expression: string): string {
   try {
-    // Sanitize: only allow math-safe characters
-    const safe = expression.replace(/[^0-9+\-*/.(),%\s]/g, '').trim()
-    if (!safe) return `Cannot evaluate: ${expression}`
-    // Handle "X% of Y" pattern
-    const processed = safe.replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/gi, '($1/100)*$2')
-    // eslint-disable-next-line no-new-func
-    const result = Function(`"use strict"; return (${processed})`)() as number
-    if (typeof result !== 'number' || !isFinite(result)) return `Invalid: ${expression}`
+    // Pre-process "X% of Y" before stripping letters
+    const withPct = expression.replace(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/gi, '($1/100)*$2')
+    // Strip all non-math characters, collapse whitespace
+    const safe = withPct.replace(/[^0-9+\-*/.()]/g, '').trim()
+    if (!safe || safe.length > 200) return `Cannot evaluate: ${expression}`
+
+    // Recursive descent parser — no eval, no Function()
+    let i = 0
+    const ch = () => safe[i] ?? ''
+    function num(): number {
+      let s = ''
+      if (ch() === '-') { s = '-'; i++ }
+      while (/[\d.]/.test(ch())) s += safe[i++]
+      if (!s || s === '-') throw new Error('bad token')
+      return parseFloat(s)
+    }
+    function factor(): number {
+      if (ch() === '(') { i++; const v = expr(); if (ch() === ')') i++; return v }
+      return num()
+    }
+    function term(): number {
+      let v = factor()
+      while (ch() === '*' || ch() === '/') { const op = safe[i++]; v = op === '*' ? v * factor() : v / factor() }
+      return v
+    }
+    function expr(): number {
+      let v = term()
+      while (ch() === '+' || ch() === '-') { const op = safe[i++]; v = op === '+' ? v + term() : v - term() }
+      return v
+    }
+
+    const result = expr()
+    if (!isFinite(result)) return `Invalid: ${expression}`
     const formatted = Number.isInteger(result) ? result : parseFloat(result.toFixed(8))
     return `${expression} = ${formatted}`
   } catch {

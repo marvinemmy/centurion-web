@@ -24,7 +24,7 @@ const SITE   = 'https://marcusvance.com'
 
 export const metadata: Metadata = {
   title: { default: "Marcus Vance — Courses. Podcasts. Intelligence.", template: "%s | Marcus Vance" },
-  description: "Download Marcus Vance. 1,000+ courses, exclusive podcasts, 18 AI agents. Become a node in the P2P distributed intelligence network powered by ELISE.",
+  description: "Download Marcus Vance. 877+ courses, exclusive podcasts, 18 AI agents. Become a node in the P2P distributed intelligence network powered by ELISE.",
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
