@@ -1,7 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { locales, defaultLocale } from './i18n/config'
-import { getDefaultCurrency } from './lib/currency'
 
 const PROTECTED = ['/admin']
 
@@ -59,7 +58,6 @@ function vcCookieHeader(value: number): string {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const ip      = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '0.0.0.0'
-  const country = request.headers.get('x-vercel-ip-country') ?? ''
 
   // 0. Landing A/B rotation — home route only
   let pendingVcCookie: string | null = null
@@ -149,10 +147,6 @@ export async function proxy(request: NextRequest) {
   // Force English if no locale cookie set (ignore geo)
   if (!localeCookie) {
     res.cookies.set('NEXT_LOCALE', 'en', { path: '/', maxAge: 2592000, sameSite: 'lax' })
-  }
-
-  if (!request.cookies.get('currency')?.value && country) {
-    res.cookies.set('currency', getDefaultCurrency(country), { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
   // Append visit-count cookie for home pass-through

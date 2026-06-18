@@ -6,17 +6,13 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
 import { locales, localeNames } from '@/i18n/config'
-import { currencies, type CurrencyCode } from '@/lib/currency'
-import { useCurrency } from './CurrencyProvider'
-
 export default function Nav() {
   const t = useTranslations('nav')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<'lang' | 'curr' | null>(null)
+  const [openDropdown, setOpenDropdown] = useState<'lang' | null>(null)
   const pathname = usePathname()
   const currentLocale = useLocale()
-  const { currency, setCurrency, symbol } = useCurrency()
 
   function switchLocale(locale: string) {
     document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`
@@ -25,7 +21,6 @@ export default function Nav() {
   }
 
   const langOpen = openDropdown === 'lang'
-  const currOpen = openDropdown === 'curr'
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40)
@@ -46,8 +41,6 @@ export default function Nav() {
   const featuredLocales = ['en', 'fr', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko']
   const otherLocales = (locales as unknown as string[]).filter(l => !featuredLocales.includes(l))
   const orderedLocales = [...featuredLocales, ...otherLocales]
-
-  const currencyList = Object.entries(currencies) as [CurrencyCode, typeof currencies[CurrencyCode]][]
 
   return (
     <>
@@ -80,33 +73,6 @@ export default function Nav() {
 
         {/* Right actions */}
         <div className="v-nav-right">
-
-          {/* Currency switcher */}
-          <div className={`v-lang${currOpen ? ' open' : ''}`}>
-            <button
-              className="v-lang-btn"
-              onClick={() => setOpenDropdown(o => o === 'curr' ? null : 'curr')}
-              aria-label={`${currency} — change currency`}
-            >
-              <span className="v-curr-sym">{symbol}</span>
-              <span>{currency}</span>
-            </button>
-            {currOpen && (
-              <div className="v-curr-drop">
-                {currencyList.map(([code, info]) => (
-                  <button
-                    key={code}
-                    className={`v-curr-opt${code === currency ? ' active' : ''}`}
-                    onClick={() => { setCurrency(code); setOpenDropdown(null) }}
-                  >
-                    <span className="v-curr-sym-lg">{info.symbol}</span>
-                    <span className="v-curr-code">{code}</span>
-                    <span className="v-curr-name">{info.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
 
           {/* Language switcher */}
           <div className={`v-lang${langOpen ? ' open' : ''}`}>
@@ -173,7 +139,7 @@ export default function Nav() {
       </div>
 
       {/* Backdrop for dropdowns */}
-      {(langOpen || currOpen) && (
+      {langOpen && (
         <div className="v-lang-backdrop" onClick={() => setOpenDropdown(null)} />
       )}
 
@@ -313,66 +279,6 @@ export default function Nav() {
           border-color: rgba(196,150,58,.35);
           color: var(--gold2);
         }
-        /* Currency symbol in button */
-        .v-curr-sym {
-          font-family: var(--H);
-          font-size: 11px;
-          font-weight: 700;
-          color: var(--gold2);
-        }
-        /* Currency dropdown */
-        .v-curr-drop {
-          position: absolute;
-          top: calc(100% + 10px);
-          right: 0;
-          background: rgba(9,11,15,0.97);
-          border: 1px solid var(--border2);
-          border-radius: 12px;
-          padding: 8px;
-          backdrop-filter: blur(24px);
-          z-index: 10000;
-          min-width: 220px;
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
-        }
-        .v-curr-opt {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 9px 12px;
-          border-radius: 6px;
-          background: none;
-          border: none;
-          cursor: pointer;
-          transition: background .15s;
-          width: 100%;
-          text-align: left;
-        }
-        .v-curr-opt:hover { background: var(--glass2); }
-        .v-curr-opt.active { background: rgba(196,150,58,.08); }
-        .v-curr-sym-lg {
-          font-family: var(--H);
-          font-size: 13px;
-          font-weight: 700;
-          color: var(--gold2);
-          width: 22px;
-          text-align: center;
-          flex-shrink: 0;
-        }
-        .v-curr-code {
-          font-family: var(--MONO);
-          font-size: 9px;
-          letter-spacing: .1em;
-          color: var(--fg);
-          width: 28px;
-          flex-shrink: 0;
-        }
-        .v-curr-opt.active .v-curr-code { color: var(--gold); }
-        .v-curr-name {
-          font-size: 11px;
-          color: var(--muted);
-        }
         /* Language dropdown */
         .v-lang-drop {
           position: absolute;
@@ -489,15 +395,12 @@ export default function Nav() {
           .v-nav-cta { display: none; }
           .v-lang-drop { min-width: 280px; right: -40px; }
           .v-lang-grid { grid-template-columns: repeat(3, 1fr); }
-          .v-curr-drop { right: -60px; }
         }
         @media (max-width: 480px) {
           .v-nav-signin { display: none; }
           .v-lang-btn { padding: 5px 8px; font-size: 8px; gap: 4px; }
-          .v-curr-sym { font-size: 10px; }
           .v-lang-drop { min-width: 260px; right: -20px; }
           .v-lang-grid { grid-template-columns: repeat(2, 1fr); }
-          .v-curr-drop { min-width: 200px; right: -10px; }
         }
         @media (max-width: 360px) {
           .v-nav { padding: 0 14px; }

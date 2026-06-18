@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { createClient } from '@/lib/supabase/server'
-import { generateTicketResponse } from '@/lib/anthropic'
 
 const schema = z.object({
   name: z.string().min(2).max(100),
@@ -52,20 +51,6 @@ export async function POST(request: Request) {
       sender_type: 'user',
       sender_name: data.name,
       content: data.message,
-    })
-
-    // Generate AI response asynchronously (don't await to keep response fast)
-    generateTicketResponse(data.subject, data.category, data.message).then(async aiReply => {
-      await supabase.from('ticket_messages').insert({
-        ticket_id: ticket.id,
-        sender_type: 'ai',
-        sender_name: 'Marcus AI',
-        content: aiReply,
-      })
-      // Update ticket status to in_progress after AI responds
-      await supabase.from('tickets')
-        .update({ status: 'in_progress', updated_at: new Date().toISOString() })
-        .eq('id', ticket.id)
     })
 
     return NextResponse.json({ success: true, ticketId: ticket.id })
