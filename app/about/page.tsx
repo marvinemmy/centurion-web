@@ -180,11 +180,11 @@ export default async function AboutPage() {
               Everything I know is in those {stats.courseCount} courses. The only variable left is you.
             </p>
             <div className="ab-cta-btns">
-              <Link href="/courses" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>
-                Browse all courses →
+              <Link href="/download" className="btn-gold" style={{ fontSize: '15px', padding: '17px 40px' }}>
+                Download the app →
               </Link>
-              <Link href="/pricing" className="btn-outline" style={{ fontSize: '14px', padding: '17px 36px' }}>
-                View pricing
+              <Link href="/l/marcus" className="btn-outline" style={{ fontSize: '14px', padding: '17px 36px' }}>
+                Learn more
               </Link>
             </div>
           </div>

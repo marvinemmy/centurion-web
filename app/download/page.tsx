@@ -137,7 +137,7 @@ export default function DownloadPage() {
         <div className="container">
           <div className="dl-proof-inner">
             {[
-              { n: '12,400+', label: 'Entrepreneurs active' },
+              { n: '12,400+', label: 'Entrepreneurs trained' },
               { n: '877',     label: 'Premium courses' },
               { n: '111',     label: 'Podcast episodes' },
               { n: '18',      label: 'AI agents running' },
