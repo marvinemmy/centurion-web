@@ -55,9 +55,22 @@ function vcCookieHeader(value: number): string {
   return [`${VC_COOKIE}=${value}`, `Max-Age=${VC_MAX_AGE}`, 'Path=/', 'SameSite=Lax', 'Secure'].join('; ')
 }
 
+const LOCALE_SET = new Set(locales as readonly string[])
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const ip      = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '0.0.0.0'
+  const country = request.headers.get('x-vercel-ip-country') ?? ''
+
+  // 0a. Locale landing pages (e.g. /fr → sets NEXT_LOCALE cookie + redirects to /)
+  const localeMatch = pathname.match(/^\/([a-z]{2})(\/.*)?$/)
+  if (localeMatch && LOCALE_SET.has(localeMatch[1])) {
+    const loc  = localeMatch[1]
+    const rest = localeMatch[2] ?? '/'
+    const response = NextResponse.redirect(new URL(rest, request.url))
+    response.cookies.set('NEXT_LOCALE', loc, { maxAge: 31536000, path: '/', sameSite: 'lax' })
+    return response
+  }
 
   // 0. Landing A/B rotation — home route only
   let pendingVcCookie: string | null = null
@@ -144,9 +157,10 @@ export async function proxy(request: NextRequest) {
 
   const res = NextResponse.next({ request: { headers: reqHeaders } })
 
-  // Force English if no locale cookie set (ignore geo)
+  // Auto-detect locale from country if no cookie, fallback to English
   if (!localeCookie) {
-    res.cookies.set('NEXT_LOCALE', 'en', { path: '/', maxAge: 2592000, sameSite: 'lax' })
+    const detected = COUNTRY_TO_LOCALE[country] ?? 'en'
+    res.cookies.set('NEXT_LOCALE', detected, { path: '/', maxAge: 2592000, sameSite: 'lax' })
   }
 
   // Append visit-count cookie for home pass-through
