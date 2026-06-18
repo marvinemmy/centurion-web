@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { LpContent, LpVariant } from '@/lib/ab'
 import { APK_URL, TESTIMONIALS } from '@/lib/ab'
 
@@ -132,6 +132,26 @@ function WordReveal({ text, className, delay = 0 }: { text: string; className?: 
   return <span ref={ref} className={className}>{text}</span>
 }
 
+/* ─── FAQ accordion item ─────────────────────────────────── */
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '0' }}>
+      <button
+        onClick={() => setOpen(o => !o)}
+        style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '22px 0', textAlign: 'left', gap: 16 }}
+        aria-expanded={open}
+      >
+        <span style={{ fontSize: 16, fontWeight: 600, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif", lineHeight: 1.4 }}>{q}</span>
+        <span style={{ color: '#C4963A', fontSize: 20, fontWeight: 300, flexShrink: 0, transition: 'transform 0.3s', transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}>+</span>
+      </button>
+      {open && (
+        <p style={{ fontSize: 15, color: '#a0a0a0', lineHeight: 1.7, paddingBottom: 22, margin: 0, fontFamily: "'Inter', sans-serif" }}>{a}</p>
+      )}
+    </div>
+  )
+}
+
 export default function LpPage({ content, variant, locale, uiStrings }: Props) {
   const isRtl = locale === 'ar'
   const btnRef = useRef<HTMLAnchorElement>(null)
@@ -139,12 +159,13 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
   const orbRef = useRef<HTMLDivElement>(null)
   const r1 = useReveal(); const r2 = useReveal(); const r3 = useReveal()
   const r4 = useReveal(); const r5 = useReveal(); const r6 = useReveal()
+  const r7 = useReveal(); const r8 = useReveal()
+  const r9 = useReveal(); const r10 = useReveal()
 
   useMagneticButton(btnRef)
   useHeroParallax(bgRef, orbRef)
 
   const dl = uiStrings.dl ?? 'Download Free'
-  const dlSub = uiStrings.dlSub ?? 'Available on Android'
   const howTitle = uiStrings.howTitle ?? '3 steps. That\'s all.'
   const howEyebrow = uiStrings.howEyebrow ?? 'HOW IT WORKS'
   const featEyebrow = uiStrings.featEyebrow ?? 'WHAT YOU GET'
@@ -159,9 +180,20 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
   return (
     <div style={{ background: '#0A0A0A', color: '#F2F2F2', fontFamily: "'Inter', sans-serif", direction: isRtl ? 'rtl' : 'ltr' }}>
 
-      {/* ── Sticky bottom bar ── */}
+      {/* ── Funnel Header — logo only, zero exit links ── */}
+      <header style={S.funnelHeader}>
+        <div style={S.funnelHeaderInner}>
+          <div style={S.funnelLogo}>
+            <div style={S.funnelLogoDot} />
+            <span style={S.funnelLogoText}>Marcus Vance</span>
+          </div>
+          <a href={APK_URL} download style={S.funnelHeaderCta}>{dl} ↓</a>
+        </div>
+      </header>
+
+      {/* ── Sticky bottom bar — mobile CTA ── */}
       <div style={S.stickyBar}>
-        <span style={S.stickyText}>{uiStrings.stick ?? '877 courses · 113 podcasts · 18 AI agents'}</span>
+        <span style={S.stickyText}>{uiStrings.stick ?? '877 courses · 113 podcasts · Free on Android'}</span>
         <a href={APK_URL} download style={S.stickyBtn}>{stickBtn}</a>
       </div>
 
@@ -250,6 +282,12 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
         </div>
       </section>
 
+      {/* ── CTA Bridge 1 — after pain identification ── */}
+      <div style={S.ctaBridge}>
+        <a href={APK_URL} download style={S.ctaBridgeBtn}>{content.ctaPrimary}</a>
+        <span style={S.ctaBridgeNote}>{noCc}</span>
+      </div>
+
       {/* ══════════════════════════════════════
           SECTION 3 — SOLUTION
       ══════════════════════════════════════ */}
@@ -270,28 +308,7 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
       </section>
 
       {/* ══════════════════════════════════════
-          SECTION 4 — STATS
-      ══════════════════════════════════════ */}
-      <section style={S.stats} aria-label="Stats">
-        <div ref={r3} style={S.revealSection} data-visible="false">
-          <div style={S.statsInner}>
-            {[
-              { val: 50000, suffix: '+', label: uiStrings.statU ?? 'Active Learners' },
-              { val: 877, suffix: '+', label: uiStrings.statC ?? 'Courses' },
-              { val: '4.9', suffix: '★', label: uiStrings.statR ?? 'App Rating' },
-              { val: 113, suffix: '', label: uiStrings.statP ?? 'Podcasts' },
-            ].map((s, i) => (
-              <div key={i} style={S.statCard}>
-                <span style={S.statVal}><Counter target={s.val} suffix={s.suffix} /></span>
-                <span style={S.statLabel}>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          SECTION 5 — FEATURES
+          SECTION 4 — FEATURES (benefits)
       ══════════════════════════════════════ */}
       <section style={S.features} aria-label="Features">
         <div ref={r4} style={S.revealSection} data-visible="false">
@@ -315,6 +332,239 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
                 <p style={S.featDesc}>{f.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
+          SECTION 5 — STATS (social proof numbers)
+      ══════════════════════════════════════ */}
+      <section style={S.stats} aria-label="Stats">
+        <div ref={r3} style={S.revealSection} data-visible="false">
+          <div style={S.statsInner}>
+            {[
+              { val: 50000, suffix: '+', label: uiStrings.statU ?? 'Active Learners' },
+              { val: 877, suffix: '+', label: uiStrings.statC ?? 'Courses' },
+              { val: '4.9', suffix: '★', label: uiStrings.statR ?? 'App Rating' },
+              { val: 113, suffix: '', label: uiStrings.statP ?? 'Podcasts' },
+            ].map((s, i) => (
+              <div key={i} style={S.statCard}>
+                <span style={S.statVal}><Counter target={s.val} suffix={s.suffix} /></span>
+                <span style={S.statLabel}>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA Bridge 2 — after social proof ── */}
+      <div ref={r9} style={{ ...S.revealSection, ...S.ctaBridgeLarge }} data-visible="false">
+        <div style={S.ctaBridgeLargeInner}>
+          <p style={S.ctaBridgeLargeText}>{proof}</p>
+          <a href={APK_URL} download style={S.ctaPrimary}>{dl} ↓</a>
+          <span style={S.ctaBridgeNote}>{noCc}</span>
+        </div>
+      </div>
+
+      {/* ══════════════════════════════════════
+          SECTION 5B — APP DETAILS
+          Courses by category · Podcasts · Quiz · Offline
+      ══════════════════════════════════════ */}
+      <section style={S.appDetails} aria-label="App features detail">
+        <div ref={r7} style={S.revealSection} data-visible="false">
+          <div style={S.appDetailsInner}>
+
+            {/* Left: Courses breakdown */}
+            <div style={S.adLeft}>
+              <span style={S.sectionEyebrow}>{uiStrings.appDetailsEyebrow ?? 'INSIDE THE APP'}</span>
+              <h2 style={S.adTitle}>{uiStrings.appDetailsTitle ?? '5 disciplines. 877 courses.'}</h2>
+              <p style={S.adSub}>{uiStrings.appDetailsSub ?? 'Each course → lessons → quiz. Validate each module before moving on.'}</p>
+
+              <div style={S.catList}>
+                {[
+                  { icon: '📣', title: uiStrings.cat1 ?? 'Marketing', desc: uiStrings.cat1desc ?? 'SEO, paid ads, email, brand strategy' },
+                  { icon: '🔧', title: uiStrings.cat2 ?? 'Funnels', desc: uiStrings.cat2desc ?? 'Conversion, landing pages, lead gen' },
+                  { icon: '💼', title: uiStrings.cat3 ?? 'Business', desc: uiStrings.cat3desc ?? 'Business systems & strategy' },
+                  { icon: '🎬', title: uiStrings.cat4 ?? 'Content', desc: uiStrings.cat4desc ?? 'Copywriting, video, storytelling' },
+                  { icon: '🧠', title: uiStrings.cat5 ?? 'Mindset', desc: uiStrings.cat5desc ?? 'Productivity, focus, mental models' },
+                ].map((cat, i) => (
+                  <div key={i} style={S.catRow}>
+                    <span style={S.catIcon}>{cat.icon}</span>
+                    <div style={S.catInfo}>
+                      <span style={S.catTitle}>{cat.title}</span>
+                      <span style={S.catDesc}>{cat.desc}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Podcasts + feature pills */}
+            <div style={S.adRight}>
+
+              {/* Podcast card */}
+              <div style={S.podcastCard}>
+                <div style={S.podcastCardHeader}>
+                  <span style={S.podcastCardIcon}>🎙️</span>
+                  <div>
+                    <div style={S.podcastCardTitle}>{uiStrings.f2t ?? '113 Podcasts'}</div>
+                    <div style={S.podcastCardSub}>{uiStrings.podcastDetail ?? '7 series · 113 episodes · Offline'}</div>
+                  </div>
+                </div>
+                {/* Fake waveform */}
+                <div style={S.waveform}>
+                  {Array.from({ length: 32 }).map((_, i) => (
+                    <div key={i} style={{ ...S.waveBar, height: `${12 + Math.abs(Math.sin(i * 0.8)) * 28}px` }} />
+                  ))}
+                </div>
+                <div style={S.podcastCardFooter}>
+                  <span style={S.podcastSeries}>7 series</span>
+                  <span style={S.podcastEp}>113 ep.</span>
+                  <span style={S.podcastOffline}>📥 {uiStrings.offlineBadge ?? 'Download offline'}</span>
+                </div>
+              </div>
+
+              {/* Feature pills */}
+              <div style={S.pillGrid}>
+                {[
+                  { icon: '✓', text: uiStrings.quizBadge ?? 'Quiz with retry + explanations' },
+                  { icon: '📥', text: uiStrings.offlineBadge ?? 'Offline — no internet needed' },
+                  { icon: '🔄', text: uiStrings.syncBadge ?? 'Progress syncs across devices' },
+                  { icon: '🤖', text: uiStrings.aiBadge ?? 'AI recommends what to learn next' },
+                ].map((pill, i) => (
+                  <div key={i} style={S.pill}>
+                    <span style={S.pillIcon}>{pill.icon}</span>
+                    <span style={S.pillText}>{pill.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
+          SECTION 5C — CREDITS SYSTEM
+      ══════════════════════════════════════ */}
+      <section style={S.credits} aria-label="Credits system">
+        <div ref={r8} style={S.revealSection} data-visible="false">
+          <div style={S.creditsInner}>
+            <div style={S.creditsMeta}>
+              <span style={S.sectionEyebrow}>{uiStrings.creditsEyebrow ?? 'HOW TO UNLOCK CONTENT'}</span>
+              <h2 style={S.creditsTitle}>{uiStrings.creditsTitle ?? 'Two ways to unlock.'}</h2>
+              <p style={S.creditsSub}>{uiStrings.creditsSub ?? 'P2P credits or instant gems — your choice.'}</p>
+            </div>
+
+            <div style={S.creditsGrid}>
+
+              {/* PATH 1: P2P Credits */}
+              <div style={S.creditsCard}>
+                <div style={S.creditsCardHeader}>
+                  <span style={S.creditsCardEmoji}>🪙</span>
+                  <div>
+                    <div style={S.creditsCardTitle}>{uiStrings.p2pTitle ?? 'P2P Credits'}</div>
+                    <div style={S.creditsCardSub}>{uiStrings.p2pSub ?? 'Earn by contributing'}</div>
+                  </div>
+                  <span style={S.creditsFree}>{uiStrings.creditsFreeLabel ?? 'FREE'}</span>
+                </div>
+                <div style={S.creditsSteps}>
+                  {[
+                    uiStrings.p2pStep1 ?? 'Connect to WiFi + plug in your device',
+                    uiStrings.p2pStep2 ?? 'Your phone joins the ELISE P2P network',
+                    uiStrings.p2pStep3 ?? 'Earn 🪙 for every hour contributed',
+                    uiStrings.p2pStep4 ?? 'Unlock courses (10–100 🪙) or podcasts (5 🪙)',
+                  ].map((step, i) => (
+                    <div key={i} style={S.creditsStep}>
+                      <div style={S.creditsStepNum}>{i + 1}</div>
+                      <span style={S.creditsStepText}>{step}</span>
+                    </div>
+                  ))}
+                </div>
+                <div style={S.creditsGoal}>
+                  <span style={S.creditsGoalNum}>6h</span>
+                  <span style={S.creditsGoalLabel}>{uiStrings.p2pGoal ?? '= 1 course or 1 podcast episode unlocked'}</span>
+                </div>
+              </div>
+
+              {/* Divider OR */}
+              <div style={S.creditsOr}>
+                <div style={S.creditsOrLine} />
+                <span style={S.creditsOrText}>{uiStrings.creditsOr ?? 'OR'}</span>
+                <div style={S.creditsOrLine} />
+              </div>
+
+              {/* PATH 2: Gems */}
+              <div style={{ ...S.creditsCard, ...S.creditsCardGems }}>
+                <div style={S.creditsCardHeader}>
+                  <span style={S.creditsCardEmoji}>💎</span>
+                  <div>
+                    <div style={S.creditsCardTitle}>{uiStrings.gemsTitle ?? 'Gems'}</div>
+                    <div style={S.creditsCardSub}>{uiStrings.gemsSub ?? 'Instant access'}</div>
+                  </div>
+                  <span style={S.creditsInstant}>{uiStrings.creditsInstantLabel ?? 'INSTANT'}</span>
+                </div>
+                <div style={S.gemsList}>
+                  {[
+                    { val: uiStrings.gemsItem1 ?? 'Buy once, use anytime', icon: '💳' },
+                    { val: uiStrings.gemsItem2 ?? '2 💎 per course', icon: '📚' },
+                    { val: uiStrings.gemsItem3 ?? '1 💎 per podcast series', icon: '🎙️' },
+                    { val: uiStrings.gemsItem4 ?? 'No subscription needed', icon: '✓' },
+                  ].map((item, i) => (
+                    <div key={i} style={S.gemsItem}>
+                      <span style={S.gemsItemIcon}>{item.icon}</span>
+                      <span style={S.gemsItemText}>{item.val}</span>
+                    </div>
+                  ))}
+                </div>
+                <div style={S.gemsPacks}>
+                  {[['5 💎', '$25'], ['10 💎', '$45'], ['20 💎', '$85'], ['50 💎', '$200']].map(([gems, price]) => (
+                    <div key={gems} style={S.gemsPack}>
+                      <span style={S.gemsPackGems}>{gems}</span>
+                      <span style={S.gemsPackPrice}>{price}</span>
+                    </div>
+                  ))}
+                </div>
+                <div style={S.gemsUnlimited}>
+                  <span style={S.gemsUnlimitedBadge}>⚡ UNLIMITED</span>
+                  <span style={S.gemsUnlimitedPrice}>$299</span>
+                  <span style={S.gemsUnlimitedDesc}>{uiStrings.gemsUnlimitedLabel ?? 'Unlock everything forever'}</span>
+                </div>
+                <p style={{ fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", margin: 0, letterSpacing: '0.04em' }}>
+                  Google Pay · Apple Pay · Stripe
+                </p>
+              </div>
+
+            </div>
+
+            <p style={S.creditsNote}>{uiStrings.gemsCta ?? 'Download free — earn credits while you contribute to the network.'}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA Bridge 3 — after credits explanation ── */}
+      <div style={S.ctaBridge}>
+        <a href={APK_URL} download style={S.ctaBridgeBtn}>{dl} — {noCc}</a>
+      </div>
+
+      {/* ══════════════════════════════════════
+          SECTION FAQ — handle objections
+      ══════════════════════════════════════ */}
+      <section style={S.faq} aria-label="FAQ">
+        <div ref={r10} style={S.revealSection} data-visible="false">
+          <div style={S.faqInner}>
+            <span style={S.sectionEyebrow}>FAQ</span>
+            <h2 style={S.faqTitle}>Questions fréquentes</h2>
+            <div style={S.faqList}>
+              {[
+                { q: 'Est-ce vraiment gratuit ?', a: 'Oui. Téléchargement gratuit. Tu gagnes des crédits en contribuant au réseau P2P, ou tu achètes des Gems pour un accès instantané.' },
+                { q: 'Fonctionne-t-il hors connexion ?', a: 'Oui. Télécharge les cours et podcasts depuis l\'app. Aucune connexion internet requise pour les lire ensuite.' },
+                { q: 'Sur quels appareils ?', a: 'Android uniquement pour l\'instant. iOS arrive prochainement.' },
+                { q: 'Comment fonctionne le réseau P2P ?', a: 'Quand ton téléphone est branché et connecté au WiFi, il contribue au réseau distribué ELISE. Chaque heure = des crédits 🪙 pour débloquer du contenu.' },
+              ].map((item, i) => (
+                <FaqItem key={i} q={item.q} a={item.a} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -354,7 +604,7 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
         <div style={S.stepsGrid}>
           {[
             { n: uiStrings.s1n ?? '01', t: uiStrings.s1t ?? 'Download', d: uiStrings.s1d ?? 'One tap. APK installs in seconds on Android.' },
-            { n: uiStrings.s2n ?? '02', t: uiStrings.s2t ?? 'Access Everything', d: uiStrings.s2d ?? '877 courses, 113 podcasts, 18 AI agents. All unlocked.' },
+            { n: uiStrings.s2n ?? '02', t: uiStrings.s2t ?? 'Access Everything', d: uiStrings.s2d ?? '877 courses, 113 podcasts. Unlock everything with credits or gems.' },
             { n: uiStrings.s3n ?? '03', t: uiStrings.s3t ?? 'Execute', d: uiStrings.s3d ?? 'Apply the frameworks. Track progress. See results.' },
           ].map((step, i) => (
             <div key={i} style={S.stepCard}>
@@ -368,7 +618,78 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
       </section>
 
       {/* ══════════════════════════════════════
-          SECTION 8 — FINAL CTA
+          SECTION 8 — ABOUT MARCUS
+      ══════════════════════════════════════ */}
+      <section style={S.about} aria-label="About Marcus Vance">
+        <div ref={r9} style={S.revealSection}>
+          <div style={S.aboutInner}>
+
+            {/* Left — story + quote */}
+            <div style={S.aboutLeft}>
+              <span style={S.sectionEyebrow}>{uiStrings.aboutEyebrow ?? 'THE STORY'}</span>
+              <h2 style={S.aboutTitle}>{uiStrings.aboutTitle ?? 'Not a guru. A system builder.'}</h2>
+              <p style={S.aboutSub}>{uiStrings.aboutSub ?? 'Started with nothing. Reverse-engineered what actually works. 12+ years documented in 877 courses.'}</p>
+
+              {/* Timeline */}
+              <div style={S.aboutTimeline}>
+                {[
+                  uiStrings.aboutTimeline2014 ?? '2014 — First online venture. Zero revenue. Learning begins.',
+                  uiStrings.aboutTimeline2016 ?? '2016 — $10k/month. Cracked digital advertising. Systems documented.',
+                  uiStrings.aboutTimeline2020 ?? '2020 — First course. 300 students in 30 days. Method proven.',
+                  uiStrings.aboutTimeline2026 ?? '2026 — 877 courses. 12,354+ entrepreneurs. Platform is the mission.',
+                ].map((line, i) => (
+                  <div key={i} style={S.aboutTimelineRow}>
+                    <div style={S.aboutTimelineDot} />
+                    <p style={S.aboutTimelineText}>{line}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p style={S.aboutQuote}>{uiStrings.aboutQuote ?? '"Stop studying. Start building."'}</p>
+            </div>
+
+            {/* Right — stats + 4 values */}
+            <div style={S.aboutRight}>
+              {/* Stats */}
+              <div style={S.aboutStats}>
+                {[
+                  { val: uiStrings.aboutStat1 ?? '12,354+', label: uiStrings.aboutStat1Label ?? 'Entrepreneurs trained' },
+                  { val: uiStrings.aboutStat2 ?? '877',     label: uiStrings.aboutStat2Label ?? 'Premium courses' },
+                  { val: uiStrings.aboutStat3 ?? '4.9/5',   label: uiStrings.aboutStat3Label ?? 'Average rating' },
+                  { val: uiStrings.aboutStat4 ?? '6 years', label: uiStrings.aboutStat4Label ?? 'Of execution' },
+                ].map((s, i) => (
+                  <div key={i} style={S.aboutStatCard}>
+                    <span style={S.aboutStatVal}>{s.val}</span>
+                    <span style={S.aboutStatLabel}>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* 4 values */}
+              <div style={S.aboutValues}>
+                {[
+                  { n: '01', t: uiStrings.v1title ?? 'Execution over theory',          d: uiStrings.v1desc ?? 'Every course produces a concrete output before the final module.' },
+                  { n: '02', t: uiStrings.v2title ?? 'Measurable results',             d: uiStrings.v2desc ?? 'Revenue, leads, conversions — if it cannot be measured, it does not go in a course.' },
+                  { n: '03', t: uiStrings.v3title ?? 'Zero compromise on quality',     d: uiStrings.v3desc ?? 'Every course took months to produce. Standards are non-negotiable.' },
+                  { n: '04', t: uiStrings.v4title ?? 'Access for everyone',            d: uiStrings.v4desc ?? 'High-value knowledge should not be locked behind $30k masterminds.' },
+                ].map((v, i) => (
+                  <div key={i} style={S.aboutValueCard}>
+                    <span style={S.aboutValueNum}>{v.n}</span>
+                    <div>
+                      <p style={S.aboutValueTitle}>{v.t}</p>
+                      <p style={S.aboutValueDesc}>{v.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════
+          SECTION 9 — FINAL CTA
       ══════════════════════════════════════ */}
       <section style={S.finalCta} aria-label="Download CTA">
         <div ref={r6} style={S.revealSection} data-visible="false">
@@ -446,7 +767,7 @@ const S: Record<string, React.CSSProperties> = {
   heroBg: { position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% -10%, rgba(196,150,58,0.15) 0%, transparent 60%)', pointerEvents: 'none', zIndex: 0 },
   heroOrb: { position: 'absolute', top: '10%', left: '55%', width: 700, height: 700, borderRadius: '50%', background: 'radial-gradient(circle, rgba(196,150,58,0.07) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none', zIndex: 0 },
   grain: { position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1, opacity: 0.04, backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'300\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.75\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'300\' height=\'300\' filter=\'url(%23n)\'/%3E%3C/svg%3E")', backgroundSize: '300px 300px' },
-  heroInner: { position: 'relative', zIndex: 2, maxWidth: 1200, margin: '0 auto', padding: '140px 48px 60px', width: '100%', boxSizing: 'border-box' },
+  heroInner: { position: 'relative', zIndex: 2, maxWidth: 1200, margin: '0 auto', padding: '160px 48px 60px', width: '100%', boxSizing: 'border-box' },
   heroBadge: { display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', border: '1px solid rgba(196,150,58,0.3)', borderRadius: 100, marginBottom: 28, background: 'rgba(196,150,58,0.06)' },
   heroBadgeLabel: { fontSize: 10, fontFamily: "'IBM Plex Mono', monospace", color: '#C4963A', letterSpacing: '0.12em', fontWeight: 500 },
   heroBadgeDot: { color: 'rgba(196,150,58,0.4)', fontSize: 12 },
@@ -515,6 +836,100 @@ const S: Record<string, React.CSSProperties> = {
   tName: { fontSize: 14, fontWeight: 700, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif" },
   tRole: { fontSize: 12, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
 
+  // App Details
+  appDetails: { padding: '120px 48px', background: '#111111' },
+  appDetailsInner: { maxWidth: 1200, margin: '0 auto', display: 'flex', gap: 80, alignItems: 'flex-start', flexWrap: 'wrap' },
+  adLeft: { flex: '1 1 480px' },
+  adRight: { flex: '1 1 340px', display: 'flex', flexDirection: 'column', gap: 20 },
+  adTitle: { fontFamily: "'Figtree', sans-serif", fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.03em', color: '#F2F2F2', margin: '0 0 16px', padding: 0 },
+  adSub: { fontSize: 16, color: '#707070', lineHeight: 1.65, marginBottom: 36, fontFamily: "'Inter', sans-serif" },
+  catList: { display: 'flex', flexDirection: 'column', gap: 0 },
+  catRow: { display: 'flex', alignItems: 'center', gap: 16, padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' },
+  catIcon: { fontSize: 22, width: 36, textAlign: 'center', flexShrink: 0 },
+  catInfo: { display: 'flex', flexDirection: 'column', gap: 2 },
+  catTitle: { fontSize: 15, fontWeight: 700, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif" },
+  catDesc: { fontSize: 13, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+
+  // Podcast card
+  podcastCard: { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '24px 20px', display: 'flex', flexDirection: 'column', gap: 16 },
+  podcastCardHeader: { display: 'flex', alignItems: 'center', gap: 14 },
+  podcastCardIcon: { fontSize: 26 },
+  podcastCardTitle: { fontSize: 16, fontWeight: 800, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif" },
+  podcastCardSub: { fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+  waveform: { display: 'flex', alignItems: 'center', gap: 3, height: 44, overflow: 'hidden' },
+  waveBar: { width: 3, background: 'linear-gradient(to top, #C4963A, #E0B86A)', borderRadius: 2, flexShrink: 0 },
+  podcastCardFooter: { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' },
+  podcastSeries: { fontSize: 11, padding: '3px 10px', background: 'rgba(196,150,58,0.1)', border: '1px solid rgba(196,150,58,0.25)', borderRadius: 4, color: '#C4963A', fontFamily: "'IBM Plex Mono', monospace" },
+  podcastEp: { fontSize: 11, padding: '3px 10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 4, color: '#888', fontFamily: "'IBM Plex Mono', monospace" },
+  podcastOffline: { fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+
+  // Feature pills
+  pillGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 },
+  pill: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 10 },
+  pillIcon: { fontSize: 16, flexShrink: 0 },
+  pillText: { fontSize: 12, color: '#a0a0a0', fontFamily: "'Inter', sans-serif", lineHeight: 1.4 },
+
+  // Credits system
+  credits: { padding: '120px 48px', background: '#0A0A0A' },
+  creditsInner: { maxWidth: 1100, margin: '0 auto' },
+  creditsMeta: { textAlign: 'center', marginBottom: 56 },
+  creditsTitle: { fontFamily: "'Figtree', sans-serif", fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 900, letterSpacing: '-0.03em', color: '#F2F2F2', margin: '0 0 16px', lineHeight: 1.1 },
+  creditsSub: { fontSize: 17, color: '#707070', fontFamily: "'Inter', sans-serif" },
+  creditsGrid: { display: 'flex', gap: 0, alignItems: 'stretch', flexWrap: 'wrap' },
+  creditsCard: { flex: '1 1 340px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '36px 32px', display: 'flex', flexDirection: 'column', gap: 20 },
+  creditsCardGems: { background: 'rgba(196,150,58,0.04)', borderColor: 'rgba(196,150,58,0.2)' },
+  creditsCardHeader: { display: 'flex', alignItems: 'center', gap: 14 },
+  creditsCardEmoji: { fontSize: 28 },
+  creditsCardTitle: { fontSize: 18, fontWeight: 800, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif" },
+  creditsCardSub: { fontSize: 12, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+  creditsFree: { marginLeft: 'auto', fontSize: 10, padding: '4px 10px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 4, color: '#888', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.08em' },
+  creditsInstant: { marginLeft: 'auto', fontSize: 10, padding: '4px 10px', background: 'rgba(196,150,58,0.12)', border: '1px solid rgba(196,150,58,0.3)', borderRadius: 4, color: '#C4963A', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.08em' },
+  creditsSteps: { display: 'flex', flexDirection: 'column', gap: 12 },
+  creditsStep: { display: 'flex', alignItems: 'flex-start', gap: 12 },
+  creditsStepNum: { width: 24, height: 24, borderRadius: '50%', background: 'rgba(196,150,58,0.15)', border: '1px solid rgba(196,150,58,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#C4963A', flexShrink: 0, fontFamily: "'IBM Plex Mono', monospace" },
+  creditsStepText: { fontSize: 14, color: '#a0a0a0', lineHeight: 1.5, fontFamily: "'Inter', sans-serif", paddingTop: 2 },
+  creditsGoal: { display: 'flex', alignItems: 'baseline', gap: 10, padding: '16px 18px', background: 'rgba(196,150,58,0.06)', border: '1px solid rgba(196,150,58,0.2)', borderRadius: 10, marginTop: 4 },
+  creditsGoalNum: { fontSize: 22, fontWeight: 900, fontFamily: "'Figtree', sans-serif", color: '#C4963A', letterSpacing: '-0.02em', flexShrink: 0 },
+  creditsGoalLabel: { fontSize: 13, color: '#808080', fontFamily: "'Inter', sans-serif", lineHeight: 1.4 },
+  creditsOr: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 20px', gap: 12 },
+  creditsOrLine: { width: 1, height: 60, background: 'rgba(255,255,255,0.07)' },
+  creditsOrText: { fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.1em' },
+  gemsList: { display: 'flex', flexDirection: 'column', gap: 10 },
+  gemsItem: { display: 'flex', alignItems: 'center', gap: 12 },
+  gemsItemIcon: { fontSize: 16, width: 24, textAlign: 'center', flexShrink: 0 },
+  gemsItemText: { fontSize: 14, color: '#a0a0a0', fontFamily: "'Inter', sans-serif" },
+  gemsPacks: { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginTop: 4 },
+  gemsPack: { display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '10px 8px', background: 'rgba(196,150,58,0.06)', border: '1px solid rgba(196,150,58,0.15)', borderRadius: 8, gap: 4 },
+  gemsPackGems: { fontSize: 15, fontWeight: 700, color: '#E0B86A', fontFamily: "'Figtree', sans-serif" },
+  gemsPackPrice: { fontSize: 12, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+  creditsNote: { textAlign: 'center', marginTop: 40, fontSize: 14, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.04em' },
+  gemsUnlimited: { display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', background: 'linear-gradient(135deg, rgba(196,150,58,0.1), rgba(245,208,122,0.06))', border: '1px solid rgba(196,150,58,0.35)', borderRadius: 10, marginTop: 4, flexWrap: 'wrap' },
+  gemsUnlimitedBadge: { fontSize: 11, fontWeight: 700, color: '#F5D07A', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.08em' },
+  gemsUnlimitedPrice: { fontSize: 22, fontWeight: 900, color: '#C4963A', fontFamily: "'Figtree', sans-serif", letterSpacing: '-0.02em' },
+  gemsUnlimitedDesc: { fontSize: 12, color: '#a0a0a0', fontFamily: "'Inter', sans-serif", lineHeight: 1.4 },
+
+  // About Marcus
+  about: { padding: '120px 48px', background: '#111111', borderTop: '1px solid rgba(255,255,255,0.04)' },
+  aboutInner: { maxWidth: 1200, margin: '0 auto', display: 'flex', gap: 80, alignItems: 'flex-start', flexWrap: 'wrap' },
+  aboutLeft: { flex: '1 1 420px' },
+  aboutRight: { flex: '1 1 400px', display: 'flex', flexDirection: 'column', gap: 28 },
+  aboutTitle: { fontFamily: "'Figtree', sans-serif", fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.03em', color: '#F2F2F2', margin: '0 0 16px' },
+  aboutSub: { fontSize: 16, color: '#808080', lineHeight: 1.75, marginBottom: 36, fontFamily: "'Inter', sans-serif" },
+  aboutTimeline: { display: 'flex', flexDirection: 'column', gap: 0, marginBottom: 32 },
+  aboutTimelineRow: { display: 'flex', alignItems: 'flex-start', gap: 14, padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.04)' },
+  aboutTimelineDot: { width: 6, height: 6, borderRadius: '50%', background: '#C4963A', flexShrink: 0, marginTop: 7 },
+  aboutTimelineText: { fontSize: 14, color: '#707070', lineHeight: 1.55, fontFamily: "'Inter', sans-serif", margin: 0 },
+  aboutQuote: { fontSize: 'clamp(18px, 2vw, 24px)', fontFamily: "'Figtree', sans-serif", fontWeight: 800, color: '#C4963A', lineHeight: 1.35, fontStyle: 'italic', letterSpacing: '-0.01em', margin: 0 },
+  aboutStats: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 },
+  aboutStatCard: { padding: '20px 18px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 12, display: 'flex', flexDirection: 'column', gap: 4 },
+  aboutStatVal: { fontSize: 26, fontWeight: 900, fontFamily: "'Figtree', sans-serif", background: 'linear-gradient(135deg,#C4963A,#F5D07A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', letterSpacing: '-0.02em', lineHeight: 1.1 },
+  aboutStatLabel: { fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.08em', textTransform: 'uppercase' },
+  aboutValues: { display: 'flex', flexDirection: 'column', gap: 0 },
+  aboutValueCard: { display: 'flex', alignItems: 'flex-start', gap: 16, padding: '18px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' },
+  aboutValueNum: { fontSize: 10, fontFamily: "'IBM Plex Mono', monospace", color: 'rgba(196,150,58,0.5)', letterSpacing: '0.1em', minWidth: 24, paddingTop: 3 },
+  aboutValueTitle: { fontSize: 14, fontWeight: 700, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif", margin: '0 0 4px', letterSpacing: '-0.01em' },
+  aboutValueDesc: { fontSize: 13, color: '#525558', fontFamily: "'Inter', sans-serif", lineHeight: 1.6, margin: 0 },
+
   // Steps
   steps: { padding: '120px 48px', background: '#0f0f0f' },
   stepsGrid: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, maxWidth: 1100, margin: '0 auto' },
@@ -545,6 +960,30 @@ const S: Record<string, React.CSSProperties> = {
 
   // Reveal animation wrapper
   revealSection: { transition: 'opacity 0.8s ease, transform 0.8s ease', opacity: 0, transform: 'translateY(40px)' },
+
+  // Funnel header — logo only, zero exit links
+  funnelHeader: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, background: 'rgba(10,10,10,0.92)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,0.06)' },
+  funnelHeaderInner: { maxWidth: 1200, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+  funnelLogo: { display: 'flex', alignItems: 'center', gap: 10 },
+  funnelLogoDot: { width: 26, height: 26, background: 'linear-gradient(135deg,#C4963A,#E0B86A)', borderRadius: 7 },
+  funnelLogoText: { fontSize: 15, fontWeight: 800, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif", letterSpacing: '-0.01em' },
+  funnelHeaderCta: { display: 'inline-flex', alignItems: 'center', padding: '8px 20px', background: 'linear-gradient(135deg,#C4963A,#E0B86A)', color: '#000', fontSize: 12, fontWeight: 700, borderRadius: 8, textDecoration: 'none', letterSpacing: '0.05em', fontFamily: "'Figtree', sans-serif" },
+
+  // CTA Bridge — between sections
+  ctaBridge: { padding: '40px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, background: 'rgba(196,150,58,0.04)', borderTop: '1px solid rgba(196,150,58,0.1)', borderBottom: '1px solid rgba(196,150,58,0.1)' },
+  ctaBridgeBtn: { display: 'inline-flex', alignItems: 'center', padding: '15px 40px', background: 'linear-gradient(135deg,#C4963A,#E0B86A,#F5D07A)', color: '#000', fontSize: 15, fontWeight: 800, borderRadius: 12, textDecoration: 'none', letterSpacing: '0.04em', fontFamily: "'Figtree', sans-serif", boxShadow: '0 0 40px rgba(196,150,58,0.2)' },
+  ctaBridgeNote: { fontSize: 11, color: '#525558', fontFamily: "'IBM Plex Mono', monospace" },
+
+  // CTA Bridge Large — prominent mid-page CTA
+  ctaBridgeLarge: { padding: '80px 48px' },
+  ctaBridgeLargeInner: { maxWidth: 600, margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 },
+  ctaBridgeLargeText: { fontSize: 14, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.04em', margin: 0 },
+
+  // FAQ section
+  faq: { padding: '100px 48px', background: '#111111' },
+  faqInner: { maxWidth: 760, margin: '0 auto' },
+  faqTitle: { fontFamily: "'Figtree', sans-serif", fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 900, letterSpacing: '-0.03em', color: '#F2F2F2', margin: '0 0 40px', lineHeight: 1.1 },
+  faqList: { display: 'flex', flexDirection: 'column' },
 
   // Phone mockup
   phoneMockup: { position: 'relative', width: 260, height: 520, background: '#1a1a1a', borderRadius: 36, border: '2px solid rgba(255,255,255,0.1)', overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)' },

@@ -1,7 +1,7 @@
 {
     "meta": {
         "siteTitle": "Marcus Vance — Courses. Podcasts. Intelligence.",
-        "siteDesc": "Download Marcus Vance. 877+ courses, exclusive podcasts, 18 AI agents, P2P distributed network. Powered by ELISE."
+        "siteDesc": "Download Marcus Vance. 877+ courses, exclusive podcasts, P2P distributed network. Powered by ELISE. Free on Android."
     },
     "nav": {
         "formations": "Courses",
@@ -28,7 +28,7 @@
         "line2em": "MARCUS VANCE",
         "line2main": "",
         "line3": "APP.",
-        "sub": "877+ courses. Exclusive podcasts. 18 AI agents. Your node in the P2P intelligence network powered by ELISE.",
+        "sub": "877+ courses. Exclusive podcasts. Offline-ready. Your node in the P2P network powered by ELISE.",
         "ctaPrimary": "Download App",
         "ctaSecondary": "Explore Courses",
         "stat1": "Active users",
@@ -42,28 +42,28 @@
             "phase": "DOWNLOAD",
             "num": "001",
             "title": "Download.\nInstall in seconds.",
-            "desc": "One tap. Available on Windows, macOS, iOS, and Android. Your entire system goes live the moment you install.",
+            "desc": "One tap. APK installs in seconds on Android. Your entire system goes live the moment you install.",
             "tag": "INSTALL"
         },
         {
             "phase": "ACCESS",
             "num": "002",
             "title": "Access\neverything.",
-            "desc": "877+ courses, exclusive podcasts, AI tools — offline-ready and synced across devices. No paywalls, no limits.",
+            "desc": "877+ courses, exclusive podcasts — offline-ready and synced across devices. No paywalls, no limits.",
             "tag": "ACCESS"
         },
         {
             "phase": "EXECUTE",
             "num": "003",
             "title": "Execute.\nImmediately.",
-            "desc": "Apply the frameworks. Run the courses. Listen to the podcasts. Your 18 AI agents handle everything else automatically.",
+            "desc": "Apply the frameworks. Run the courses. Listen to the podcasts. Track your progress. See results.",
             "tag": "EXECUTE"
         },
         {
             "phase": "CONNECT",
             "num": "004",
             "title": "Become\na node.",
-            "desc": "Your device joins the Marcus Vance P2P network. Contribute RAM and memory. Power ELISE. Sovereign distributed intelligence — you own the system.",
+            "desc": "Your device joins the Marcus Vance P2P network. Contribute RAM and bandwidth. Earn credits automatically. Use them to unlock courses and podcasts — completely free.",
             "tag": "NETWORK"
         }
     ],
@@ -118,10 +118,10 @@
         "storage": "MARCUS VANCE — 2026",
         "line1": "DOWNLOAD.",
         "line2": "CONNECT.",
-        "sub": "877+ courses. Exclusive podcasts. 18 AI agents operating on your behalf. Become a node in the ELISE P2P network.",
+        "sub": "877+ courses. Exclusive podcasts. Earn free credits via the P2P network. Available on Android.",
         "primary": "Download App →",
         "secondary": "Explore Courses",
-        "note": "FREE DOWNLOAD · ALL PLATFORMS · OFFLINE-READY"
+        "note": "FREE DOWNLOAD · ANDROID · OFFLINE-READY"
     },
     "formations": {
         "heroLabel": "PREMIUM COURSES",
@@ -169,18 +169,66 @@
         "cat3": "Guarantees",
         "cat4": "Results",
         "items": [
-            { "cat": 1, "q": "How do I access courses after purchase?", "a": "As soon as your order is confirmed, you receive an email with your login credentials. You can start immediately from any device — computer, tablet, or mobile." },
-            { "cat": 1, "q": "Is lifetime access really included?", "a": "Yes, absolutely. Once you purchase, you have lifetime access to the course and all future updates at no extra cost." },
-            { "cat": 1, "q": "Are courses updated regularly?", "a": "Yes. Digital marketing evolves constantly. Our courses are updated at least twice a year to stay aligned with the latest strategies that work." },
-            { "cat": 1, "q": "Can I access courses from multiple devices?", "a": "Yes, your access is personal but multi-device. You can log in from your computer, tablet, and smartphone simultaneously." },
-            { "cat": 2, "q": "What payment methods do you accept?", "a": "Credit card (Visa, Mastercard, Amex), Apple Pay, Google Pay. All transactions are SSL secured via Stripe." },
-            { "cat": 2, "q": "Are there hidden fees?", "a": "None. The displayed price is the final price. No subscription, no monthly fees, no surprises." },
-            { "cat": 2, "q": "Is installment payment available?", "a": "The monthly plan lets you spread the cost over time. You can cancel anytime — no penalty, no questions." },
-            { "cat": 3, "q": "What is your refund policy?", "a": "We offer an unconditional 30-day money-back guarantee on the Lifetime plan. If you are not satisfied within 30 days, you are fully refunded, no questions asked." },
-            { "cat": 3, "q": "Does the guarantee apply to all plans?", "a": "The 30-day guarantee applies to the Lifetime plan. The monthly subscription has no refund guarantee — you can cancel anytime instead." },
-            { "cat": 4, "q": "How quickly can I see results?", "a": "73% of our students report their first measurable results within the first 90 days. This depends on application and time invested." },
-            { "cat": 4, "q": "Do these courses work if I start from zero?", "a": "Absolutely. Many of our best testimonials come from students who started with no experience or audience. Every course starts from the basics." },
-            { "cat": 4, "q": "Is there support if I have questions?", "a": "Yes, every plan includes access to our support team. A human agent reviews every ticket and escalates complex issues within 24h." }
+            {
+                "cat": 1,
+                "q": "How do I access courses after purchase?",
+                "a": "As soon as your order is confirmed, you receive an email with your login credentials. You can start immediately from any device — computer, tablet, or mobile."
+            },
+            {
+                "cat": 1,
+                "q": "Is lifetime access really included?",
+                "a": "Yes, absolutely. Once you purchase, you have lifetime access to the course and all future updates at no extra cost."
+            },
+            {
+                "cat": 1,
+                "q": "Are courses updated regularly?",
+                "a": "Yes. Digital marketing evolves constantly. Our courses are updated at least twice a year to stay aligned with the latest strategies that work."
+            },
+            {
+                "cat": 1,
+                "q": "Can I access courses from multiple devices?",
+                "a": "Yes, your access is personal but multi-device. You can log in from your computer, tablet, and smartphone simultaneously."
+            },
+            {
+                "cat": 2,
+                "q": "What payment methods do you accept?",
+                "a": "Credit card (Visa, Mastercard, Amex), Apple Pay, Google Pay. All transactions are SSL secured via Stripe."
+            },
+            {
+                "cat": 2,
+                "q": "Are there hidden fees?",
+                "a": "None. The displayed price is the final price. No subscription, no monthly fees, no surprises."
+            },
+            {
+                "cat": 2,
+                "q": "Is installment payment available?",
+                "a": "The monthly plan lets you spread the cost over time. You can cancel anytime — no penalty, no questions."
+            },
+            {
+                "cat": 3,
+                "q": "What is your refund policy?",
+                "a": "We offer an unconditional 30-day money-back guarantee on the Lifetime plan. If you are not satisfied within 30 days, you are fully refunded, no questions asked."
+            },
+            {
+                "cat": 3,
+                "q": "Does the guarantee apply to all plans?",
+                "a": "The 30-day guarantee applies to the Lifetime plan. The monthly subscription has no refund guarantee — you can cancel anytime instead."
+            },
+            {
+                "cat": 4,
+                "q": "How quickly can I see results?",
+                "a": "73% of our students report their first measurable results within the first 90 days. This depends on application and time invested."
+            },
+            {
+                "cat": 4,
+                "q": "Do these courses work if I start from zero?",
+                "a": "Absolutely. Many of our best testimonials come from students who started with no experience or audience. Every course starts from the basics."
+            },
+            {
+                "cat": 4,
+                "q": "Is there support if I have questions?",
+                "a": "Yes, every plan includes access to our support team. A human agent reviews every ticket and escalates complex issues within 24h."
+            }
         ]
     },
     "contact": {
@@ -324,20 +372,96 @@
         "noCc": "No credit card required",
         "howTitle": "3 steps. That's all.",
         "howEyebrow": "HOW IT WORKS",
-        "s1n": "01", "s1t": "Download", "s1d": "One tap. The APK installs in seconds on Android.",
-        "s2n": "02", "s2t": "Access Everything", "s2d": "877 courses, 113 podcasts, 18 AI agents. All unlocked instantly.",
-        "s3n": "03", "s3t": "Execute", "s3d": "Apply the frameworks. Track your progress. Build real results.",
+        "s1n": "01",
+        "s1t": "Download",
+        "s1d": "One tap. The APK installs in seconds on Android.",
+        "s2n": "02",
+        "s2t": "Access Everything",
+        "s2d": "877 courses, 113 podcasts. Unlock everything with credits or gems.",
+        "s3n": "03",
+        "s3t": "Execute",
+        "s3d": "Apply the frameworks. Track your progress. Build real results.",
         "featEyebrow": "WHAT YOU GET",
-        "f1t": "877+ Courses", "f1d": "Marketing, funnels, business, mindset — real frameworks for real results.",
-        "f2t": "113 Podcasts", "f2d": "Exclusive audio series. Top operators sharing what actually works.",
-        "f3t": "18 AI Agents", "f3d": "ELISE-powered intelligence. Adapts, recommends, and executes for you.",
-        "statU": "Active Learners", "statC": "Courses", "statR": "App Rating", "statP": "Podcasts",
+        "f1t": "877+ Courses",
+        "f1d": "Marketing, funnels, business, mindset — real frameworks for real results.",
+        "f2t": "113 Podcasts",
+        "f2d": "Exclusive audio series. Top operators sharing what actually works.",
+        "f3t": "18 AI Agents",
+        "f3d": "ELISE-powered intelligence. Adapts, recommends, and executes for you.",
+        "statU": "Active Learners",
+        "statC": "Courses",
+        "statR": "App Rating",
+        "statP": "Podcasts",
         "tEyebrow": "FIELD NOTES — STUDENT RESULTS",
         "tTitle": "Real people. Real results.",
-        "stick": "877 courses · 113 podcasts · 18 AI agents",
+        "stick": "877 courses · 113 podcasts · Free on Android",
         "stickBtn": "Download Free",
         "lastEyebrow": "ONE TAP AWAY",
         "lastNote": "FREE DOWNLOAD · ANDROID · OFFLINE-READY",
-        "proof": "50,000+ learners • 4.9★ rating • Free forever"
+        "proof": "50,000+ learners • 4.9★ rating • Free forever",
+        "appDetailsEyebrow": "INSIDE THE APP",
+        "appDetailsTitle": "5 disciplines. 877 courses.",
+        "appDetailsSub": "Each course is structured into lessons. Complete the quiz to validate each module and progress to the next.",
+        "cat1": "Marketing",
+        "cat1desc": "SEO, paid ads, email, brand strategy",
+        "cat2": "Funnels",
+        "cat2desc": "Conversion, landing pages, lead generation",
+        "cat3": "Business",
+        "cat3desc": "Business systems, strategy & operations",
+        "cat4": "Content",
+        "cat4desc": "Copywriting, video, storytelling",
+        "cat5": "Mindset",
+        "cat5desc": "Productivity, focus, mental models",
+        "podcastDetail": "7 series · 113 episodes · Stream or download offline",
+        "quizBadge": "Quiz with retry + explanations",
+        "offlineBadge": "Offline — no internet needed",
+        "syncBadge": "Progress syncs across all devices",
+        "aiBadge": "AI recommends your next step",
+        "creditsEyebrow": "HOW TO ACCESS CONTENT",
+        "creditsTitle": "Two ways to unlock.",
+        "creditsSub": "Earn free credits by contributing to the P2P network — or buy gems for instant access.",
+        "p2pTitle": "P2P Credits 🪙",
+        "p2pSub": "Earn by contributing",
+        "p2pStep1": "Connect to WiFi + plug in your device",
+        "p2pStep2": "Your phone joins the ELISE P2P distributed network",
+        "p2pStep3": "Earn credits — 6h contribution = 1 course or 1 podcast episode",
+        "p2pStep4": "Credits accumulate automatically while you sleep or work",
+        "p2pGoal": "= free, progressive unlock — no payment required",
+        "creditsFreeLabel": "FREE",
+        "creditsInstantLabel": "INSTANT",
+        "creditsOr": "OR",
+        "gemsTitle": "Gems 💎",
+        "gemsSub": "Instant access",
+        "gemsItem1": "Buy once, use anytime",
+        "gemsItem2": "2 gems to unlock a course",
+        "gemsItem3": "1 gem to unlock a podcast episode",
+        "gemsItem4": "Unlimited plan: unlock everything forever",
+        "gemsCta": "Download free — your phone earns credits while you sleep.",
+        "gemsUnlimitedPrice": "299",
+        "gemsUnlimitedLabel": "UNLIMITED — unlock everything",
+        "aboutEyebrow": "THE STORY",
+        "aboutTitle": "Not a guru. A system builder.",
+        "aboutSub": "Started with nothing. No network, no capital, no mentor. Reverse-engineered what actually works. Built battle-tested systems. 12+ years of execution — documented in 877 courses.",
+        "aboutStat1": "12,354+",
+        "aboutStat1Label": "Entrepreneurs trained",
+        "aboutStat2": "877",
+        "aboutStat2Label": "Premium courses",
+        "aboutStat3": "4.9/5",
+        "aboutStat3Label": "Average rating",
+        "aboutStat4": "6 years",
+        "aboutStat4Label": "Of execution documented",
+        "v1title": "Execution over theory",
+        "v1desc": "Every course produces a concrete output before the final module. No theory without immediate application.",
+        "v2title": "Measurable results",
+        "v2desc": "Revenue, leads, conversions — if it cannot be measured, it does not go in a course.",
+        "v3title": "Zero compromise on quality",
+        "v3desc": "Every course took months to produce. Standards are non-negotiable — students deserve the best.",
+        "v4title": "Access for everyone",
+        "v4desc": "The knowledge that built multi-million dollar businesses should not be locked behind $30k masterminds.",
+        "aboutQuote": "\"Stop studying. Start building.\"",
+        "aboutTimeline2014": "2014 — First online venture. Zero revenue. Self-directed learning begins.",
+        "aboutTimeline2016": "2016 — $10k/month online. Cracked digital advertising. Began documenting systems.",
+        "aboutTimeline2020": "2020 — First course. 300 students in 30 days. The method was proven.",
+        "aboutTimeline2026": "2026 — 877 courses. 12,354+ entrepreneurs. The platform is the mission."
     }
 }
