@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "siteTitle": "Marcus Vance â€” Build Skills That Generate Income",
     "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
@@ -303,5 +303,27 @@
     "save": "保存",
     "saved": "保存済み",
     "noEpisodes": "まだエピソードはありません——またご確認ください。"
-  }
+  },
+    "lp": {
+        "dl": "無料ダウンロード",
+        "dlSub": "Android APK · アカウント不要",
+        "noCc": "クレジットカード不要",
+        "howTitle": "3ステップ。それだけです。",
+        "howEyebrow": "使い方",
+        "s1n": "01", "s1t": "ダウンロード", "s1d": "ワンタップ。APKがAndroidに数秒でインストールされます。",
+        "s2n": "02", "s2t": "すべてにアクセス", "s2d": "877コース、113ポッドキャスト、18 AIエージェント。すべて即時解放。",
+        "s3n": "03", "s3t": "実行", "s3d": "フレームワークを適用。進捗を追跡。実際の結果を構築。",
+        "featEyebrow": "得られるもの",
+        "f1t": "877以上のコース", "f1d": "マーケティング、ファネル、ビジネス、マインドセット — 実際の結果のための実際のフレームワーク。",
+        "f2t": "113ポッドキャスト", "f2d": "独占オーディオシリーズ。トップオペレーターが本当に機能するものを共有。",
+        "f3t": "18 AIエージェント", "f3d": "ELISEインテリジェンス。あなたのために適応し、推薦し、実行します。",
+        "statU": "アクティブ学習者", "statC": "コース", "statR": "アプリ評価", "statP": "ポッドキャスト",
+        "tEyebrow": "フィールドノート — 学生の結果",
+        "tTitle": "実際の人々。実際の結果。",
+        "stick": "877コース · 113ポッドキャスト · 18 AIエージェント",
+        "stickBtn": "無料ダウンロード",
+        "lastEyebrow": "ワンタップ先に",
+        "lastNote": "無料ダウンロード · ANDROID · オフライン対応",
+        "proof": "50,000人以上の学習者 • 4.9★評価 • 永久無料"
+    }
 }

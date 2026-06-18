@@ -1,4 +1,4 @@
-{
+﻿{
     "meta": {
         "siteTitle": "Marcus Vance — Build Skills That Generate Income",
         "siteDesc": "12 400+ entrepreneurs formés. 75 formations premium en marketing digital, funnels, business en ligne."
@@ -317,5 +317,27 @@
         "save": "Sauvegarder",
         "saved": "Sauvegardé",
         "noEpisodes": "Aucun épisode pour le moment — revenez bientôt."
+    },
+    "lp": {
+        "dl": "Télécharger Gratuitement",
+        "dlSub": "APK Android · Aucun compte requis",
+        "noCc": "Aucune carte bancaire requise",
+        "howTitle": "3 étapes. C'est tout.",
+        "howEyebrow": "COMMENT ÇA MARCHE",
+        "s1n": "01", "s1t": "Téléchargez", "s1d": "Un clic. L'APK s'installe en quelques secondes sur Android.",
+        "s2n": "02", "s2t": "Accédez à Tout", "s2d": "877 cours, 113 podcasts, 18 agents IA. Tout débloqué instantanément.",
+        "s3n": "03", "s3t": "Exécutez", "s3d": "Appliquez les frameworks. Suivez vos progrès. Construisez de vrais résultats.",
+        "featEyebrow": "CE QUE TU OBTIENS",
+        "f1t": "877+ Cours", "f1d": "Marketing, funnels, business, mindset — de vrais frameworks pour de vrais résultats.",
+        "f2t": "113 Podcasts", "f2d": "Séries audio exclusives. Les meilleurs opérateurs partagent ce qui fonctionne.",
+        "f3t": "18 Agents IA", "f3d": "Intelligence ELISE. S'adapte, recommande et exécute pour toi.",
+        "statU": "Apprenants Actifs", "statC": "Cours", "statR": "Note App", "statP": "Podcasts",
+        "tEyebrow": "NOTES DE TERRAIN — RÉSULTATS",
+        "tTitle": "De vraies personnes. De vrais résultats.",
+        "stick": "877 cours · 113 podcasts · 18 agents IA",
+        "stickBtn": "Télécharger Gratuitement",
+        "lastEyebrow": "À UN CLIC",
+        "lastNote": "TÉLÉCHARGEMENT GRATUIT · ANDROID · HORS LIGNE",
+        "proof": "50 000+ apprenants • Note 4.9★ • Gratuit"
     }
 }

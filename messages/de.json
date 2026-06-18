@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "siteTitle": "Marcus Vance — Baue Fähigkeiten auf die Einkommen generieren",
     "siteDesc": "12400+ entrepreneurs. 75 premium courses."
@@ -303,5 +303,27 @@
     "save": "Speichern",
     "saved": "Gespeichert",
     "noEpisodes": "Noch keine Folgen — schau bald wieder rein."
-  }
+  },
+    "lp": {
+        "dl": "Kostenlos Herunterladen",
+        "dlSub": "Android APK · Kein Konto erforderlich",
+        "noCc": "Keine Kreditkarte erforderlich",
+        "howTitle": "3 Schritte. Das ist alles.",
+        "howEyebrow": "WIE ES FUNKTIONIERT",
+        "s1n": "01", "s1t": "Herunterladen", "s1d": "Ein Tap. Das APK installiert sich in Sekunden auf Android.",
+        "s2n": "02", "s2t": "Alles Zugreifen", "s2d": "877 Kurse, 113 Podcasts, 18 KI-Agenten. Alles sofort freigeschaltet.",
+        "s3n": "03", "s3t": "Ausführen", "s3d": "Frameworks anwenden. Fortschritt verfolgen. Echte Ergebnisse erzielen.",
+        "featEyebrow": "WAS DU BEKOMMST",
+        "f1t": "877+ Kurse", "f1d": "Marketing, Funnels, Business, Mindset — echte Frameworks für echte Ergebnisse.",
+        "f2t": "113 Podcasts", "f2d": "Exklusive Audioreihen. Top-Operatoren teilen, was wirklich funktioniert.",
+        "f3t": "18 KI-Agenten", "f3d": "ELISE-Intelligenz. Passt sich an, empfiehlt und führt für dich aus.",
+        "statU": "Aktive Lernende", "statC": "Kurse", "statR": "App-Bewertung", "statP": "Podcasts",
+        "tEyebrow": "FELDNOTIZEN — ERGEBNISSE",
+        "tTitle": "Echte Menschen. Echte Ergebnisse.",
+        "stick": "877 Kurse · 113 Podcasts · 18 KI-Agenten",
+        "stickBtn": "Kostenlos Herunterladen",
+        "lastEyebrow": "EINEN TAP ENTFERNT",
+        "lastNote": "KOSTENLOSER DOWNLOAD · ANDROID · OFFLINE",
+        "proof": "50.000+ Lernende • Bewertung 4,9★ • Kostenlos"
+    }
 }

@@ -317,5 +317,27 @@
         "save": "Save",
         "saved": "Saved",
         "noEpisodes": "No episodes yet — check back soon."
+    },
+    "lp": {
+        "dl": "Download Free",
+        "dlSub": "Android APK · No account needed",
+        "noCc": "No credit card required",
+        "howTitle": "3 steps. That's all.",
+        "howEyebrow": "HOW IT WORKS",
+        "s1n": "01", "s1t": "Download", "s1d": "One tap. The APK installs in seconds on Android.",
+        "s2n": "02", "s2t": "Access Everything", "s2d": "877 courses, 113 podcasts, 18 AI agents. All unlocked instantly.",
+        "s3n": "03", "s3t": "Execute", "s3d": "Apply the frameworks. Track your progress. Build real results.",
+        "featEyebrow": "WHAT YOU GET",
+        "f1t": "877+ Courses", "f1d": "Marketing, funnels, business, mindset — real frameworks for real results.",
+        "f2t": "113 Podcasts", "f2d": "Exclusive audio series. Top operators sharing what actually works.",
+        "f3t": "18 AI Agents", "f3d": "ELISE-powered intelligence. Adapts, recommends, and executes for you.",
+        "statU": "Active Learners", "statC": "Courses", "statR": "App Rating", "statP": "Podcasts",
+        "tEyebrow": "FIELD NOTES — STUDENT RESULTS",
+        "tTitle": "Real people. Real results.",
+        "stick": "877 courses · 113 podcasts · 18 AI agents",
+        "stickBtn": "Download Free",
+        "lastEyebrow": "ONE TAP AWAY",
+        "lastNote": "FREE DOWNLOAD · ANDROID · OFFLINE-READY",
+        "proof": "50,000+ learners • 4.9★ rating • Free forever"
     }
 }

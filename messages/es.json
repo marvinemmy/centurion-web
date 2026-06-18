@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "siteTitle": "Marcus Vance — Construye Habilidades que Generan Ingresos",
     "siteDesc": "12400+ entrepreneurs. 75 premium courses."
@@ -303,5 +303,27 @@
     "save": "Guardar",
     "saved": "Guardado",
     "noEpisodes": "Aún no hay episodios — vuelve pronto."
-  }
+  },
+    "lp": {
+        "dl": "Descargar Gratis",
+        "dlSub": "APK Android · Sin cuenta requerida",
+        "noCc": "Sin tarjeta de crédito requerida",
+        "howTitle": "3 pasos. Eso es todo.",
+        "howEyebrow": "CÓMO FUNCIONA",
+        "s1n": "01", "s1t": "Descarga", "s1d": "Un toque. El APK se instala en segundos en Android.",
+        "s2n": "02", "s2t": "Accede a Todo", "s2d": "877 cursos, 113 podcasts, 18 agentes IA. Todo desbloqueado al instante.",
+        "s3n": "03", "s3t": "Ejecuta", "s3d": "Aplica los frameworks. Rastrea tu progreso. Construye resultados reales.",
+        "featEyebrow": "LO QUE OBTIENES",
+        "f1t": "877+ Cursos", "f1d": "Marketing, funnels, negocios, mentalidad — frameworks reales para resultados reales.",
+        "f2t": "113 Podcasts", "f2d": "Series de audio exclusivas. Los mejores operadores comparten lo que funciona.",
+        "f3t": "18 Agentes IA", "f3d": "Inteligencia ELISE. Se adapta, recomienda y ejecuta por ti.",
+        "statU": "Estudiantes Activos", "statC": "Cursos", "statR": "Calificación App", "statP": "Podcasts",
+        "tEyebrow": "NOTAS DE CAMPO — RESULTADOS",
+        "tTitle": "Personas reales. Resultados reales.",
+        "stick": "877 cursos · 113 podcasts · 18 agentes IA",
+        "stickBtn": "Descargar Gratis",
+        "lastEyebrow": "A UN TAP",
+        "lastNote": "DESCARGA GRATUITA · ANDROID · OFFLINE",
+        "proof": "50,000+ estudiantes • Calificación 4.9★ • Gratis"
+    }
 }

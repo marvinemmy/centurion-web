@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "siteTitle": "Marcus Vance â€” Build Skills That Generate Income",
     "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
@@ -303,5 +303,27 @@
     "save": "저장",
     "saved": "저장됨",
     "noEpisodes": "아직 에피소드가 없습니다 — 곧 다시 확인하세요."
-  }
+  },
+    "lp": {
+        "dl": "무료 다운로드",
+        "dlSub": "Android APK · 계정 불필요",
+        "noCc": "신용카드 불필요",
+        "howTitle": "3단계. 그게 전부입니다.",
+        "howEyebrow": "사용 방법",
+        "s1n": "01", "s1t": "다운로드", "s1d": "한 번 탭. APK가 Android에 몇 초 안에 설치됩니다.",
+        "s2n": "02", "s2t": "모두 접근", "s2d": "877개 강좌, 113개 팟캐스트, 18개 AI 에이전트. 즉시 모두 잠금 해제.",
+        "s3n": "03", "s3t": "실행", "s3d": "프레임워크 적용. 진행 상황 추적. 실제 결과 구축.",
+        "featEyebrow": "받을 수 있는 것",
+        "f1t": "877개+ 강좌", "f1d": "마케팅, 퍼널, 비즈니스, 마인드셋 — 실제 결과를 위한 실제 프레임워크.",
+        "f2t": "113개 팟캐스트", "f2d": "독점 오디오 시리즈. 최고의 운영자들이 실제 작동하는 것을 공유합니다.",
+        "f3t": "18개 AI 에이전트", "f3d": "ELISE 지능. 당신을 위해 적응하고 추천하고 실행합니다.",
+        "statU": "활성 학습자", "statC": "강좌", "statR": "앱 평점", "statP": "팟캐스트",
+        "tEyebrow": "현장 노트 — 학생 결과",
+        "tTitle": "실제 사람들. 실제 결과.",
+        "stick": "877개 강좌 · 113개 팟캐스트 · 18개 AI 에이전트",
+        "stickBtn": "무료 다운로드",
+        "lastEyebrow": "한 탭 거리에",
+        "lastNote": "무료 다운로드 · ANDROID · 오프라인 가능",
+        "proof": "50,000명+ 학습자 • 4.9★ 평점 • 영구 무료"
+    }
 }
