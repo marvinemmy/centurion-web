@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
-const HIDDEN_PATHS = ['/dashboard', '/checkout', '/login', '/forgot-password']
+const HIDDEN_PATHS = ['/dashboard', '/checkout', '/login', '/forgot-password', '/l/', '/lp/']
 
 interface Props {
   courseCount?:  number
@@ -19,7 +19,7 @@ export default function StickyBar({ courseCount: _courseCount = 75 }: Props) {
   const isHidden = HIDDEN_PATHS.some(p => pathname.startsWith(p))
 
   useEffect(() => {
-    const fn = () => setVisible(window.scrollY > 500)
+    const fn = () => setVisible(window.scrollY > 200)
     window.addEventListener('scroll', fn, { passive: true })
     fn()
     return () => window.removeEventListener('scroll', fn)

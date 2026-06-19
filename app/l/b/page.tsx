@@ -61,6 +61,21 @@ const RESULTS = [
   { q: 'ROI over the last 12 months is 847%. Best investment of my career.', n: 'Aïcha N.', role: 'Digital agency', badge: '×8.5 ROI', init: 'AN', study: '06' },
 ]
 
+const PAIN_POINTS = [
+  { num: '01', headline: 'You\'ve been "preparing" for months.', body: 'More content. More notes. More plans. Your revenue hasn\'t moved.' },
+  { num: '02', headline: 'You have tools. Not a system.', body: 'Three half-finished courses, 12 apps, and zero execution infrastructure.' },
+  { num: '03', headline: 'You know what to do.', body: 'The gap isn\'t knowledge. It\'s the absence of a framework that forces action.' },
+  { num: '04', headline: 'Your competitors aren\'t waiting.', body: 'While you\'re "getting ready," operators in this system are already scaling.' },
+]
+
+const FAQ_ITEMS = [
+  { q: 'Is it actually free?', a: 'Yes. 100% free. No subscription, no credit card, no hidden fees. Download, open the first module, and start executing.' },
+  { q: 'Does it really work?', a: '12,400+ operators trained. Results on record: +$11k/month, ×90 audience growth, CPL reduced 81%. The proof is in the section above.' },
+  { q: 'Why is it free?', a: 'Marcus built the network on one principle: prove the system works first. Your results are the only marketing that matters. No ads, no upsells.' },
+  { q: 'How long before I see results?', a: 'The fastest operators see traction in 2–4 weeks. The diagnostic module tells you exactly where to start based on your situation.' },
+  { q: 'What if it\'s not for me?', a: 'Uninstall in 10 seconds. No card required, no commitment, no cancellation flow. Zero risk — by design.' },
+]
+
 const MQ = ['STOP PREPARING','START EXECUTING','1,400+ COURSES','AI ADVISOR','P2P NETWORK','FREE DOWNLOAD','ANDROID APK','INSTANT ACCESS','ZERO FRICTION','REAL RESULTS']
 
 export default function LandingBPage() {
@@ -93,7 +108,11 @@ export default function LandingBPage() {
               <DownloadButtons size="lg" />
               <Link href="/about" className="btn-outline" style={{ fontSize: 14 }}>About Marcus Vance</Link>
             </div>
-            <p className="cat-num lb-hero-note">Free download · Android APK · No credit card required</p>
+            <div className="lb-hero-trust">
+              {['Free download', 'No credit card required', 'Instant access', 'Android APK'].map((item, i) => (
+                <span key={i} className="lb-trust-chip"><span className="lb-trust-check">✓</span>{item}</span>
+              ))}
+            </div>
           </ClipReveal>
         </div>
       </section>
@@ -106,6 +125,37 @@ export default function LandingBPage() {
           ))}
         </div>
       </div>
+
+      {/* ── PROBLEM/PAIN ─────────────────── */}
+      <section className="lb-pain-section">
+        <div className="lb-pain-eyebrow">
+          <ClipReveal direction="left">
+            <span className="cat-num">THE PROBLEM</span>
+          </ClipReveal>
+          <div className="lb-pain-rule" />
+        </div>
+        <div className="container lb-pain-headline-wrap">
+          <AnimatedText
+            html={`You know what to do.<br><em class="grad-text" style="font-style:normal">You're not doing it.</em>`}
+            as="h2"
+            className="lb-pain-title"
+            by="words"
+            stagger={0.06}
+            triggerStart="top 88%"
+          />
+        </div>
+        {PAIN_POINTS.map((p, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.05}>
+            <div className="lb-pain-row">
+              <span className="lb-pain-num">{p.num}</span>
+              <div className="lb-pain-content">
+                <h3 className="lb-pain-h3">{p.headline}</h3>
+                <p className="lb-pain-body">{p.body}</p>
+              </div>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
 
       {/* ── STATEMENT ────────────────────── */}
       <section className="lb-stmt">
@@ -264,6 +314,48 @@ export default function LandingBPage() {
             </div>
           </ClipReveal>
         ))}
+      </section>
+
+      {/* ── FAQ ──────────────────────────── */}
+      <section className="lb-faq-section">
+        <div className="lb-faq-header">
+          <ClipReveal direction="up">
+            <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>06 / FREQUENTLY ASKED</span>
+            <h2 className="lb-faq-title">
+              Before you<br />
+              <em className="grad-text" style={{ fontStyle: 'normal' }}>download.</em>
+            </h2>
+          </ClipReveal>
+        </div>
+        {FAQ_ITEMS.map((item, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.04}>
+            <div className="lb-faq-row">
+              <p className="lb-faq-q">{item.q}</p>
+              <p className="lb-faq-a">{item.a}</p>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
+
+      {/* ── GUARANTEE ────────────────────── */}
+      <section className="lb-guarantee-section">
+        <div className="container">
+          <ClipReveal direction="fade">
+            <div className="lb-guarantee-inner">
+              <div className="lb-guarantee-icon">
+                <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                  <path d="M12 1L23 5.5V14C23 20.5 18.5 26 12 27.5C5.5 26 1 20.5 1 14V5.5L12 1Z" stroke="currentColor" strokeWidth="1.2" fill="none"/>
+                  <path d="M7 14l3.5 3.5L17 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className="lb-guarantee-text">
+                <p className="lb-guarantee-headline">Zero risk. By design.</p>
+                <p className="lb-guarantee-sub">No credit card · No commitment · Uninstall in 10 seconds · Free forever</p>
+              </div>
+              <DownloadButtons size="sm" />
+            </div>
+          </ClipReveal>
+        </div>
       </section>
 
       {/* ── APP SECTION ─────────────────── */}
@@ -491,6 +583,41 @@ export default function LandingBPage() {
         .lb-fcta-sub { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 500px; margin-bottom: 32px; }
         .lb-fcta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
+        /* TRUST CHIPS */
+        .lb-hero-trust { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+        .lb-trust-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--fg2); text-transform: uppercase; }
+        .lb-trust-check { color: var(--gold2); font-size: 12px; font-weight: 700; }
+
+        /* PROBLEM/PAIN */
+        .lb-pain-section { border-top: 1px solid var(--border); }
+        .lb-pain-eyebrow { display: flex; align-items: center; gap: 24px; padding: 40px var(--page-px,48px); border-bottom: 1px solid var(--border); }
+        .lb-pain-rule { flex: 1; height: 1px; background: var(--border); }
+        .lb-pain-headline-wrap { padding: 72px var(--page-px,48px) 48px; }
+        .lb-pain-title { font-family: var(--H); font-size: clamp(36px,5vw,72px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; }
+        .lb-pain-row { display: grid; grid-template-columns: 80px 1fr; align-items: start; gap: 32px; padding: 32px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .lb-pain-row:hover { background: var(--glass); }
+        .lb-pain-num { font-family: var(--MONO); font-size: clamp(28px,4vw,48px); font-weight: 400; color: rgba(196,150,58,.2); letter-spacing: -.04em; line-height: 1.1; }
+        .lb-pain-content { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+        .lb-pain-h3 { font-family: var(--H); font-size: clamp(18px,2.2vw,26px); font-weight: 800; letter-spacing: -.03em; color: var(--fg); }
+        .lb-pain-body { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 540px; }
+
+        /* FAQ */
+        .lb-faq-section { border-top: 1px solid var(--border); background: var(--bg1); }
+        .lb-faq-header { padding: 72px var(--page-px,48px) 48px; border-bottom: 1px solid var(--border); }
+        .lb-faq-title { font-family: var(--H); font-size: clamp(36px,5vw,68px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; margin-top: 12px; }
+        .lb-faq-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; padding: 36px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .lb-faq-row:hover { background: var(--glass); }
+        .lb-faq-q { font-family: var(--H); font-size: clamp(16px,1.6vw,22px); font-weight: 800; letter-spacing: -.025em; color: var(--fg); }
+        .lb-faq-a { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+        /* GUARANTEE */
+        .lb-guarantee-section { padding: 48px 0; border-top: 1px solid var(--border); }
+        .lb-guarantee-inner { display: flex; align-items: center; gap: 24px; padding: 32px 40px; border: 1px solid rgba(196,150,58,.2); border-radius: 16px; background: rgba(196,150,58,.04); flex-wrap: wrap; }
+        .lb-guarantee-icon { color: var(--gold2); flex-shrink: 0; }
+        .lb-guarantee-text { flex: 1; min-width: 200px; }
+        .lb-guarantee-headline { font-family: var(--H); font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--fg); margin-bottom: 4px; }
+        .lb-guarantee-sub { font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
         /* RESPONSIVE */
         @media (max-width: 1000px) {
           .lb-stmt-layout { grid-template-columns: 1fr; }
@@ -506,6 +633,8 @@ export default function LandingBPage() {
           .lb-app-mockup { display: none; }
           .lb-trow { grid-template-columns: 48px 44px 1fr auto; gap: 20px; }
           .lb-trow-quote { display: none; }
+          .lb-faq-row { grid-template-columns: 1fr; gap: 12px; }
+          .lb-guarantee-inner { gap: 16px; padding: 24px; }
         }
         @media (max-width: 768px) {
           .lb-disc-row { grid-template-columns: 64px 1fr auto; gap: 20px; padding: 24px var(--page-px,32px); }
@@ -519,6 +648,10 @@ export default function LandingBPage() {
           .lb-stmt-h2 { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
           .lb-fcta-section { padding: 100px 0; }
           .lb-fcta-title { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
+          .lb-pain-row { grid-template-columns: 1fr; gap: 8px; }
+          .lb-pain-num { font-size: 22px; }
+          .lb-pain-headline-wrap { padding: 48px var(--page-px,24px) 32px; }
+          .lb-hero-trust { gap: 10px; }
         }
         @media (max-width: 480px) {
           .lb-disc-row { grid-template-columns: 44px 1fr auto; gap: 12px; }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import OSDownloadCTA, { OSBottomCTA } from '@/components/OSDownloadCTA'
 
 export const revalidate = 86400
 
@@ -47,28 +48,7 @@ export default function DownloadPage() {
       <section className="dl-platforms">
         <div className="container">
           <div className="dl-single-wrap">
-            <div className="dl-card glass-card dl-card--android">
-              <div className="dl-card-icon">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M3.18 23.76c.38.21.8.24 1.18.09L14.5 12 4.36.15C3.98.0 3.56.03 3.18.24 2.42.68 2 1.52 2 2.5v19c0 .98.42 1.82 1.18 2.26zM16.5 13.5l2.76 2.77-9.35 5.29L16.5 13.5zm2.76-5.77L16.5 10.5 9.91 2.44l9.35 5.29zM21.5 10.5c.83.48 1 1.08 1 1.5s-.17 1.02-1 1.5l-2.5 1.5-3-3 3-3 2.5 1.5z" />
-                </svg>
-              </div>
-              <div className="dl-card-platform cat-num">ANDROID</div>
-              <div className="dl-card-label">APK Direct Download</div>
-              <div className="dl-card-desc">
-                Download the APK file directly to your Android device. No Play Store required.
-              </div>
-              <a href="https://github.com/marvinemmy/marcus-vance-network/releases/latest/download/marcus-vance-latest.apk" className="dl-btn btn-gold" download>
-                Download APK ↓
-              </a>
-              <div className="dl-nocc-badge">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="11" width="18" height="11" rx="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-                No credit card required
-              </div>
-            </div>
+            <OSDownloadCTA />
           </div>
         </div>
       </section>
@@ -121,14 +101,7 @@ export default function DownloadPage() {
             <h2 className="dl-bottom-cta-title">Ready to start?</h2>
             <p className="dl-bottom-cta-sub">Direct APK — no Play Store, no credit card.</p>
           </div>
-          <a
-            href="https://github.com/marvinemmy/marcus-vance-network/releases/latest/download/marcus-vance-latest.apk"
-            className="dl-btn btn-gold"
-            download
-            style={{ width: 'auto', padding: '16px 40px' }}
-          >
-            Download APK ↓
-          </a>
+          <OSBottomCTA />
         </div>
       </section>
 

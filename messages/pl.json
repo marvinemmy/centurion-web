@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Marcus Vance â€” Build Skills That Generate Income",
+    "siteTitle": "Marcus Vance — Build Skills That Generate Income",
     "siteDesc": "12,400+ trained entrepreneurs. 75 premium courses in digital marketing, funnels, online business."
   },
   "nav": {
@@ -10,7 +10,7 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "contact": "Contact",
-    "cta": "GET STARTED â†’",
+    "cta": "GET STARTED →",
     "tag": "EDITION 2026",
     "podcast": "Podcast",
     "about": "O nas",
@@ -21,14 +21,14 @@
     "home": "Strona główna"
   },
   "hero": {
-    "phase": "PHASE â€” 001",
+    "phase": "PHASE — 001",
     "phaseLabel": "LEARN / EXECUTE / SCALE / PROFIT",
     "line1main": "BUILD",
     "line1alt": " SKILLS",
     "line2em": "THAT",
     "line2main": " GENERATE",
     "line3": "INCOME.",
-    "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset â€” everything you need to level up.",
+    "sub": "12,400+ entrepreneurs have transformed their lives. Digital marketing, funnels, mindset — everything you need to level up.",
     "ctaPrimary": "Explore courses",
     "ctaSecondary": "See results",
     "stat1": "Trained students",
@@ -42,7 +42,7 @@
       "phase": "PHASE/LEARN",
       "num": "001",
       "title": "Master the\nfundamentals.",
-      "desc": "Each course goes from solid basics to advanced strategies. No vague content â€” only actionable systems.",
+      "desc": "Each course goes from solid basics to advanced strategies. No vague content — only actionable systems.",
       "tag": "FOUNDATIONS"
     },
     {
@@ -68,12 +68,12 @@
     }
   ],
   "courses": {
-    "sectionLabel": "ARTIFACT â€” SELECTED WORK",
+    "sectionLabel": "ARTIFACT — SELECTED WORK",
     "sectionTitle": "75 courses.",
     "sectionTitleEm": "Real results.",
-    "sectionSub": "Each course is designed for measurable results. Marketing, funnels, mindset â€” everything you need.",
-    "exploreAll": "EXPLORE ALL 75 COURSES â†’",
-    "access": "ACCESS â†’",
+    "sectionSub": "Each course is designed for measurable results. Marketing, funnels, mindset — everything you need.",
+    "exploreAll": "EXPLORE ALL 75 COURSES →",
+    "access": "ACCESS →",
     "cats": {
       "marketing": "MARKETING",
       "funnels": "FUNNELS",
@@ -83,7 +83,7 @@
     }
   },
   "modules": {
-    "sectionLabel": "MODULES â€” FULL CATALOGUE",
+    "sectionLabel": "MODULES — FULL CATALOGUE",
     "sectionTitle": "Everything you need\nto succeed online.",
     "methodLabel": "METODA — CZTERY FAZY",
     "disc001": "SEO, płatne reklamy, email, strategia marki",
@@ -93,46 +93,46 @@
     "disc005": "Produktywność, skupienie, modele mentalne"
   },
   "statement": {
-    "catNum": "CAT â€” 1.07",
+    "catNum": "CAT — 1.07",
     "line1": "KNOWLEDGE",
     "line2": "CONVERTS TO",
     "line3": "INCOME.",
     "sub": "We don't sell courses. We sell systems that generate revenue. The difference is fundamental."
   },
   "testimonials": {
-    "sectionLabel": "FIELD NOTES â€” STUDENT RESULTS",
+    "sectionLabel": "FIELD NOTES — STUDENT RESULTS",
     "sectionTitle": "They built",
     "sectionTitleEm": "their empire.",
-    "seeAll": "SEE ALL RESULTS â†’"
+    "seeAll": "SEE ALL RESULTS →"
   },
   "blog": {
-    "sectionLabel": "WRITTEN FRAGMENTS â€” INSIGHTS",
+    "sectionLabel": "WRITTEN FRAGMENTS — INSIGHTS",
     "sectionTitle": "Latest",
     "sectionTitleEm": "articles.",
-    "readAll": "READ ALL â†’",
-    "read": "READ â†’",
+    "readAll": "READ ALL →",
+    "read": "READ →",
     "relatedArticles": "Powiązane artykuły",
     "readArticle": "CZYTAJ ARTYKUŁ →"
   },
   "cta": {
-    "storage": "VERTICAL STORAGE â€” 2026",
+    "storage": "VERTICAL STORAGE — 2026",
     "line1": "START LEARNING.",
     "line2": "STOP WAITING.",
     "sub": "Every day without action is a day of lost revenue. Join the 12,400 entrepreneurs who chose to build.",
-    "primary": "Access courses â†’",
+    "primary": "Access courses →",
     "secondary": "See pricing",
-    "note": "30-DAY GUARANTEE Â· IMMEDIATE ACCESS Â· NO COMMITMENT"
+    "note": "30-DAY GUARANTEE · IMMEDIATE ACCESS · NO COMMITMENT"
   },
   "formations": {
     "heroLabel": "PREMIUM COURSES",
     "heroTitle": "courses.",
     "heroTitleEm": "To change everything.",
-    "heroSub": "From marketing to mindset â€” every skill you need to build a profitable online business.",
+    "heroSub": "From marketing to mindset — every skill you need to build a profitable online business.",
     "all": "All",
     "search": "Search a course...",
     "count": "{n} course",
     "countPlural": "{n} courses",
-    "access": "ACCESS â†’",
+    "access": "ACCESS →",
     "empty": "No courses found",
     "reset": "Reset",
     "sort": "SORTUJ",
@@ -163,7 +163,7 @@
     "heroSub": "The most frequently asked questions about our courses, our method, and our guarantees.",
     "otherQ": "Have more questions?",
     "teamReply": "Our team responds within 24 business hours.",
-    "contactCta": "Contact support â†’",
+    "contactCta": "Contact support →",
     "cat1": "Kursy i Dostęp",
     "cat2": "Płatność i Ceny",
     "cat3": "Gwarancje",
@@ -178,7 +178,7 @@
     "emailLabel": "Your email",
     "subjectLabel": "Subject",
     "messageLabel": "Your message",
-    "send": "Send message â†’",
+    "send": "Send message →",
     "sending": "Sending...",
     "successTitle": "Message sent!",
     "successSub": "We'll get back to you within 24 hours. In the meantime, explore our courses.",

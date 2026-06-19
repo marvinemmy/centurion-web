@@ -56,7 +56,7 @@ const MARQUEE = [
 
 const STEPS = [
   { n: '01', title: 'Download.', body: 'One tap. Android APK — direct install, no Play Store friction. Live in under 60 seconds.' },
-  { n: '02', title: 'Access everything.', body: '1,400+ courses, exclusive podcasts, AI advisor, P2P network. Zero paywalls once you are in.' },
+  { n: '02', title: 'Access everything.', body: '877+ courses, exclusive podcasts, AI advisor, P2P network. Zero paywalls once you are in.' },
   { n: '03', title: 'Execute daily.', body: 'Apply the frameworks. Run the courses. Your AI advisor optimises the path and handles the noise.' },
   { n: '04', title: 'Scale.', body: 'The system compounds. Results accelerate over time. Every day of execution extends your lead.' },
 ]
@@ -148,7 +148,7 @@ export default function LandingB() {
 
       {/* METRICS */}
       <section className="lb2-metrics" ref={metricsRef}>
-        <MetricBlock val={1400} suffix="+" label="Courses" sub="available instantly" active={metricsInView} />
+        <MetricBlock val={877} suffix="+" label="Courses" sub="available instantly" active={metricsInView} />
         <MetricBlock val={60} suffix="s" label="To first lesson" sub="from download" active={metricsInView} />
         <MetricBlock val={90} suffix="" label="Days to results" sub="avg operator" active={metricsInView} />
         <MetricBlock val={340} suffix="%" label="Output increase" sub="90-day avg" active={metricsInView} />

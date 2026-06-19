@@ -30,6 +30,9 @@ export default function Nav() {
 
   useEffect(() => { setMenuOpen(false); setOpenDropdown(null) }, [pathname])
 
+  const LP_PATHS = ['/l/', '/lp/']
+  const isLandingPage = LP_PATHS.some(p => pathname.startsWith(p))
+
   const links = [
     { href: '/about',     label: t('about') },
     { href: '/blog',      label: t('blog') },
@@ -37,6 +40,8 @@ export default function Nav() {
     { href: '/intelligence', label: 'ELISE' },
     { href: '/download',  label: 'Download' },
   ]
+
+  if (isLandingPage) return null
 
   const featuredLocales = ['en', 'fr', 'es', 'de', 'it', 'pt', 'ar', 'zh', 'ja', 'ko']
   const otherLocales = (locales as unknown as string[]).filter(l => !featuredLocales.includes(l))

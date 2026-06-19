@@ -143,6 +143,102 @@ new_keys = {
     }
 }
 
+new_keys_fr_es_de_pt = {
+    'fr': {
+        'appDetailsEyebrow': "DANS L'APPLICATION", 'appDetailsTitle': '5 disciplines. 877 cours.',
+        'appDetailsSub': "Chaque cours est structuré en leçons. Valide le quiz de chaque module pour progresser.",
+        'cat1': 'Marketing', 'cat1desc': 'SEO, publicités, email, stratégie de marque',
+        'cat2': 'Funnels', 'cat2desc': 'Conversion, landing pages, génération de leads',
+        'cat3': 'Business', 'cat3desc': "Systèmes business, stratégie & opérations",
+        'cat4': 'Contenu', 'cat4desc': 'Copywriting, vidéo, storytelling',
+        'cat5': 'Mindset', 'cat5desc': 'Productivité, focus, modèles mentaux',
+        'podcastDetail': '7 séries · 113 épisodes · Stream ou télécharge hors ligne',
+        'quizBadge': 'Quiz avec retry + explications', 'offlineBadge': "Hors ligne — pas d'internet nécessaire",
+        'syncBadge': 'Progression synchronisée sur tous les appareils', 'aiBadge': "L'IA recommande ta prochaine étape",
+        'creditsEyebrow': 'COMMENT ACCÉDER AU CONTENU', 'creditsTitle': 'Deux façons de débloquer.',
+        'creditsSub': 'Gagne des crédits gratuits en contribuant au réseau P2P — ou achète des gems pour un accès instantané.',
+        'p2pTitle': 'Crédits P2P 🪙', 'p2pSub': 'Gagne en contribuant',
+        'p2pStep1': 'Connecte-toi au WiFi + branche ton appareil', 'p2pStep2': 'Ton téléphone rejoint le réseau distribué ELISE P2P',
+        'p2pStep3': 'Gagne des 🪙 crédits pour chaque heure contribuée', 'p2pStep4': 'Débloque cours (10-100 🪙) ou podcasts (5 🪙)',
+        'p2pGoal': '= débloquer TOUT le contenu de la plateforme',
+        'creditsFreeLabel': 'GRATUIT', 'creditsInstantLabel': 'INSTANTANÉ', 'creditsOr': 'OU',
+        'gemsTitle': 'Gems 💎', 'gemsSub': 'Accès instantané',
+        'gemsItem1': 'Achète une fois, utilise à tout moment', 'gemsItem2': '2 💎 par cours',
+        'gemsItem3': '1 💎 par série podcast', 'gemsItem4': 'Aucun abonnement nécessaire',
+        'gemsCta': 'Télécharge gratuitement — gagne des crédits pendant que tu dors.'
+    },
+    'es': {
+        'appDetailsEyebrow': 'DENTRO DE LA APP', 'appDetailsTitle': '5 disciplinas. 877 cursos.',
+        'appDetailsSub': 'Cada curso está estructurado en lecciones. Completa el quiz de cada módulo para avanzar.',
+        'cat1': 'Marketing', 'cat1desc': 'SEO, anuncios, email, estrategia de marca',
+        'cat2': 'Funnels', 'cat2desc': 'Conversión, landing pages, generación de leads',
+        'cat3': 'Negocios', 'cat3desc': 'Sistemas de negocio, estrategia y operaciones',
+        'cat4': 'Contenido', 'cat4desc': 'Copywriting, video, storytelling',
+        'cat5': 'Mentalidad', 'cat5desc': 'Productividad, enfoque, modelos mentales',
+        'podcastDetail': '7 series · 113 episodios · Stream o descarga sin conexión',
+        'quizBadge': 'Quiz con reintento + explicaciones', 'offlineBadge': 'Offline — sin internet necesario',
+        'syncBadge': 'Progreso sincronizado en todos los dispositivos', 'aiBadge': 'La IA recomienda tu próximo paso',
+        'creditsEyebrow': 'CÓMO ACCEDER AL CONTENIDO', 'creditsTitle': 'Dos formas de desbloquear.',
+        'creditsSub': 'Gana créditos gratis contribuyendo a la red P2P — o compra gems para acceso instantáneo.',
+        'p2pTitle': 'Créditos P2P 🪙', 'p2pSub': 'Gana contribuyendo',
+        'p2pStep1': 'Conéctate a WiFi + enchúfalo', 'p2pStep2': 'Tu teléfono se une a la red distribuida ELISE P2P',
+        'p2pStep3': 'Gana 🪙 créditos por cada hora contribuida', 'p2pStep4': 'Desbloquea cursos (10-100 🪙) o podcasts (5 🪙)',
+        'p2pGoal': '= desbloquear TODO el contenido de la plataforma',
+        'creditsFreeLabel': 'GRATIS', 'creditsInstantLabel': 'INSTANTÁNEO', 'creditsOr': 'O',
+        'gemsTitle': 'Gems 💎', 'gemsSub': 'Acceso instantáneo',
+        'gemsItem1': 'Compra una vez, usa en cualquier momento', 'gemsItem2': '2 💎 por curso',
+        'gemsItem3': '1 💎 por serie de podcast', 'gemsItem4': 'Sin suscripción necesaria',
+        'gemsCta': 'Descarga gratis — gana créditos mientras duermes.'
+    },
+    'de': {
+        'appDetailsEyebrow': 'IN DER APP', 'appDetailsTitle': '5 Disziplinen. 877 Kurse.',
+        'appDetailsSub': 'Jeder Kurs ist in Lektionen strukturiert. Bestehe das Quiz jedes Moduls, um voranzukommen.',
+        'cat1': 'Marketing', 'cat1desc': 'SEO, Werbung, E-Mail, Markenstrategie',
+        'cat2': 'Funnels', 'cat2desc': 'Conversion, Landing Pages, Lead-Generierung',
+        'cat3': 'Business', 'cat3desc': 'Business-Systeme, Strategie & Betrieb',
+        'cat4': 'Content', 'cat4desc': 'Copywriting, Video, Storytelling',
+        'cat5': 'Mindset', 'cat5desc': 'Produktivität, Fokus, mentale Modelle',
+        'podcastDetail': '7 Serien · 113 Episoden · Streamen oder offline herunterladen',
+        'quizBadge': 'Quiz mit Wiederholung + Erklärungen', 'offlineBadge': 'Offline — kein Internet erforderlich',
+        'syncBadge': 'Fortschritt auf allen Geräten synchronisiert', 'aiBadge': 'KI empfiehlt deinen nächsten Schritt',
+        'creditsEyebrow': 'WIE DU AUF INHALTE ZUGREIFST', 'creditsTitle': 'Zwei Wege zum Entsperren.',
+        'creditsSub': 'Verdiene kostenlose Credits durch P2P-Beiträge — oder kaufe Gems für sofortigen Zugang.',
+        'p2pTitle': 'P2P Credits 🪙', 'p2pSub': 'Verdiene durch Beiträge',
+        'p2pStep1': 'WLAN verbinden + Gerät aufladen', 'p2pStep2': 'Dein Telefon tritt dem ELISE P2P-Netzwerk bei',
+        'p2pStep3': 'Verdiene 🪙 für jede beigetragene Stunde', 'p2pStep4': 'Entsperre Kurse (10-100 🪙) oder Podcasts (5 🪙)',
+        'p2pGoal': '= ALLES auf der Plattform entsperren',
+        'creditsFreeLabel': 'KOSTENLOS', 'creditsInstantLabel': 'SOFORT', 'creditsOr': 'ODER',
+        'gemsTitle': 'Gems 💎', 'gemsSub': 'Sofortiger Zugang',
+        'gemsItem1': 'Einmal kaufen, jederzeit verwenden', 'gemsItem2': '2 💎 pro Kurs',
+        'gemsItem3': '1 💎 pro Podcast-Serie', 'gemsItem4': 'Kein Abonnement nötig',
+        'gemsCta': 'Kostenlos herunterladen — verdiene Credits während du schläfst.'
+    },
+    'pt': {
+        'appDetailsEyebrow': 'DENTRO DO APP', 'appDetailsTitle': '5 disciplinas. 877 cursos.',
+        'appDetailsSub': 'Cada curso é estruturado em lições. Complete o quiz de cada módulo para avançar.',
+        'cat1': 'Marketing', 'cat1desc': 'SEO, anúncios, email, estratégia de marca',
+        'cat2': 'Funnels', 'cat2desc': 'Conversão, landing pages, geração de leads',
+        'cat3': 'Negócios', 'cat3desc': 'Sistemas de negócio, estratégia e operações',
+        'cat4': 'Conteúdo', 'cat4desc': 'Copywriting, vídeo, storytelling',
+        'cat5': 'Mentalidade', 'cat5desc': 'Produtividade, foco, modelos mentais',
+        'podcastDetail': '7 séries · 113 episódios · Stream ou baixe offline',
+        'quizBadge': 'Quiz com tentativas + explicações', 'offlineBadge': 'Offline — sem internet necessário',
+        'syncBadge': 'Progresso sincronizado em todos os dispositivos', 'aiBadge': 'A IA recomenda seu próximo passo',
+        'creditsEyebrow': 'COMO ACESSAR O CONTEÚDO', 'creditsTitle': 'Duas formas de desbloquear.',
+        'creditsSub': 'Ganhe créditos grátis contribuindo para a rede P2P — ou compre gems para acesso instantâneo.',
+        'p2pTitle': 'Créditos P2P 🪙', 'p2pSub': 'Ganhe contribuindo',
+        'p2pStep1': 'Conecte ao WiFi + carregue seu dispositivo', 'p2pStep2': 'Seu telefone entra na rede distribuída ELISE P2P',
+        'p2pStep3': 'Ganhe 🪙 créditos por cada hora contribuída', 'p2pStep4': 'Desbloqueie cursos (10-100 🪙) ou podcasts (5 🪙)',
+        'p2pGoal': '= desbloquear TUDO na plataforma',
+        'creditsFreeLabel': 'GRÁTIS', 'creditsInstantLabel': 'INSTANTÂNEO', 'creditsOr': 'OU',
+        'gemsTitle': 'Gems 💎', 'gemsSub': 'Acesso instantâneo',
+        'gemsItem1': 'Compre uma vez, use a qualquer momento', 'gemsItem2': '2 💎 por curso',
+        'gemsItem3': '1 💎 por série de podcast', 'gemsItem4': 'Sem assinatura necessária',
+        'gemsCta': 'Baixe grátis — ganhe créditos enquanto dorme.'
+    }
+}
+new_keys.update(new_keys_fr_es_de_pt)
+
 for loc, keys in new_keys.items():
     f = os.path.join(base, f'{loc}.json')
     with open(f, 'r', encoding='utf-8-sig') as fh:
