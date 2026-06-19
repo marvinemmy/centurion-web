@@ -60,7 +60,14 @@ export default async function EliseCommandCenter() {
         )}
       </div>
 
-      {error && <div className="ec-error">Serveur Élise inaccessible : {error}</div>}
+      {error && (
+    <div className="ec-error">
+      <strong>Serveur Élise inaccessible.</strong><br/>
+      <span style={{fontSize:12,opacity:.8}}>Vérifie la variable <code>ELISE_API_URL</code> dans Vercel → Settings → Environment Variables.<br/>
+      Va sur <strong>render.com</strong> → ton service → copie l'URL publique (ex: https://ton-service.onrender.com) et mets-la dans Vercel.</span><br/>
+      <span style={{fontSize:11,opacity:.55,fontFamily:'monospace'}}>{error}</span>
+    </div>
+  )}
 
       {stats && (
         <>
