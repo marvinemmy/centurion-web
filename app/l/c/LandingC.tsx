@@ -196,7 +196,7 @@ export default function LandingC() {
       {/* STATS */}
       <section className="lc2-stats" ref={statsRef}>
         <StatBlock val={1400} suffix="+" label="Courses available" sub="across all disciplines" active={statsInView} />
-        <StatBlock val={18}   suffix=""  label="Active AI agents"  sub="coordinating continuously" active={statsInView} />
+        <StatBlock val={30}   suffix="+" label="Active AI agents"  sub="coordinating continuously" active={statsInView} />
         <StatBlock val={24}   suffix="/7" label="AI advisor active" sub="always online" active={statsInView} />
         <StatBlock val={0}    suffix=""  label="Credit card required" sub="free to download" active={statsInView} />
       </section>

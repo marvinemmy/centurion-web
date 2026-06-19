@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className="sc-icon">🚀</div>
               <h3>Ready to level up?</h3>
               <p>Join 12,400+ entrepreneurs. Access all Marcus Vance premium courses.</p>
-              <Link href="/courses" className="btn-gold" style={{ width: '100%', justifyContent: 'center' }}>View courses →</Link>
+              <Link href="/download" className="btn-gold" style={{ width: '100%', justifyContent: 'center' }}>Get the App →</Link>
             </div>
           </aside>
         </div>

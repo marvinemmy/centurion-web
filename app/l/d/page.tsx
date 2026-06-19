@@ -61,6 +61,21 @@ const RESULTS = [
   { q: 'ROI over the last 12 months is 847%. Best investment of my career.', n: 'Aïcha N.', role: 'Digital agency', badge: '×8.5 ROI', init: 'AN', study: '06' },
 ]
 
+const PAIN_POINTS = [
+  { num: '01', headline: 'Every day without this system, the gap grows.', body: 'Operators already running this network compound their advantage automatically. The delay has a cost — and it\'s measurable.' },
+  { num: '02', headline: 'You\'re running on generic tools.', body: 'While operators in this network use AI trained on 1,400+ tested frameworks. Generic tools don\'t compound. Systems do.' },
+  { num: '03', headline: 'You don\'t know what you don\'t know.', body: 'The operators already in the network do. That knowledge asymmetry grows every day they stay ahead.' },
+  { num: '04', headline: 'You\'re consuming. They\'re executing.', body: 'The library is live. The AI is running. The P2P network is active. The only variable still pending is you.' },
+]
+
+const FAQ_ITEMS = [
+  { q: 'How much time do I need?', a: 'The system is built for execution, not consumption. 30 minutes a day. First results typically come in 2–4 weeks. Jordan M. generated $11k in his first 3 months.' },
+  { q: 'Is it actually free?', a: 'Yes. 100% free. No subscription, no credit card. The operators already running this system paid nothing to start. Neither will you.' },
+  { q: 'Will I actually use it?', a: 'The diagnostic module eliminates that question. It tells you exactly where to start based on your current situation — no guessing, no wasted time.' },
+  { q: 'What makes this different from other courses?', a: 'It\'s not a course. It\'s an execution system. 1,400+ frameworks, AI advisor, and a P2P network of operators building in real time. The gap between this and a course is structural.' },
+  { q: 'What if it doesn\'t work for me?', a: 'Uninstall in 10 seconds. No card, no commitment, no cancellation flow. Zero risk — and the operators in the results section started with the same question.' },
+]
+
 const MQ = ["COMPETITORS AREN'T WAITING",'1,400+ COURSES','AI ADVISOR','COMPOUNDING RESULTS','FREE DOWNLOAD','P2P NETWORK','ANDROID APK','NO CREDIT CARD','REAL RESULTS','CENTURION NETWORK']
 
 export default function LandingDPage() {
@@ -93,7 +108,11 @@ export default function LandingDPage() {
               <DownloadButtons size="lg" />
               <Link href="/about" className="btn-outline" style={{ fontSize: 14 }}>Why Marcus Vance →</Link>
             </div>
-            <p className="cat-num ld-hero-note">Free download · Android APK · No credit card required</p>
+            <div className="ld-hero-trust">
+              {['Free download', 'No credit card required', 'Instant access', 'Android APK'].map((item, i) => (
+                <span key={i} className="ld-trust-chip"><span className="ld-trust-check">✓</span>{item}</span>
+              ))}
+            </div>
           </ClipReveal>
         </div>
       </section>
@@ -106,6 +125,37 @@ export default function LandingDPage() {
           ))}
         </div>
       </div>
+
+      {/* ── PROBLEM/PAIN ─────────────────── */}
+      <section className="ld-pain-section">
+        <div className="ld-pain-eyebrow">
+          <ClipReveal direction="left">
+            <span className="cat-num">THE COST OF WAITING</span>
+          </ClipReveal>
+          <div className="ld-pain-rule" />
+        </div>
+        <div className="container ld-pain-headline-wrap">
+          <AnimatedText
+            html={`Every day you wait,<br><em class="grad-text" style="font-style:normal">they compound.</em>`}
+            as="h2"
+            className="ld-pain-title"
+            by="words"
+            stagger={0.06}
+            triggerStart="top 88%"
+          />
+        </div>
+        {PAIN_POINTS.map((p, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.05}>
+            <div className="ld-pain-row">
+              <span className="ld-pain-num">{p.num}</span>
+              <div className="ld-pain-content">
+                <h3 className="ld-pain-h3">{p.headline}</h3>
+                <p className="ld-pain-body">{p.body}</p>
+              </div>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
 
       {/* ── STATEMENT ────────────────────── */}
       <section className="ld-stmt">
@@ -265,6 +315,48 @@ export default function LandingDPage() {
             </div>
           </ClipReveal>
         ))}
+      </section>
+
+      {/* ── FAQ ──────────────────────────── */}
+      <section className="ld-faq-section">
+        <div className="ld-faq-header">
+          <ClipReveal direction="up">
+            <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>06 / FREQUENTLY ASKED</span>
+            <h2 className="ld-faq-title">
+              Still<br />
+              <em className="grad-text" style={{ fontStyle: 'normal' }}>waiting?</em>
+            </h2>
+          </ClipReveal>
+        </div>
+        {FAQ_ITEMS.map((item, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.04}>
+            <div className="ld-faq-row">
+              <p className="ld-faq-q">{item.q}</p>
+              <p className="ld-faq-a">{item.a}</p>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
+
+      {/* ── GUARANTEE ────────────────────── */}
+      <section className="ld-guarantee-section">
+        <div className="container">
+          <ClipReveal direction="fade">
+            <div className="ld-guarantee-inner">
+              <div className="ld-guarantee-icon">
+                <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                  <path d="M12 1L23 5.5V14C23 20.5 18.5 26 12 27.5C5.5 26 1 20.5 1 14V5.5L12 1Z" stroke="currentColor" strokeWidth="1.2" fill="none"/>
+                  <path d="M7 14l3.5 3.5L17 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className="ld-guarantee-text">
+                <p className="ld-guarantee-headline">Zero risk. By design.</p>
+                <p className="ld-guarantee-sub">No credit card · No commitment · Uninstall in 10 seconds · Free forever</p>
+              </div>
+              <DownloadButtons size="sm" />
+            </div>
+          </ClipReveal>
+        </div>
       </section>
 
       {/* ── APP SECTION ─────────────────── */}
@@ -492,6 +584,41 @@ export default function LandingDPage() {
         .ld-fcta-sub { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 500px; margin-bottom: 32px; }
         .ld-fcta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
+        /* TRUST CHIPS */
+        .ld-hero-trust { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+        .ld-trust-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--fg2); text-transform: uppercase; }
+        .ld-trust-check { color: var(--gold2); font-size: 12px; font-weight: 700; }
+
+        /* PROBLEM/PAIN */
+        .ld-pain-section { border-top: 1px solid var(--border); }
+        .ld-pain-eyebrow { display: flex; align-items: center; gap: 24px; padding: 40px var(--page-px,48px); border-bottom: 1px solid var(--border); }
+        .ld-pain-rule { flex: 1; height: 1px; background: var(--border); }
+        .ld-pain-headline-wrap { padding: 72px var(--page-px,48px) 48px; }
+        .ld-pain-title { font-family: var(--H); font-size: clamp(36px,5vw,72px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; }
+        .ld-pain-row { display: grid; grid-template-columns: 80px 1fr; align-items: start; gap: 32px; padding: 32px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .ld-pain-row:hover { background: var(--glass); }
+        .ld-pain-num { font-family: var(--MONO); font-size: clamp(28px,4vw,48px); font-weight: 400; color: rgba(196,150,58,.2); letter-spacing: -.04em; line-height: 1.1; }
+        .ld-pain-content { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+        .ld-pain-h3 { font-family: var(--H); font-size: clamp(18px,2.2vw,26px); font-weight: 800; letter-spacing: -.03em; color: var(--fg); }
+        .ld-pain-body { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 540px; }
+
+        /* FAQ */
+        .ld-faq-section { border-top: 1px solid var(--border); background: var(--bg1); }
+        .ld-faq-header { padding: 72px var(--page-px,48px) 48px; border-bottom: 1px solid var(--border); }
+        .ld-faq-title { font-family: var(--H); font-size: clamp(36px,5vw,68px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; margin-top: 12px; }
+        .ld-faq-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; padding: 36px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .ld-faq-row:hover { background: var(--glass); }
+        .ld-faq-q { font-family: var(--H); font-size: clamp(16px,1.6vw,22px); font-weight: 800; letter-spacing: -.025em; color: var(--fg); }
+        .ld-faq-a { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+        /* GUARANTEE */
+        .ld-guarantee-section { padding: 48px 0; border-top: 1px solid var(--border); }
+        .ld-guarantee-inner { display: flex; align-items: center; gap: 24px; padding: 32px 40px; border: 1px solid rgba(196,150,58,.2); border-radius: 16px; background: rgba(196,150,58,.04); flex-wrap: wrap; }
+        .ld-guarantee-icon { color: var(--gold2); flex-shrink: 0; }
+        .ld-guarantee-text { flex: 1; min-width: 200px; }
+        .ld-guarantee-headline { font-family: var(--H); font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--fg); margin-bottom: 4px; }
+        .ld-guarantee-sub { font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
         /* RESPONSIVE */
         @media (max-width: 1000px) {
           .ld-stmt-layout { grid-template-columns: 1fr; }
@@ -507,6 +634,8 @@ export default function LandingDPage() {
           .ld-app-mockup { display: none; }
           .ld-trow { grid-template-columns: 48px 44px 1fr auto; gap: 20px; }
           .ld-trow-quote { display: none; }
+          .ld-faq-row { grid-template-columns: 1fr; gap: 12px; }
+          .ld-guarantee-inner { gap: 16px; padding: 24px; }
         }
         @media (max-width: 768px) {
           .ld-disc-row { grid-template-columns: 64px 1fr auto; gap: 20px; padding: 24px var(--page-px,32px); }
@@ -520,6 +649,10 @@ export default function LandingDPage() {
           .ld-stmt-h2 { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
           .ld-fcta-section { padding: 100px 0; }
           .ld-fcta-title { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
+          .ld-pain-row { grid-template-columns: 1fr; gap: 8px; }
+          .ld-pain-num { font-size: 22px; }
+          .ld-pain-headline-wrap { padding: 48px var(--page-px,24px) 32px; }
+          .ld-hero-trust { gap: 10px; }
         }
         @media (max-width: 480px) {
           .ld-disc-row { grid-template-columns: 44px 1fr auto; gap: 12px; }

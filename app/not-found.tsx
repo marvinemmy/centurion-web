@@ -20,7 +20,7 @@ export default function NotFound() {
             <Link href="/" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
               Back to home →
             </Link>
-            <Link href="/courses" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
+            <Link href="/download" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
               Browse courses
             </Link>
           </div>

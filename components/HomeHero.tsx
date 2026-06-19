@@ -180,7 +180,7 @@ export default function HomeHero({ stats }: { stats: SiteStats }) {
             <Link href="/download" className="btn-gold" style={{ fontSize: '14px', padding: '16px 36px' }}>
               {t('ctaPrimary')}
             </Link>
-            <Link href="/courses" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
+            <Link href="/download" className="btn-outline" style={{ fontSize: '13px', padding: '16px 32px' }}>
               {t('ctaSecondary')}
             </Link>
           </div>

@@ -45,12 +45,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: 'Join 50,000+ entrepreneurs already executing.'
  },
  fr: {
- meta: { title: 'Construis Ton Empire Business — Marcus Vance', desc: '877 cours, podcasts exclusifs, 18 agents IA. Le système pour construire et scaler ton business. Gratuit sur Android.' },
+ meta: { title: 'Construis Ton Empire Business — Marcus Vance', desc: '877 cours, podcasts exclusifs, 30+ agents IA. Le système pour construire et scaler ton business. Gratuit sur Android.' },
  badge: 'ENTREPRENEUR',
  eyebrow: 'POUR LES ENTREPRENEURS',
  h1: ['CONSTRUIS TON', 'EMPIRE', 'BUSINESS.'],
  h1em: 1,
- sub: '877 cours experts, podcasts exclusifs et 18 agents IA. Tout ce qu\'il faut pour construire, scaler et dominer — dans une seule app.',
+ sub: '877 cours experts, podcasts exclusifs et 30+ agents IA. Tout ce qu\'il faut pour construire, scaler et dominer — dans une seule app.',
  ctaPrimary: 'Commencer à Construire →',
  painTitle: 'Tu as la vision. Mais il manque quelque chose.',
  painPoints: [
@@ -64,12 +64,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: 'Rejoins 50 000+ entrepreneurs qui exécutent déjà.'
  },
  es: {
- meta: { title: 'Construye Tu Imperio de Negocios — Marcus Vance', desc: '877 cursos, podcasts exclusivos, 18 agentes IA. El sistema para construir y escalar tu negocio.' },
+ meta: { title: 'Construye Tu Imperio de Negocios — Marcus Vance', desc: '877 cursos, podcasts exclusivos, 30+ agentes IA. El sistema para construir y escalar tu negocio.' },
  badge: 'ENTREPRENEUR',
  eyebrow: 'PARA EMPRENDEDORES',
  h1: ['CONSTRUYE TU', 'IMPERIO DE', 'NEGOCIOS.'],
  h1em: 1,
- sub: '877 cursos expertos, podcasts exclusivos y 18 agentes IA. Todo lo que necesitas para construir, escalar y dominar.',
+ sub: '877 cursos expertos, podcasts exclusivos y 30+ agentes IA. Todo lo que necesitas para construir, escalar y dominar.',
  ctaPrimary: 'Empezar a Construir →',
  painTitle: 'Tienes la visión. Pero falta algo.',
  painPoints: [
@@ -83,12 +83,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: 'Únete a 50,000+ emprendedores que ya ejecutan.'
  },
  de: {
- meta: { title: 'Baue Dein Business-Imperium — Marcus Vance', desc: '877 Kurse, exklusive Podcasts, 18 KI-Agenten. Das System, um dein Business aufzubauen.' },
+ meta: { title: 'Baue Dein Business-Imperium — Marcus Vance', desc: '877 Kurse, exklusive Podcasts, 30+ KI-Agenten. Das System, um dein Business aufzubauen.' },
  badge: 'ENTREPRENEUR',
  eyebrow: 'FÜR UNTERNEHMER',
  h1: ['BAUE DEIN', 'BUSINESS', 'IMPERIUM.'],
  h1em: 1,
- sub: '877 Expertenkurse, exklusive Podcasts und 18 KI-Agenten. Alles, was du brauchst — in einer App.',
+ sub: '877 Expertenkurse, exklusive Podcasts und 30+ KI-Agenten. Alles, was du brauchst — in einer App.',
  ctaPrimary: 'Jetzt Aufbauen →',
  painTitle: 'Du hast die Vision. Aber etwas fehlt.',
  painPoints: [
@@ -102,12 +102,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: 'Schließe dich 50.000+ Unternehmern an, die bereits handeln.'
  },
  pt: {
- meta: { title: 'Construa Seu Império de Negócios — Marcus Vance', desc: '877 cursos, podcasts exclusivos, 18 agentes de IA. O sistema para construir seu negócio.' },
+ meta: { title: 'Construa Seu Império de Negócios — Marcus Vance', desc: '877 cursos, podcasts exclusivos, 30+ agentes de IA. O sistema para construir seu negócio.' },
  badge: 'ENTREPRENEUR',
  eyebrow: 'PARA EMPREENDEDORES',
  h1: ['CONSTRUA SEU', 'IMPÉRIO DE', 'NEGÓCIOS.'],
  h1em: 1,
- sub: '877 cursos especializados, podcasts exclusivos e 18 agentes IA. Tudo que precisa para construir, escalar e dominar.',
+ sub: '877 cursos especializados, podcasts exclusivos e 30+ agentes IA. Tudo que precisa para construir, escalar e dominar.',
  ctaPrimary: 'Começar a Construir →',
  painTitle: 'Você tem a visão. Mas algo falta.',
  painPoints: [
@@ -121,12 +121,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: 'Junte-se a 50.000+ empreendedores já em ação.'
  },
  ar: {
- meta: { title: 'ابنِ إمبراطوريتك التجارية — ماركوس فانس', desc: '٨٧٧ دورة، بودكاست حصري، ١٨ وكيل ذكاء اصطناعي. النظام لبناء عملك.' },
+ meta: { title: 'ابنِ إمبراطوريتك التجارية — ماركوس فانس', desc: '٨٧٧ دورة، بودكاست حصري، ٣٠+ وكيل ذكاء اصطناعي. النظام لبناء عملك.' },
  badge: 'رائد أعمال',
  eyebrow: 'لرواد الأعمال',
  h1: ['ابنِ', 'إمبراطوريتك', 'التجارية.'],
  h1em: 1,
- sub: '٨٧٧ دورة متخصصة، بودكاست حصري، و١٨ وكيل ذكاء اصطناعي. كل ما تحتاجه لبناء عملك وتوسيعه.',
+ sub: '٨٧٧ دورة متخصصة، بودكاست حصري، و٣٠+ وكيل ذكاء اصطناعي. كل ما تحتاجه لبناء عملك وتوسيعه.',
  ctaPrimary: 'ابدأ البناء →',
  painTitle: 'لديك الرؤية. لكن شيئاً ما ينقص.',
  painPoints: [
@@ -159,12 +159,12 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  finalSub: '加入50,000+正在执行的创业者。'
  },
  ru: {
- meta: { title: 'Построй Свою Бизнес-Империю — Marcus Vance', desc: '877 курсов, эксклюзивные подкасты, 18 ИИ-агентов. Система для построения бизнеса.' },
+ meta: { title: 'Построй Свою Бизнес-Империю — Marcus Vance', desc: '877 курсов, эксклюзивные подкасты, 30+ ИИ-агентов. Система для построения бизнеса.' },
  badge: 'ПРЕДПРИНИМАТЕЛЬ',
  eyebrow: 'ДЛЯ ПРЕДПРИНИМАТЕЛЕЙ',
  h1: ['ПОСТРОЙ СВОЮ', 'БИЗНЕС-', 'ИМПЕРИЮ.'],
  h1em: 1,
- sub: '877 экспертных курсов, эксклюзивные подкасты и 18 ИИ-агентов. Всё, что нужно для построения и масштабирования — в одном приложении.',
+ sub: '877 экспертных курсов, эксклюзивные подкасты и 30+ ИИ-агентов. Всё, что нужно для построения и масштабирования — в одном приложении.',
  ctaPrimary: 'Начать Строить →',
  painTitle: 'У тебя есть видение. Но чего-то не хватает.',
  painPoints: [
@@ -354,14 +354,14 @@ const CONTENT: Record<LpVariant, { en: LpContent } & Localized> = {
  },
 
  ai: {
- en: { meta: { title: 'AI × Business = Leverage — Marcus Vance', desc: '. Business-trained. ELISE intelligence. The AI system that works for you.' }, badge: 'AI × BUSINESS', eyebrow: 'AI-POWERED LEARNING', h1: ['AI ×', 'BUSINESS =', 'LEVERAGE.'], h1em: 2, sub: '18 ELISE-powered AI agents that learn, adapt, and execute on your behalf. Not just chatbots — autonomous intelligence built for business outcomes.', ctaPrimary: 'Unlock AI Now →', painTitle: 'You\'re using AI wrong. Here\'s the truth.', painPoints: ['ChatGPT prompts that give generic advice. Zero context. Zero execution.', 'Paying for 12 different that don\'t talk to each other.', 'AI is your advantage — but only if you know how to wield it.'], solutionTitle: 'AI built for execution, not conversation.', solutionSub: 'Marcus Vance\'s 18 ELISE agents are pre-trained on business frameworks. They don\'t just answer questions — they build learning paths, run analysis, and push you to execute.', finalH1: 'Your AI business system. Download now.', finalSub: '18 agents. One network. Infinite output.' },
- fr: { meta: { title: 'IA × Business = Levier — Marcus Vance', desc: '18 agents IA. Entraînés pour les affaires. Intelligence ELISE.' }, badge: 'IA × BUSINESS', eyebrow: 'APPRENTISSAGE PROPULSÉ PAR IA', h1: ['IA ×', 'BUSINESS =', 'LEVIER.'], h1em: 2, sub: '18 agents IA ELISE qui apprennent, s\'adaptent et exécutent en ton nom. Pas des chatbots — de l\'intelligence autonome pour les affaires.', ctaPrimary: 'Débloquer l\'IA →', painTitle: 'Tu utilises l\'IA de travers. La vérité.', painPoints: ['Prompts ChatGPT qui donnent des conseils génériques. Zéro contexte. Zéro exécution.', 'Payer 12 outils IA différents qui ne se parlent pas.', 'L\'IA est ton avantage — mais seulement si tu sais la manier.'], solutionTitle: 'IA conçue pour l\'exécution, pas la conversation.', solutionSub: 'Les 18 agents ELISE sont pré-entraînés sur des frameworks business. Ils ne répondent pas à des questions — ils construisent des parcours, font des analyses et te poussent à exécuter.', finalH1: 'Ton système IA business. Télécharge maintenant.', finalSub: '18 agents. Un réseau. Un output infini.' },
- es: { meta: { title: 'IA × Negocio = Apalancamiento — Marcus Vance', desc: '18 agentes IA. Entrenados para negocios.' }, badge: 'IA × NEGOCIO', eyebrow: 'APRENDIZAJE CON IA', h1: ['IA ×', 'NEGOCIO =', 'APALANCAMIENTO.'], h1em: 2, sub: '18 agentes IA ELISE que aprenden, se adaptan y ejecutan por ti. No chatbots — inteligencia autónoma para negocios.', ctaPrimary: 'Desbloquear IA →', painTitle: 'Usas la IA mal. La verdad.', painPoints: ['Prompts de ChatGPT con consejos genéricos. Cero contexto. Cero ejecución.', 'Pagando 12 herramientas IA que no se comunican entre sí.', 'La IA es tu ventaja — solo si sabes cómo usarla.'], solutionTitle: 'IA construida para ejecutar, no conversar.', solutionSub: 'Los 18 agentes ELISE están preentrenados en frameworks de negocios. No solo responden preguntas — construyen rutas de aprendizaje y te impulsan a ejecutar.', finalH1: 'Tu sistema IA de negocios. Descarga ahora.', finalSub: '18 agentes. Una red. Producción infinita.' },
- de: { meta: { title: 'KI × Business = Hebel — Marcus Vance', desc: '18 KI-Agenten. Business-trainiert. ELISE-Intelligenz.' }, badge: 'KI × BUSINESS', eyebrow: 'KI-GESTEUERTES LERNEN', h1: ['KI ×', 'BUSINESS =', 'HEBEL.'], h1em: 2, sub: '18 ELISE-KI-Agenten, die lernen, sich anpassen und in deinem Namen ausführen. Nicht Chatbots — autonome Intelligenz für Geschäftsergebnisse.', ctaPrimary: 'KI Freischalten →', painTitle: 'Du verwendest KI falsch. Die Wahrheit.', painPoints: ['ChatGPT-Prompts mit generischen Ratschlägen. Kein Kontext. Keine Ausführung.', '12 verschiedene KI-Tools bezahlen, die nicht miteinander kommunizieren.', 'KI ist dein Vorteil — aber nur wenn du weißt, wie man sie einsetzt.'], solutionTitle: 'KI für Ausführung gebaut, nicht Gespräch.', solutionSub: '18 ELISE-Agenten sind auf Business-Frameworks vortrainiert. Sie bauen Lernpfade und pushen dich zur Ausführung.', finalH1: 'Dein KI-Business-System. Jetzt herunterladen.', finalSub: '18 Agenten. Ein Netzwerk. Unendlicher Output.' },
- pt: { meta: { title: 'IA × Negócios = Alavancagem — Marcus Vance', desc: '18 agentes IA. Treinados para negócios.' }, badge: 'IA × NEGÓCIOS', eyebrow: 'APRENDIZADO COM IA', h1: ['IA ×', 'NEGÓCIOS =', 'ALAVANCAGEM.'], h1em: 2, sub: '18 agentes IA ELISE que aprendem, se adaptam e executam em seu nome. Não chatbots — inteligência autônoma para negócios.', ctaPrimary: 'Desbloquear IA →', painTitle: 'Você está usando IA errado. A verdade.', painPoints: ['Prompts do ChatGPT com conselhos genéricos. Zero contexto. Zero execução.', 'Pagando 12 ferramentas IA diferentes que não se comunicam.', 'A IA é sua vantagem — mas só se souber usá-la.'], solutionTitle: 'IA construída para execução, não conversa.', solutionSub: 'Os 18 agentes ELISE são pré-treinados em frameworks de negócios. Eles constroem caminhos de aprendizado e impulsionam você a executar.', finalH1: 'Seu sistema IA de negócios. Baixe agora.', finalSub: '18 agentes. Uma rede. Produção infinita.' },
- ar: { meta: { title: 'الذكاء الاصطناعي × الأعمال = الرافعة — ماركوس فانس', desc: '١٨ وكيل ذكاء اصطناعي. مدرّبون على الأعمال.' }, badge: 'ذكاء اصطناعي × أعمال', eyebrow: 'تعلّم مدعوم بالذكاء الاصطناعي', h1: ['الذكاء الاصطناعي ×', 'الأعمال =', 'الرافعة.'], h1em: 2, sub: '١٨ وكيل ذكاء اصطناعي من ELISE يتعلمون ويتكيفون وينفّذون نيابةً عنك. ليس مجرد روبوتات محادثة — ذكاء مستقل للأعمال.', ctaPrimary: 'فتح الذكاء الاصطناعي →', painTitle: 'أنت تستخدم الذكاء الاصطناعي بطريقة خاطئة. الحقيقة.', painPoints: ['نصائح عامة من ChatGPT. لا سياق. لا تنفيذ.', 'دفع ثمن ١٢ أداة ذكاء اصطناعي مختلفة لا تتواصل مع بعضها.', 'الذكاء الاصطناعي ميزتك — لكن فقط إذا عرفت كيف تستخدمه.'], solutionTitle: 'ذكاء اصطناعي مبني للتنفيذ لا المحادثة.', solutionSub: 'وكلاء ELISE الـ١٨ مدرّبون مسبقاً على أطر الأعمال. لا يجيبون على الأسئلة فحسب — يبنون مسارات تعلم ويدفعونك للتنفيذ.', finalH1: 'نظام ذكاءك الاصطناعي. حمّل الآن.', finalSub: '١٨ وكيلاً. شبكة واحدة. إنتاج لا نهاية له.' },
- zh: { meta: { title: 'AI × 商业 = 杠杆 — Marcus Vance', desc: '18个AI代理。针对商业训练。ELISE智能。' }, badge: 'AI × 商业', eyebrow: 'AI驱动学习', h1: ['AI ×', '商业 =', '杠杆。'], h1em: 2, sub: '18个ELISE AI代理，学习、适应并代表你执行。不仅仅是聊天机器人——为商业成果构建的自主智能。', ctaPrimary: '解锁AI →', painTitle: '你在错误地使用AI。真相如下。', painPoints: ['ChatGPT的通用建议。零上下文。零执行。', '为12个互不沟通的AI工具付费。', 'AI是你的优势——但前提是你知道如何驾驭它。'], solutionTitle: 'AI是为执行而构建的，而非对话。', solutionSub: '18个ELISE代理预先在商业框架上训练。他们不只是回答问题——他们构建学习路径并推动你执行。', finalH1: '你的AI商业系统。立即下载。', finalSub: '18个代理。一个网络。无限产出。' },
- ru: { meta: { title: 'ИИ × Бизнес = Рычаг — Marcus Vance', desc: '18 ИИ-агентов. Бизнес-обученных. Интеллект ELISE.' }, badge: 'ИИ × БИЗНЕС', eyebrow: 'ОБУЧЕНИЕ С ИИ', h1: ['ИИ ×', 'БИЗНЕС =', 'РЫЧАГ.'], h1em: 2, sub: '18 ELISE ИИ-агентов, которые учатся, адаптируются и исполняют от твоего имени. Не просто чат-боты — автономный интеллект для бизнеса.', ctaPrimary: 'Разблокировать ИИ →', painTitle: 'Ты неправильно используешь ИИ. Правда.', painPoints: ['Промпты ChatGPT с общими советами. Ноль контекста. Ноль исполнения.', 'Платишь за 12 разных ИИ-инструментов, которые не общаются между собой.', 'ИИ — твоё преимущество, но только если умеешь им пользоваться.'], solutionTitle: 'ИИ, созданный для исполнения, не разговора.', solutionSub: '18 агентов ELISE предобучены на бизнес-фреймворках. Они строят пути обучения и толкают тебя к исполнению.', finalH1: 'Твоя ИИ бизнес-система. Скачай сейчас.', finalSub: '18 агентов. Одна сеть. Бесконечный выход.' },
+ en: { meta: { title: 'AI × Business = Leverage — Marcus Vance', desc: '. Business-trained. ELISE intelligence. The AI system that works for you.' }, badge: 'AI × BUSINESS', eyebrow: 'AI-POWERED LEARNING', h1: ['AI ×', 'BUSINESS =', 'LEVERAGE.'], h1em: 2, sub: '30+ ELISE-powered AI agents that learn, adapt, and execute on your behalf. Not just chatbots — autonomous intelligence built for business outcomes.', ctaPrimary: 'Unlock AI Now →', painTitle: 'You\'re using AI wrong. Here\'s the truth.', painPoints: ['ChatGPT prompts that give generic advice. Zero context. Zero execution.', 'Paying for 12 different that don\'t talk to each other.', 'AI is your advantage — but only if you know how to wield it.'], solutionTitle: 'AI built for execution, not conversation.', solutionSub: 'Marcus Vance\'s 30+ ELISE agents are pre-trained on business frameworks. They don\'t just answer questions — they build learning paths, run analysis, and push you to execute.', finalH1: 'Your AI business system. Download now.', finalSub: '30+ agents. One network. Infinite output.' },
+ fr: { meta: { title: 'IA × Business = Levier — Marcus Vance', desc: '30+ agents IA. Entraînés pour les affaires. Intelligence ELISE.' }, badge: 'IA × BUSINESS', eyebrow: 'APPRENTISSAGE PROPULSÉ PAR IA', h1: ['IA ×', 'BUSINESS =', 'LEVIER.'], h1em: 2, sub: '30+ agents IA ELISE qui apprennent, s\'adaptent et exécutent en ton nom. Pas des chatbots — de l\'intelligence autonome pour les affaires.', ctaPrimary: 'Débloquer l\'IA →', painTitle: 'Tu utilises l\'IA de travers. La vérité.', painPoints: ['Prompts ChatGPT qui donnent des conseils génériques. Zéro contexte. Zéro exécution.', 'Payer 12 outils IA différents qui ne se parlent pas.', 'L\'IA est ton avantage — mais seulement si tu sais la manier.'], solutionTitle: 'IA conçue pour l\'exécution, pas la conversation.', solutionSub: 'Les 30+ agents ELISE sont pré-entraînés sur des frameworks business. Ils ne répondent pas à des questions — ils construisent des parcours, font des analyses et te poussent à exécuter.', finalH1: 'Ton système IA business. Télécharge maintenant.', finalSub: '30+ agents. Un réseau. Un output infini.' },
+ es: { meta: { title: 'IA × Negocio = Apalancamiento — Marcus Vance', desc: '30+ agentes IA. Entrenados para negocios.' }, badge: 'IA × NEGOCIO', eyebrow: 'APRENDIZAJE CON IA', h1: ['IA ×', 'NEGOCIO =', 'APALANCAMIENTO.'], h1em: 2, sub: '30+ agentes IA ELISE que aprenden, se adaptan y ejecutan por ti. No chatbots — inteligencia autónoma para negocios.', ctaPrimary: 'Desbloquear IA →', painTitle: 'Usas la IA mal. La verdad.', painPoints: ['Prompts de ChatGPT con consejos genéricos. Cero contexto. Cero ejecución.', 'Pagando 12 herramientas IA que no se comunican entre sí.', 'La IA es tu ventaja — solo si sabes cómo usarla.'], solutionTitle: 'IA construida para ejecutar, no conversar.', solutionSub: 'Los 30+ agentes ELISE están preentrenados en frameworks de negocios. No solo responden preguntas — construyen rutas de aprendizaje y te impulsan a ejecutar.', finalH1: 'Tu sistema IA de negocios. Descarga ahora.', finalSub: '30+ agentes. Una red. Producción infinita.' },
+ de: { meta: { title: 'KI × Business = Hebel — Marcus Vance', desc: '30+ KI-Agenten. Business-trainiert. ELISE-Intelligenz.' }, badge: 'KI × BUSINESS', eyebrow: 'KI-GESTEUERTES LERNEN', h1: ['KI ×', 'BUSINESS =', 'HEBEL.'], h1em: 2, sub: '30+ ELISE-KI-Agenten, die lernen, sich anpassen und in deinem Namen ausführen. Nicht Chatbots — autonome Intelligenz für Geschäftsergebnisse.', ctaPrimary: 'KI Freischalten →', painTitle: 'Du verwendest KI falsch. Die Wahrheit.', painPoints: ['ChatGPT-Prompts mit generischen Ratschlägen. Kein Kontext. Keine Ausführung.', '12 verschiedene KI-Tools bezahlen, die nicht miteinander kommunizieren.', 'KI ist dein Vorteil — aber nur wenn du weißt, wie man sie einsetzt.'], solutionTitle: 'KI für Ausführung gebaut, nicht Gespräch.', solutionSub: '30+ ELISE-Agenten sind auf Business-Frameworks vortrainiert. Sie bauen Lernpfade und pushen dich zur Ausführung.', finalH1: 'Dein KI-Business-System. Jetzt herunterladen.', finalSub: '30+ Agenten. Ein Netzwerk. Unendlicher Output.' },
+ pt: { meta: { title: 'IA × Negócios = Alavancagem — Marcus Vance', desc: '30+ agentes IA. Treinados para negócios.' }, badge: 'IA × NEGÓCIOS', eyebrow: 'APRENDIZADO COM IA', h1: ['IA ×', 'NEGÓCIOS =', 'ALAVANCAGEM.'], h1em: 2, sub: '30+ agentes IA ELISE que aprendem, se adaptam e executam em seu nome. Não chatbots — inteligência autônoma para negócios.', ctaPrimary: 'Desbloquear IA →', painTitle: 'Você está usando IA errado. A verdade.', painPoints: ['Prompts do ChatGPT com conselhos genéricos. Zero contexto. Zero execução.', 'Pagando 12 ferramentas IA diferentes que não se comunicam.', 'A IA é sua vantagem — mas só se souber usá-la.'], solutionTitle: 'IA construída para execução, não conversa.', solutionSub: 'Os 30+ agentes ELISE são pré-treinados em frameworks de negócios. Eles constroem caminhos de aprendizado e impulsionam você a executar.', finalH1: 'Seu sistema IA de negócios. Baixe agora.', finalSub: '30+ agentes. Uma rede. Produção infinita.' },
+ ar: { meta: { title: 'الذكاء الاصطناعي × الأعمال = الرافعة — ماركوس فانس', desc: '٣٠+ وكيل ذكاء اصطناعي. مدرّبون على الأعمال.' }, badge: 'ذكاء اصطناعي × أعمال', eyebrow: 'تعلّم مدعوم بالذكاء الاصطناعي', h1: ['الذكاء الاصطناعي ×', 'الأعمال =', 'الرافعة.'], h1em: 2, sub: '٣٠+ وكيل ذكاء اصطناعي من ELISE يتعلمون ويتكيفون وينفّذون نيابةً عنك. ليس مجرد روبوتات محادثة — ذكاء مستقل للأعمال.', ctaPrimary: 'فتح الذكاء الاصطناعي →', painTitle: 'أنت تستخدم الذكاء الاصطناعي بطريقة خاطئة. الحقيقة.', painPoints: ['نصائح عامة من ChatGPT. لا سياق. لا تنفيذ.', 'دفع ثمن ١٢ أداة ذكاء اصطناعي مختلفة لا تتواصل مع بعضها.', 'الذكاء الاصطناعي ميزتك — لكن فقط إذا عرفت كيف تستخدمه.'], solutionTitle: 'ذكاء اصطناعي مبني للتنفيذ لا المحادثة.', solutionSub: 'وكلاء ELISE الـ٣٠+ مدرّبون مسبقاً على أطر الأعمال. لا يجيبون على الأسئلة فحسب — يبنون مسارات تعلم ويدفعونك للتنفيذ.', finalH1: 'نظام ذكاءك الاصطناعي. حمّل الآن.', finalSub: '٣٠+ وكيلاً. شبكة واحدة. إنتاج لا نهاية له.' },
+ zh: { meta: { title: 'AI × 商业 = 杠杆 — Marcus Vance', desc: '18个AI代理。针对商业训练。ELISE智能。' }, badge: 'AI × 商业', eyebrow: 'AI驱动学习', h1: ['AI ×', '商业 =', '杠杆。'], h1em: 2, sub: '30+个ELISE AI代理，学习、适应并代表你执行。不仅仅是聊天机器人——为商业成果构建的自主智能。', ctaPrimary: '解锁AI →', painTitle: '你在错误地使用AI。真相如下。', painPoints: ['ChatGPT的通用建议。零上下文。零执行。', '为12个互不沟通的AI工具付费。', 'AI是你的优势——但前提是你知道如何驾驭它。'], solutionTitle: 'AI是为执行而构建的，而非对话。', solutionSub: '30+个ELISE代理预先在商业框架上训练。他们不只是回答问题——他们构建学习路径并推动你执行。', finalH1: '你的AI商业系统。立即下载。', finalSub: '30+个代理。一个网络。无限产出。' },
+ ru: { meta: { title: 'ИИ × Бизнес = Рычаг — Marcus Vance', desc: '30+ ИИ-агентов. Бизнес-обученных. Интеллект ELISE.' }, badge: 'ИИ × БИЗНЕС', eyebrow: 'ОБУЧЕНИЕ С ИИ', h1: ['ИИ ×', 'БИЗНЕС =', 'РЫЧАГ.'], h1em: 2, sub: '30+ ELISE ИИ-агентов, которые учатся, адаптируются и исполняют от твоего имени. Не просто чат-боты — автономный интеллект для бизнеса.', ctaPrimary: 'Разблокировать ИИ →', painTitle: 'Ты неправильно используешь ИИ. Правда.', painPoints: ['Промпты ChatGPT с общими советами. Ноль контекста. Ноль исполнения.', 'Платишь за 12 разных ИИ-инструментов, которые не общаются между собой.', 'ИИ — твоё преимущество, но только если умеешь им пользоваться.'], solutionTitle: 'ИИ, созданный для исполнения, не разговора.', solutionSub: '30+ агентов ELISE предобучены на бизнес-фреймворках. Они строят пути обучения и толкают тебя к исполнению.', finalH1: 'Твоя ИИ бизнес-система. Скачай сейчас.', finalSub: '30+ агентов. Одна сеть. Бесконечный выход.' },
  },
 
  beginner: {

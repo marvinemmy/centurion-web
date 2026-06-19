@@ -61,6 +61,21 @@ const RESULTS = [
   { q: 'ROI over the last 12 months is 847%. Best investment of my career.', n: 'Aïcha N.', role: 'Digital agency', badge: '×8.5 ROI', init: 'AN', study: '06' },
 ]
 
+const PAIN_POINTS = [
+  { num: '01', headline: 'You\'re renting intelligence you don\'t own.', body: 'SaaS subscriptions, ChatGPT limits, third-party platforms. Your intelligence infrastructure belongs to someone else.' },
+  { num: '02', headline: 'Your AI has no memory of your business.', body: 'Generic chatbots know nothing about you. Every query starts from zero. That\'s not intelligence — that\'s a search engine.' },
+  { num: '03', headline: 'You\'re dependent on platforms that can shut you down.', body: 'Your business is built on infrastructure you don\'t control. One policy change and everything stops.' },
+  { num: '04', headline: 'You have 12 tools. Not one system.', body: 'Scattered apps, no unified intelligence layer, no compounding. Tools don\'t compound — systems do.' },
+]
+
+const FAQ_ITEMS = [
+  { q: 'What exactly is the P2P network?', a: 'Your device becomes an active node in the Marcus Vance distributed network. As the network grows, every node — including yours — gets smarter. Intelligence compounds automatically.' },
+  { q: 'What\'s different about ELISE vs ChatGPT?', a: 'ELISE is trained on 1,400+ Marcus Vance courses and your specific learning history. It knows your business context. ChatGPT doesn\'t. That\'s the difference between a generic tool and your personal intelligence layer.' },
+  { q: 'Is it actually free?', a: 'Yes. 100% free. No subscription, no credit card, no hidden fees. Download, activate, and your intelligence infrastructure is live.' },
+  { q: 'How long before the system produces value?', a: 'ELISE is active on first launch. The P2P network connects on download. Courses start compounding from module one. First results in 2–4 weeks for most operators.' },
+  { q: 'What if I want to stop?', a: 'Uninstall in 10 seconds. No card required, no commitment, no cancellation flow. Zero risk — by design.' },
+]
+
 const MQ = ['INTELLIGENCE YOU OWN','AI ADVISOR','P2P NETWORK','18 AGENTS ACTIVE','1,400+ COURSES','ELISE SYSTEM','OFFLINE-CAPABLE','DISTRIBUTED NODES','MARCUS VANCE NETWORK','SOVEREIGN SYSTEM']
 
 export default function LandingCPage() {
@@ -74,7 +89,7 @@ export default function LandingCPage() {
           <ClipReveal direction="fade">
             <div className="lc-hero-badge">
               <span className="lc-live-dot" />
-              <span className="cat-num">18 AI AGENTS ACTIVE · P2P NETWORK LIVE · 1,400+ COURSES</span>
+              <span className="cat-num">30+ AI AGENTS ACTIVE · P2P NETWORK LIVE · 1,400+ COURSES</span>
             </div>
           </ClipReveal>
           <AnimatedText
@@ -93,7 +108,11 @@ export default function LandingCPage() {
               <DownloadButtons size="lg" />
               <Link href="/intelligence" className="btn-outline" style={{ fontSize: 14 }}>Meet ELISE →</Link>
             </div>
-            <p className="cat-num lc-hero-note">Free download · Android APK · No credit card required</p>
+            <div className="lc-hero-trust">
+              {['Free download', 'No credit card required', 'Instant access', 'Android APK'].map((item, i) => (
+                <span key={i} className="lc-trust-chip"><span className="lc-trust-check">✓</span>{item}</span>
+              ))}
+            </div>
           </ClipReveal>
         </div>
       </section>
@@ -107,6 +126,37 @@ export default function LandingCPage() {
         </div>
       </div>
 
+      {/* ── PROBLEM/PAIN ─────────────────── */}
+      <section className="lc-pain-section">
+        <div className="lc-pain-eyebrow">
+          <ClipReveal direction="left">
+            <span className="cat-num">THE PROBLEM</span>
+          </ClipReveal>
+          <div className="lc-pain-rule" />
+        </div>
+        <div className="container lc-pain-headline-wrap">
+          <AnimatedText
+            html={`You have tools.<br><em class="grad-text" style="font-style:normal">Not a system.</em>`}
+            as="h2"
+            className="lc-pain-title"
+            by="words"
+            stagger={0.06}
+            triggerStart="top 88%"
+          />
+        </div>
+        {PAIN_POINTS.map((p, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.05}>
+            <div className="lc-pain-row">
+              <span className="lc-pain-num">{p.num}</span>
+              <div className="lc-pain-content">
+                <h3 className="lc-pain-h3">{p.headline}</h3>
+                <p className="lc-pain-body">{p.body}</p>
+              </div>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
+
       {/* ── STATEMENT ────────────────────── */}
       <section className="lc-stmt">
         <div className="lc-stmt-bg" />
@@ -118,7 +168,7 @@ export default function LandingCPage() {
               <div className="lc-stmt-img-scan" />
               <div className="lc-stmt-float">
                 <span className="cat-num" style={{ display: 'block', marginBottom: 8 }}>ELISE SYSTEM — 2026</span>
-                <p className="lc-stmt-float-q">&ldquo;18 agents. One mission. Your results.&rdquo;</p>
+                <p className="lc-stmt-float-q">&ldquo;30+ agents. One mission. Your results.&rdquo;</p>
               </div>
             </div>
           </SplitWipe>
@@ -153,7 +203,7 @@ export default function LandingCPage() {
         <Link href="/intelligence" className="lc-intel-strip">
           <div className="lc-intel-live">
             <span className="lc-intel-dot" />
-            <span className="cat-num">LIVE — 18 AI AGENTS OPERATIONAL</span>
+            <span className="cat-num">LIVE — 30+ AI AGENTS OPERATIONAL</span>
           </div>
           <div className="lc-intel-rule" />
           <p className="lc-intel-copy">
@@ -207,7 +257,7 @@ export default function LandingCPage() {
         <div className="container">
           <div className="lc-sv-grid">
             {[
-              { value: 18,    suffix: '',   decimals: 0, label: 'AI AGENTS ACTIVE' },
+              { value: 30,    suffix: '+',  decimals: 0, label: 'AI AGENTS ACTIVE' },
               { value: 1400,  suffix: '+',  decimals: 0, label: 'COURSES INDEXED' },
               { value: 25,    suffix: '',   decimals: 0, label: 'PODCAST SERIES' },
               { value: 12400, suffix: '+',  decimals: 0, label: 'P2P NODE OPERATORS' },
@@ -282,6 +332,48 @@ export default function LandingCPage() {
         ))}
       </section>
 
+      {/* ── FAQ ──────────────────────────── */}
+      <section className="lc-faq-section">
+        <div className="lc-faq-header">
+          <ClipReveal direction="up">
+            <span className="cat-num" style={{ display: 'block', marginBottom: 12 }}>06 / FREQUENTLY ASKED</span>
+            <h2 className="lc-faq-title">
+              Before you<br />
+              <em className="grad-text" style={{ fontStyle: 'normal' }}>deploy.</em>
+            </h2>
+          </ClipReveal>
+        </div>
+        {FAQ_ITEMS.map((item, i) => (
+          <ClipReveal key={i} direction="up" delay={i * 0.04}>
+            <div className="lc-faq-row">
+              <p className="lc-faq-q">{item.q}</p>
+              <p className="lc-faq-a">{item.a}</p>
+            </div>
+          </ClipReveal>
+        ))}
+      </section>
+
+      {/* ── GUARANTEE ────────────────────── */}
+      <section className="lc-guarantee-section">
+        <div className="container">
+          <ClipReveal direction="fade">
+            <div className="lc-guarantee-inner">
+              <div className="lc-guarantee-icon">
+                <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                  <path d="M12 1L23 5.5V14C23 20.5 18.5 26 12 27.5C5.5 26 1 20.5 1 14V5.5L12 1Z" stroke="currentColor" strokeWidth="1.2" fill="none"/>
+                  <path d="M7 14l3.5 3.5L17 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className="lc-guarantee-text">
+                <p className="lc-guarantee-headline">Zero risk. By design.</p>
+                <p className="lc-guarantee-sub">No credit card · No commitment · Uninstall in 10 seconds · Free forever</p>
+              </div>
+              <DownloadButtons size="sm" />
+            </div>
+          </ClipReveal>
+        </div>
+      </section>
+
       {/* ── APP SECTION ─────────────────── */}
       <section className="lc-app-section">
         <div className="container">
@@ -351,7 +443,7 @@ export default function LandingCPage() {
           />
           <ClipReveal direction="fade" delay={0.3}>
             <p className="lc-fcta-sub">
-              18 AI agents. 1,400+ courses. P2P network. All yours, all free, all in one APK download.
+              30+ AI agents. 1,400+ courses. P2P network. All yours, all free, all in one APK download.
               No subscription. No credit card. No conditions.
             </p>
             <div className="lc-fcta-actions">
@@ -519,6 +611,41 @@ export default function LandingCPage() {
         .lc-fcta-sub { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 500px; margin-bottom: 32px; }
         .lc-fcta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
+        /* TRUST CHIPS */
+        .lc-hero-trust { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+        .lc-trust-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--fg2); text-transform: uppercase; }
+        .lc-trust-check { color: var(--gold2); font-size: 12px; font-weight: 700; }
+
+        /* PROBLEM/PAIN */
+        .lc-pain-section { border-top: 1px solid var(--border); }
+        .lc-pain-eyebrow { display: flex; align-items: center; gap: 24px; padding: 40px var(--page-px,48px); border-bottom: 1px solid var(--border); }
+        .lc-pain-rule { flex: 1; height: 1px; background: var(--border); }
+        .lc-pain-headline-wrap { padding: 72px var(--page-px,48px) 48px; }
+        .lc-pain-title { font-family: var(--H); font-size: clamp(36px,5vw,72px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; }
+        .lc-pain-row { display: grid; grid-template-columns: 80px 1fr; align-items: start; gap: 32px; padding: 32px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .lc-pain-row:hover { background: var(--glass); }
+        .lc-pain-num { font-family: var(--MONO); font-size: clamp(28px,4vw,48px); font-weight: 400; color: rgba(196,150,58,.2); letter-spacing: -.04em; line-height: 1.1; }
+        .lc-pain-content { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+        .lc-pain-h3 { font-family: var(--H); font-size: clamp(18px,2.2vw,26px); font-weight: 800; letter-spacing: -.03em; color: var(--fg); }
+        .lc-pain-body { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 540px; }
+
+        /* FAQ */
+        .lc-faq-section { border-top: 1px solid var(--border); background: var(--bg1); }
+        .lc-faq-header { padding: 72px var(--page-px,48px) 48px; border-bottom: 1px solid var(--border); }
+        .lc-faq-title { font-family: var(--H); font-size: clamp(36px,5vw,68px); font-weight: 900; letter-spacing: -.045em; line-height: 1.0; margin-top: 12px; }
+        .lc-faq-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; padding: 36px var(--page-px,48px); border-bottom: 1px solid var(--border); transition: background .25s; }
+        .lc-faq-row:hover { background: var(--glass); }
+        .lc-faq-q { font-family: var(--H); font-size: clamp(16px,1.6vw,22px); font-weight: 800; letter-spacing: -.025em; color: var(--fg); }
+        .lc-faq-a { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+        /* GUARANTEE */
+        .lc-guarantee-section { padding: 48px 0; border-top: 1px solid var(--border); }
+        .lc-guarantee-inner { display: flex; align-items: center; gap: 24px; padding: 32px 40px; border: 1px solid rgba(196,150,58,.2); border-radius: 16px; background: rgba(196,150,58,.04); flex-wrap: wrap; }
+        .lc-guarantee-icon { color: var(--gold2); flex-shrink: 0; }
+        .lc-guarantee-text { flex: 1; min-width: 200px; }
+        .lc-guarantee-headline { font-family: var(--H); font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--fg); margin-bottom: 4px; }
+        .lc-guarantee-sub { font-family: var(--MONO); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
         /* RESPONSIVE */
         @media (max-width: 1000px) {
           .lc-stmt-layout { grid-template-columns: 1fr; }
@@ -534,6 +661,8 @@ export default function LandingCPage() {
           .lc-app-mockup { display: none; }
           .lc-trow { grid-template-columns: 48px 44px 1fr auto; gap: 20px; }
           .lc-trow-quote { display: none; }
+          .lc-faq-row { grid-template-columns: 1fr; gap: 12px; }
+          .lc-guarantee-inner { gap: 16px; padding: 24px; }
         }
         @media (max-width: 768px) {
           .lc-disc-row { grid-template-columns: 64px 1fr auto; gap: 20px; padding: 24px var(--page-px,32px); }
@@ -547,6 +676,10 @@ export default function LandingCPage() {
           .lc-stmt-h2 { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
           .lc-fcta-section { padding: 100px 0; }
           .lc-fcta-title { font-size: clamp(40px,14vw,80px); margin-bottom: 32px; }
+          .lc-pain-row { grid-template-columns: 1fr; gap: 8px; }
+          .lc-pain-num { font-size: 22px; }
+          .lc-pain-headline-wrap { padding: 48px var(--page-px,24px) 32px; }
+          .lc-hero-trust { gap: 10px; }
         }
         @media (max-width: 480px) {
           .lc-disc-row { grid-template-columns: 44px 1fr auto; gap: 12px; }

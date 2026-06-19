@@ -113,7 +113,7 @@ export default function DownloadPage() {
               { n: '12,400+', label: 'Entrepreneurs trained' },
               { n: '877',     label: 'Premium courses' },
               { n: '111',     label: 'Podcast episodes' },
-              { n: '18',      label: 'AI agents running' },
+              { n: '30+',     label: 'AI agents running' },
             ].map(s => (
               <div key={s.label} className="dl-proof-stat">
                 <span className="dl-proof-n">{s.n}</span>

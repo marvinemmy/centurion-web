@@ -77,7 +77,7 @@ function FunnelProofBar({ stats }: { stats: Awaited<ReturnType<typeof getSiteSta
           { n: `${(stats.studentCount / 1000).toFixed(0)}K+`, l: 'Entrepreneurs trained' },
           { n: `${stats.courseCount}`,                          l: 'Premium courses' },
           { n: `${stats.rating}/5`,                             l: 'Average rating' },
-          { n: '18',                                            l: 'AI agents running' },
+          { n: '30+',                                           l: 'AI agents running' },
         ].map((s, i) => (
           <div key={i} className="fpb-item">
             <span className="fpb-n">{s.n}</span>

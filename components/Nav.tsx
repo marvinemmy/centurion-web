@@ -34,11 +34,14 @@ export default function Nav() {
   const isLandingPage = LP_PATHS.some(p => pathname.startsWith(p)) || pathname === '/' || pathname === ''
 
   const links = [
-    { href: '/about',     label: t('about') },
-    { href: '/blog',      label: t('blog') },
-    { href: '/l/marcus',  label: 'MARCUS AI' },
+    { href: '/about',      label: t('about') },
+    { href: '/blog',       label: t('blog') },
+    { href: '/podcasts',   label: 'Podcasts' },
+    { href: '/l/marcus',   label: 'MARCUS AI' },
     { href: '/intelligence', label: 'ELISE' },
-    { href: '/download',  label: 'Download' },
+    { href: '/network',    label: 'Network' },
+    { href: '/pricing',    label: 'Pricing' },
+    { href: '/download',   label: 'Download' },
   ]
 
   if (isLandingPage) return null

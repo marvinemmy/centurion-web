@@ -5,7 +5,9 @@ import RevealSection from '@/components/RevealSection'
 import { getBlogList, getBlogCategories } from '@/lib/lms'
 import type { BlogPost, BlogCategory } from '@/lib/lms'
 import { getPosts, stripHtml } from '@/lib/wordpress'
+import { getEliseBlogPosts } from '@/lib/elise-blog'
 import { IMG } from '@/lib/storage'
+import NewsletterForm from '@/components/NewsletterForm'
 
 export const metadata: Metadata = {
   title: 'Blog — Strategies & Business Insights',
@@ -28,10 +30,11 @@ interface PageProps {
 export default async function BlogPage({ searchParams }: PageProps) {
   const { cat } = await searchParams
 
-  const [supabasePosts, supabaseCategories, wpPostsRaw] = await Promise.all([
+  const [supabasePosts, supabaseCategories, wpPostsRaw, elisePosts] = await Promise.all([
     getBlogList(1, 60, cat || undefined).catch(() => []),
     getBlogCategories().catch(() => []),
     getPosts(1, 60).catch(() => []),
+    getEliseBlogPosts(1, 20, cat || '').catch(() => [] as BlogPost[]),
   ])
 
   // Fall back to live WordPress API when Supabase blog_posts table is empty
@@ -40,7 +43,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
   if (posts.length === 0) {
     const wpPosts = wpPostsRaw
-    const allWpPosts: BlogPost[] = wpPosts.map(wp => ({
+    const allWpPosts: BlogPost[] = [...wpPosts.map(wp => ({
       id:           String(wp.id),
       slug:         wp.slug,
       title:        stripHtml(wp.title.rendered),
@@ -57,7 +60,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
       category: (wp._embedded?.['wp:term']?.[0]?.[0])
         ? { id: String(wp._embedded['wp:term'][0][0].id), slug: wp._embedded['wp:term'][0][0].slug, name: wp._embedded['wp:term'][0][0].name, description: null }
         : undefined,
-    }))
+    })), ...elisePosts.filter(ep => !wpPosts.some(wp => wp.slug === ep.slug))]
 
     // Extract unique categories from WP posts
     if (categories.length === 0) {
@@ -95,6 +98,20 @@ export default async function BlogPage({ searchParams }: PageProps) {
             <h1>Insights &amp; <br /><em className="grad-text">Strategies.</em></h1>
             <p>Premium articles on digital marketing, funnels, and online business. Updated every week.</p>
           </RevealSection>
+        </div>
+      </section>
+
+      <section className="blog-newsletter">
+        <div className="container">
+          <div className="blog-nl-inner">
+            <div>
+              <p className="blog-nl-label">WEEKLY INSIGHTS</p>
+              <p className="blog-nl-title">Get the best articles delivered.</p>
+            </div>
+            <div className="blog-nl-form">
+              <NewsletterForm />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -204,6 +221,29 @@ export default async function BlogPage({ searchParams }: PageProps) {
       </section>
 
       <style>{`
+        .blog-newsletter {
+          border-bottom: 1px solid var(--border);
+          padding: 28px 0;
+          background: var(--bg1);
+        }
+        .blog-nl-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 32px;
+          flex-wrap: wrap;
+        }
+        .blog-nl-label {
+          font-family: var(--MONO);
+          font-size: 9px;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          color: var(--gold2);
+          margin-bottom: 4px;
+        }
+        .blog-nl-title { font-size: 15px; font-weight: 600; }
+        .blog-nl-form { flex-shrink: 0; min-width: 320px; }
+
         .blog-hero h1 {
           font-size: clamp(48px,8vw,100px);
           font-weight: 900;

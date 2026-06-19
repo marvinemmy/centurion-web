@@ -317,14 +317,14 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
             <span style={S.sectionEyebrow}>{featEyebrow}</span>
             <h2 style={S.sectionTitle}>
               {uiStrings.f1t ?? '877+ Courses'} ·{' '}
-              <span style={S.gradText}>{uiStrings.f3t ?? '18 AI Agents'}</span>
+              <span style={S.gradText}>{uiStrings.f3t ?? '30+ AI Agents'}</span>
             </h2>
           </div>
           <div style={S.featGrid}>
             {[
               { num: '01', title: uiStrings.f1t ?? '877+ Courses', desc: uiStrings.f1d ?? 'Marketing, funnels, business, mindset — built for execution.', icon: '📚' },
               { num: '02', title: uiStrings.f2t ?? '113 Podcasts', desc: uiStrings.f2d ?? 'Exclusive audio series from top operators.', icon: '🎙️' },
-              { num: '03', title: uiStrings.f3t ?? '18 AI Agents', desc: uiStrings.f3d ?? 'ELISE-powered intelligence. Adapts and executes for you.', icon: '⚡' },
+              { num: '03', title: uiStrings.f3t ?? '30+ AI Agents', desc: uiStrings.f3d ?? 'ELISE-powered intelligence. Adapts and executes for you.', icon: '⚡' },
             ].map((f, i) => (
               <div key={i} style={S.featCard}>
                 <span style={S.featIcon}>{f.icon}</span>
@@ -734,7 +734,7 @@ function PhoneMockup() {
           </div>
         </div>
         <div style={S.phoneMetrics}>
-          {[['877+', 'Courses'], ['113', 'Podcasts'], ['18', 'AI Agents']].map(([v, l]) => (
+          {[['877+', 'Courses'], ['113', 'Podcasts'], ['30+', 'AI Agents']].map(([v, l]) => (
             <div key={l} style={S.phoneMetric}>
               <span style={S.phoneMetricVal}>{v}</span>
               <span style={S.phoneMetricLabel}>{l}</span>

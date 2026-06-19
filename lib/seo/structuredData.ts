@@ -32,7 +32,7 @@ export function orgAndWebsite() {
           '@type':           'ContactPoint',
           contactType:       'customer service',
           availableLanguage: ['English'],
-          url:               `${SITE_URL}/contact`,
+          url:               `${SITE_URL}/download`,
         },
       },
       {
@@ -41,11 +41,6 @@ export function orgAndWebsite() {
         url:        SITE_URL,
         name:       BRAND,
         publisher:  { '@id': ORG_ID },
-        potentialAction: {
-          '@type':       'SearchAction',
-          target:        { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/courses?search={search_term_string}` },
-          'query-input': 'required name=search_term_string',
-        },
         inLanguage: 'en-US',
       },
     ],

@@ -5,7 +5,7 @@ import AnimatedText from '@/components/AnimatedText'
 
 export const metadata: Metadata = {
   title: 'ELISE Intelligence — Marcus Vance AI Network',
-  description: '18 autonomous AI agents. P2P distributed network. Every node contributes RAM and memory to train ELISE — the intelligence behind Marcus Vance.',
+  description: '30+ autonomous AI agents. P2P distributed network. Every node contributes RAM and memory to train ELISE — the intelligence behind Marcus Vance.',
   robots: { index: true, follow: true },
 }
 
@@ -26,8 +26,20 @@ const AGENTS = [
   { id: '14', role: 'Researcher',   task: 'Market intelligence, competitive analysis, trend reports' },
   { id: '15', role: 'QA',           task: 'Code audits, anomaly reports, regression testing' },
   { id: '16', role: 'Designer',     task: 'Editorial system, typography, palette, layout' },
-  { id: '17', role: 'Integrations', task: 'Third-party APIs, OAuth flows, external webhooks' },
-  { id: '18', role: 'Memory',       task: 'Cross-session continuity, project memory, context management' },
+  { id: '17', role: 'Integrations',   task: 'Third-party APIs, OAuth flows, external webhooks' },
+  { id: '18', role: 'Memory',         task: 'Cross-session continuity, project memory, context management' },
+  { id: '19', role: 'Social',         task: 'Auto-posting, platform content, engagement monitoring' },
+  { id: '20', role: 'Upsell',         task: 'In-app upsell triggers, gems recommendations, upgrade flows' },
+  { id: '21', role: 'Retention',      task: 'Churn detection, win-back sequences, inactivity alerts' },
+  { id: '22', role: 'Onboarding',     task: 'New user activation, first-session flows, progress tracking' },
+  { id: '23', role: 'Pedagogy',       task: 'Learning path optimization, quiz generation, difficulty tuning' },
+  { id: '24', role: 'Satisfaction',   task: 'NPS collection, feedback analysis, response drafts' },
+  { id: '25', role: 'Reputation',     task: 'Review monitoring, brand mentions, sentiment tracking' },
+  { id: '26', role: 'CRO',            task: 'A/B test coordination, conversion tracking, UX recommendations' },
+  { id: '27', role: 'Performance',    task: 'Core Web Vitals monitoring, speed optimization, CDN tuning' },
+  { id: '28', role: 'P2P Scaling',    task: 'Auto-scale node network, peer discovery, load balancing' },
+  { id: '29', role: 'Fed. Learning',  task: 'Distributed model training, gradient aggregation, privacy' },
+  { id: '30', role: 'Veille',         task: 'Market intelligence, competitor monitoring, trend reports' },
 ]
 
 const PILLARS = [
@@ -92,7 +104,7 @@ export default function IntelligencePage() {
       {/* ── STATS ── */}
       <section className="int-stats">
         {[
-          { n: '18',    label: 'AI Agents' },
+          { n: '30+',   label: 'AI Agents' },
           { n: 'P2P',   label: 'Network type' },
           { n: '24/7',  label: 'Operational' },
           { n: '877+',   label: 'Courses available' },
@@ -189,7 +201,7 @@ export default function IntelligencePage() {
           </ClipReveal>
           <div className="int-agents-rule" />
           <ClipReveal direction="fade" delay={0.1}>
-            <span className="cat-num" style={{ color: 'var(--gold2)' }}>18 NODES</span>
+            <span className="cat-num" style={{ color: 'var(--gold2)' }}>30 ACTIVE AGENTS</span>
           </ClipReveal>
         </div>
         {AGENTS.map((a, i) => (

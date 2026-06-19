@@ -39,7 +39,7 @@ export default async function DashboardCoursesPage() {
             {started.length} in progress · {completed.length} completed · {available.length} available
           </p>
         </div>
-        <Link href="/courses" className="db-btn">Browse catalog →</Link>
+        <Link href="/download" className="db-btn">Browse catalog →</Link>
       </div>
 
       {started.length > 0 && (

@@ -23,18 +23,22 @@ export default async function Footer() {
           <div className="footer-cols">
             <div className="footer-col">
               <p className="footer-col-heading">{t('formations')}</p>
-              <Link href="/courses">{t('allFormations')}</Link>
-              <Link href="/download">Download App</Link>
+              <Link href="/download">{t('allFormations')}</Link>
+              <Link href="/podcasts">Podcasts</Link>
+              <Link href="/pricing">Pricing</Link>
             </div>
             <div className="footer-col">
               <p className="footer-col-heading">{t('resources')}</p>
               <Link href="/blog">{tNav('blog')}</Link>
               <Link href="/about">{tNav('about')}</Link>
+              <Link href="/intelligence">ELISE AI</Link>
             </div>
             <div className="footer-col">
               <p className="footer-col-heading">Platform</p>
               <Link href="/download" style={{ color: 'var(--gold2)', fontWeight: 700 }}>↓ Download App</Link>
-              <Link href="/intelligence" style={{ color: 'var(--gold2)' }}>✦ ELISE Intelligence</Link>
+              <Link href="/pricing" style={{ color: 'var(--gold2)' }}>✦ Pricing Plans</Link>
+              <Link href="/network">P2P Network</Link>
+              <Link href="/affiliate">Affiliate Program</Link>
             </div>
           </div>
         </div>

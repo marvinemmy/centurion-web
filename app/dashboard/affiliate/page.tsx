@@ -44,10 +44,10 @@ export default async function AffiliateDashboardPage() {
           <div className="aff-apply-icon">◇</div>
           <h2 className="aff-apply-title">Join the Affiliate Program</h2>
           <p className="aff-apply-desc">
-            Earn 30% recurring commissions on every membership you refer. Apply now — approval is typically within 48 hours.
+            Earn 20% commissions on every purchase you refer. Apply now — approval is typically within 48 hours.
           </p>
           <div className="aff-perks">
-            <div className="aff-perk"><span>◈</span> 30% recurring commission</div>
+            <div className="aff-perk"><span>◈</span> 20% commission per sale</div>
             <div className="aff-perk"><span>◈</span> Real-time tracking dashboard</div>
             <div className="aff-perk"><span>◈</span> Monthly payouts via PayPal or bank transfer</div>
             <div className="aff-perk"><span>◈</span> Exclusive promotional materials</div>
@@ -74,7 +74,7 @@ export default async function AffiliateDashboardPage() {
               <div className="aff-stat-label">Pending payout</div>
             </div>
             <div className="glass-card aff-stat">
-              <div className="aff-stat-val">{(affiliate.commission_rate ?? 30)}%</div>
+              <div className="aff-stat-val">{(affiliate.commission_rate ?? 20)}%</div>
               <div className="aff-stat-label">Commission rate</div>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default async function AffiliateDashboardPage() {
                   Copy
                 </button>
               </div>
-              <p className="aff-link-note">Share this link. You earn {affiliate.commission_rate ?? 30}% of every subscription purchase made through it.</p>
+              <p className="aff-link-note">Share this link. You earn {affiliate.commission_rate ?? 20}% of every purchase made through it.</p>
             </div>
           )}
 

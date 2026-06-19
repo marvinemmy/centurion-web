@@ -27,7 +27,7 @@ const BENEFITS = [
   {
     n: '03',
     title: 'AI coaching that knows your goals.',
-    desc: '18 AI agents running in the background — curating your learning path, answering your questions, and adapting the experience to your specific business stage.',
+    desc: '30+ AI agents running in the background — curating your learning path, answering your questions, and adapting the experience to your specific business stage.',
     result: 'Personalized learning for 12,400+ members',
     imgSrc: '/images/funnel/benefit-ai.jpg',
     tag: 'AI COACHING',
