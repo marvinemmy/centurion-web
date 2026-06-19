@@ -31,7 +31,7 @@ export default function Nav() {
   useEffect(() => { setMenuOpen(false); setOpenDropdown(null) }, [pathname])
 
   const LP_PATHS = ['/l/', '/lp/']
-  const isLandingPage = LP_PATHS.some(p => pathname.startsWith(p))
+  const isLandingPage = LP_PATHS.some(p => pathname.startsWith(p)) || pathname === '/' || pathname === ''
 
   const links = [
     { href: '/about',     label: t('about') },
