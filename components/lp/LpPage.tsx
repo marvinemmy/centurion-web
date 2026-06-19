@@ -543,6 +543,74 @@ export default function LpPage({ content, variant, locale, uiStrings }: Props) {
         </div>
       </section>
 
+      {/* ══════════════════════════════════════
+          SECTION 5D — AFFILIATE PROGRAM
+      ══════════════════════════════════════ */}
+      <section style={S.affiliate} aria-label="Affiliate program">
+        <div ref={r8} style={{ ...S.revealSection, opacity: 1, transform: 'none' }}>
+          <div style={S.affiliateInner}>
+
+            {/* Header */}
+            <div style={S.affiliateHeader}>
+              <span style={S.sectionEyebrow}>{uiStrings.affEyebrow ?? 'EARN WITH US'}</span>
+              <h2 style={S.affiliateTitle}>{uiStrings.affTitle ?? 'Share the app. Earn 20% on every sale.'}</h2>
+              <p style={S.affiliateSub}>{uiStrings.affSub ?? 'Refer a user who buys Gems or Unlimited. Receive 20% commission — paid via Wise or USDT.'}</p>
+            </div>
+
+            {/* 3 columns */}
+            <div style={S.affGrid}>
+              {[
+                {
+                  icon: '🔗',
+                  title: uiStrings.affStep1Title ?? 'Get your link',
+                  desc: uiStrings.affStep1Desc ?? 'Open the app → Affiliate tab. One tap to generate your unique referral link.',
+                },
+                {
+                  icon: '💳',
+                  title: uiStrings.affStep2Title ?? 'Earn 20% per sale',
+                  desc: uiStrings.affStep2Desc ?? '30-day cookie. Any Gems or Unlimited purchase in that window earns you 20% commission.',
+                },
+                {
+                  icon: '💸',
+                  title: uiStrings.affStep3Title ?? 'Withdraw from $50',
+                  desc: uiStrings.affStep3Desc ?? 'Minimum $50 payout via Wise or USDT. Request directly from the Affiliate dashboard in-app.',
+                },
+              ].map((col, i) => (
+                <div key={i} style={S.affCard}>
+                  <span style={S.affIcon}>{col.icon}</span>
+                  <h3 style={S.affCardTitle}>{col.title}</h3>
+                  <p style={S.affCardDesc}>{col.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Commission highlight */}
+            <div style={S.affHighlight}>
+              <div style={S.affHighlightLeft}>
+                <span style={S.affHighlightPct}>20%</span>
+                <span style={S.affHighlightLabel}>{uiStrings.affCommLabel ?? 'recurring commission'}</span>
+              </div>
+              <div style={S.affHighlightDivider} />
+              <div style={S.affHighlightRight}>
+                <div style={S.affHighlightRow}>
+                  <span style={S.affHighlightKey}>{uiStrings.affCookie ?? 'Cookie'}</span>
+                  <span style={S.affHighlightVal}>30 days</span>
+                </div>
+                <div style={S.affHighlightRow}>
+                  <span style={S.affHighlightKey}>{uiStrings.affPayout ?? 'Min. payout'}</span>
+                  <span style={S.affHighlightVal}>$50</span>
+                </div>
+                <div style={S.affHighlightRow}>
+                  <span style={S.affHighlightKey}>{uiStrings.affMethod ?? 'Payment'}</span>
+                  <span style={S.affHighlightVal}>Wise / USDT</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA Bridge 3 — after credits explanation ── */}
       <div style={S.ctaBridge}>
         <a href={APK_URL} download style={S.ctaBridgeBtn}>{dl} — {noCc}</a>
@@ -908,6 +976,27 @@ const S: Record<string, React.CSSProperties> = {
   gemsUnlimitedBadge: { fontSize: 11, fontWeight: 700, color: '#F5D07A', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.08em' },
   gemsUnlimitedPrice: { fontSize: 22, fontWeight: 900, color: '#C4963A', fontFamily: "'Figtree', sans-serif", letterSpacing: '-0.02em' },
   gemsUnlimitedDesc: { fontSize: 12, color: '#a0a0a0', fontFamily: "'Inter', sans-serif", lineHeight: 1.4 },
+
+  // Affiliate section
+  affiliate: { padding: '100px 48px', background: '#0f0f0f', borderTop: '1px solid rgba(196,150,58,0.12)', borderBottom: '1px solid rgba(196,150,58,0.12)' },
+  affiliateInner: { maxWidth: 1100, margin: '0 auto' },
+  affiliateHeader: { textAlign: 'center', marginBottom: 56 },
+  affiliateTitle: { fontFamily: "'Figtree', sans-serif", fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 900, letterSpacing: '-0.03em', color: '#F2F2F2', margin: '0 0 16px', lineHeight: 1.1 },
+  affiliateSub: { fontSize: 16, color: '#707070', fontFamily: "'Inter', sans-serif", maxWidth: 560, margin: '0 auto', lineHeight: 1.7 },
+  affGrid: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 40 },
+  affCard: { padding: '36px 28px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, display: 'flex', flexDirection: 'column', gap: 14 },
+  affIcon: { fontSize: 28, lineHeight: 1 },
+  affCardTitle: { fontSize: 17, fontWeight: 800, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif", margin: 0, letterSpacing: '-0.02em' },
+  affCardDesc: { fontSize: 14, color: '#606060', lineHeight: 1.65, fontFamily: "'Inter', sans-serif", margin: 0 },
+  affHighlight: { display: 'flex', alignItems: 'center', gap: 40, padding: '32px 40px', background: 'linear-gradient(135deg, rgba(196,150,58,0.08), rgba(245,208,122,0.04))', border: '1px solid rgba(196,150,58,0.25)', borderRadius: 16 },
+  affHighlightLeft: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 },
+  affHighlightPct: { fontSize: 'clamp(48px, 6vw, 72px)', fontWeight: 900, fontFamily: "'Figtree', sans-serif", background: 'linear-gradient(135deg,#C4963A,#F5D07A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', lineHeight: 1, letterSpacing: '-0.04em' },
+  affHighlightLabel: { fontSize: 11, color: '#C4963A', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.1em', textTransform: 'uppercase', textAlign: 'center' },
+  affHighlightDivider: { width: 1, height: 80, background: 'rgba(196,150,58,0.2)', flexShrink: 0 },
+  affHighlightRight: { flex: 1, display: 'flex', flexDirection: 'column', gap: 12 },
+  affHighlightRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
+  affHighlightKey: { fontSize: 12, color: '#525558', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.06em' },
+  affHighlightVal: { fontSize: 15, fontWeight: 700, color: '#F2F2F2', fontFamily: "'Figtree', sans-serif" },
 
   // About Marcus
   about: { padding: '120px 48px', background: '#111111', borderTop: '1px solid rgba(255,255,255,0.04)' },
