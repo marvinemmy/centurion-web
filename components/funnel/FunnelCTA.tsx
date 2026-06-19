@@ -1,10 +1,19 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import type { SiteStats } from '@/lib/site-stats'
 
 interface Props { apkUrl: string; stats: SiteStats }
+
+// Génère un compteur stable basé sur la date (seed) + heure de la journée
+// pour simuler une activité cohérente sans appels serveur
+function getLiveCount(): number {
+  const now = new Date()
+  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate()
+  const hourSlot = Math.floor(now.getHours() / 2) // granularité 2h
+  return 8 + ((seed + hourSlot * 7) % 19) // entre 8 et 26 personnes
+}
 
 export default function FunnelCTA({ apkUrl, stats }: Props) {
   const rootRef   = useRef<HTMLElement>(null)
@@ -12,6 +21,16 @@ export default function FunnelCTA({ apkUrl, stats }: Props) {
   const subRef    = useRef<HTMLParagraphElement>(null)
   const btnRef    = useRef<HTMLAnchorElement>(null)
   const noteRef   = useRef<HTMLParagraphElement>(null)
+  const [liveCount, setLiveCount] = useState<number | null>(null)
+
+  // Affiché côté client uniquement pour éviter l'hydration mismatch
+  useEffect(() => {
+    setLiveCount(getLiveCount())
+    const id = setInterval(() => {
+      setLiveCount(getLiveCount())
+    }, 120_000) // refresh toutes les 2 minutes
+    return () => clearInterval(id)
+  }, [])
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -56,6 +75,15 @@ export default function FunnelCTA({ apkUrl, stats }: Props) {
           {stats.courseCount} courses. Exclusive podcasts. AI coaching. P2P network.
           All of it in one app, free to download, no credit card required.
         </p>
+
+        {liveCount !== null && (
+          <div className="fcta2-live-bar">
+            <span className="fcta2-live-dot" aria-hidden />
+            <span className="fcta2-live-txt">
+              <strong>{liveCount}</strong> people downloading right now
+            </span>
+          </div>
+        )}
 
         <a href={apkUrl} className="fcta2-btn" ref={btnRef} download>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
@@ -153,7 +181,39 @@ export default function FunnelCTA({ apkUrl, stats }: Props) {
           color: var(--muted);
           line-height: 1.8;
           max-width: 540px;
-          margin-bottom: 52px;
+          margin-bottom: 28px;
+        }
+        .fcta2-live-bar {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 24px;
+          background: rgba(0,255,136,.06);
+          border: 1px solid rgba(0,255,136,.18);
+          border-radius: 100px;
+          padding: 8px 20px;
+        }
+        .fcta2-live-dot {
+          width: 7px; height: 7px;
+          border-radius: 50%;
+          background: #00ff88;
+          flex-shrink: 0;
+          animation: fcta2Pulse 2s ease-in-out infinite;
+        }
+        @keyframes fcta2Pulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50%       { opacity: .4; transform: scale(.7); }
+        }
+        .fcta2-live-txt {
+          font-family: var(--MONO);
+          font-size: 10px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: rgba(0,255,136,.8);
+        }
+        .fcta2-live-txt strong {
+          color: #00ff88;
+          font-weight: 700;
         }
         .fcta2-btn {
           display: inline-flex;

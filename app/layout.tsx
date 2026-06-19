@@ -4,7 +4,7 @@ import Script from 'next/script'
 import { headers } from "next/headers"
 import { getLocale, getMessages } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
-import "./globals.css"
+import { Figtree, IBM_Plex_Mono, Inter } from 'next/font/google'
 import Nav from "@/components/Nav"
 import Footer from "@/components/Footer"
 import SmoothScroll from "@/components/SmoothScroll"
@@ -18,6 +18,33 @@ import RefTracker             from "@/components/RefTracker"
 import NavigationProgress     from "@/components/NavigationProgress"
 import { orgAndWebsite }      from "@/lib/seo/structuredData"
 import { rtlLocales }         from "@/i18n/config"
+import "./globals.css"
+
+const figtree = Figtree({
+  subsets: ['latin'],
+  weight: ['300', '400', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+  variable: '--font-figtree',
+  display: 'swap',
+  preload: true,
+})
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-mono',
+  display: 'swap',
+  preload: false,
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: false,
+})
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
 const SITE   = 'https://marcusvance.com'
@@ -100,8 +127,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
   const ogLocale = OG_LOCALES[locale] ?? 'en_US'
 
+  const fontClasses = [figtree.variable, ibmPlexMono.variable, inter.variable].join(' ')
+
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} className={fontClasses}>
       <head>
         {/* Consent Mode v2 — MUST be first, before any tracking script */}
         <script dangerouslySetInnerHTML={{ __html: consentInitScript }} />
@@ -111,13 +140,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="preconnect" href="https://googleads.g.doubleclick.net" />
 
-        {/* Google Fonts — preconnect first, then non-blocking stylesheet */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"
-        />
+        {/* Fonts served locally via next/font/google — no external blocking request */}
 
         {/* GTM noscript fallback — rendered in body via GTMLoader */}
         {GTM_ID && (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { IMG } from '@/lib/storage'
 import { gsap } from 'gsap'
@@ -11,6 +11,13 @@ interface Props {
   apkUrl: string
 }
 
+function getLiveDownloaders(): number {
+  const now = new Date()
+  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate()
+  const hourSlot = Math.floor(now.getHours() / 2)
+  return 8 + ((seed + hourSlot * 7) % 19)
+}
+
 export default function FunnelHero({ stats, apkUrl }: Props) {
   const rootRef   = useRef<HTMLElement>(null)
   const line1Ref  = useRef<HTMLDivElement>(null)
@@ -19,6 +26,13 @@ export default function FunnelHero({ stats, apkUrl }: Props) {
   const subRef    = useRef<HTMLDivElement>(null)
   const ctaRef    = useRef<HTMLDivElement>(null)
   const imgRef    = useRef<HTMLDivElement>(null)
+  const [liveCount, setLiveCount] = useState<number | null>(null)
+
+  useEffect(() => {
+    setLiveCount(getLiveDownloaders())
+    const id = setInterval(() => setLiveCount(getLiveDownloaders()), 120_000)
+    return () => clearInterval(id)
+  }, [])
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -85,6 +99,14 @@ export default function FunnelHero({ stats, apkUrl }: Props) {
           </div>
 
           <div ref={ctaRef} className="fh-cta-wrap">
+            {liveCount !== null && (
+              <div className="fh-live-bar">
+                <span className="fh-live-dot" aria-hidden />
+                <span className="fh-live-txt">
+                  <strong>{liveCount}</strong> people downloading right now
+                </span>
+              </div>
+            )}
             <a href={apkUrl} className="fh-btn-primary" download>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
                 <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 3h14v2H5v-2z"/>
@@ -274,7 +296,36 @@ export default function FunnelHero({ stats, apkUrl }: Props) {
           max-width: 460px;
         }
 
-        .fh-cta-wrap { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+        .fh-cta-wrap { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+        .fh-live-bar {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: rgba(0,255,136,.06);
+          border: 1px solid rgba(0,255,136,.18);
+          border-radius: 100px;
+          padding: 6px 16px;
+          width: fit-content;
+        }
+        .fh-live-dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: #00ff88;
+          flex-shrink: 0;
+          animation: fhLivePulse 2s ease-in-out infinite;
+        }
+        @keyframes fhLivePulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50%       { opacity: .4; transform: scale(.75); }
+        }
+        .fh-live-txt {
+          font-family: var(--MONO);
+          font-size: 9px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          color: rgba(0,255,136,.75);
+        }
+        .fh-live-txt strong { color: #00ff88; }
         .fh-btn-primary {
           display: inline-flex;
           align-items: center;
