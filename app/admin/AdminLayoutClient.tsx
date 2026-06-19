@@ -6,12 +6,27 @@ import { usePathname } from 'next/navigation'
 export default function AdminLayoutClient({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
+  const [eliseOpen, setEliseOpen] = useState(true)
 
   const nav = [
     { href: '/admin', label: 'Dashboard', icon: '▦', exact: true },
     { href: '/admin/courses', label: 'Courses', icon: '◈' },
     { href: '/admin/blog', label: 'Blog', icon: '◎' },
+    { href: '/admin/members', label: 'Members', icon: '◉' },
     { href: '/admin/refunds', label: 'Refunds', icon: '⊕' },
+  ]
+
+  const eliseNav = [
+    { href: '/admin/elise', label: 'Command Center', icon: '⬡', exact: true },
+    { href: '/admin/elise/users', label: 'Users', icon: '◉' },
+    { href: '/admin/elise/network', label: 'P2P Network', icon: '⬢' },
+    { href: '/admin/elise/activity', label: 'Activity', icon: '◌' },
+    { href: '/admin/elise/courses', label: 'Courses Stats', icon: '◈' },
+    { href: '/admin/elise/funnel', label: 'Funnel', icon: '▽' },
+    { href: '/admin/elise/audiences', label: 'Audiences', icon: '◎' },
+    { href: '/admin/elise/leagues', label: 'Leagues', icon: '◆' },
+    { href: '/admin/elise/elise-ai', label: 'Élise AI', icon: '◑' },
+    { href: '/admin/elise/apk', label: 'APK', icon: '▤' },
   ]
 
   const isActive = (href: string, exact?: boolean) =>
@@ -27,11 +42,25 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
           </button>
         </div>
         <nav className="admin-nav">
+          {!collapsed && <div className="nav-section-label">CONTENT</div>}
           {nav.map(item => (
             <Link
               key={item.href}
               href={item.href}
               className={`admin-nav-item${isActive(item.href, item.exact) ? ' active' : ''}`}
+              title={collapsed ? item.label : undefined}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              {!collapsed && <span>{item.label}</span>}
+            </Link>
+          ))}
+          {!collapsed && <div className="nav-section-label" style={{ marginTop: 16 }}>ÉLISE</div>}
+          {collapsed && <div className="nav-divider" />}
+          {eliseNav.map(item => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`admin-nav-item${isActive(item.href, (item as { exact?: boolean }).exact) ? ' active' : ''}`}
               title={collapsed ? item.label : undefined}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -57,7 +86,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
         body:has(.admin-shell) .sb-bar       { display: none !important; }
         .admin-shell { display: flex; min-height: 100vh; background: #050609; }
         .admin-sidebar {
-          width: 220px; flex-shrink: 0;
+          width: 240px; flex-shrink: 0;
           background: rgba(5,6,9,0.98);
           border-right: 1px solid var(--border);
           position: fixed; top: 0; left: 0; bottom: 0;
@@ -79,6 +108,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
           flex-shrink: 0;
         }
         .admin-collapse:hover { border-color: var(--gold2); color: var(--gold2); }
+        .nav-section-label { font-family: var(--MONO); font-size: 8px; letter-spacing: .2em; color: var(--muted); padding: 0 10px 4px; opacity: .5; }
+        .nav-divider { height: 1px; background: var(--border); margin: 8px 10px; }
         .admin-nav { display: flex; flex-direction: column; gap: 2px; padding: 12px 8px; flex: 1; }
         .admin-nav-item {
           display: flex; align-items: center; gap: 10px;
@@ -91,7 +122,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
         .admin-nav-item.active { background: rgba(196,150,58,.08); color: var(--gold2); border: 1px solid rgba(196,150,58,.15); }
         .nav-icon { font-size: 14px; flex-shrink: 0; }
         .admin-footer-links { padding: 8px 8px 20px; border-top: 1px solid var(--border); margin-top: auto; }
-        .admin-main { margin-left: 220px; flex: 1; padding: 48px; min-width: 0; }
+        .admin-main { margin-left: 240px; flex: 1; padding: 48px; min-width: 0; overflow-x: auto; }
         @media(max-width:768px) { .admin-sidebar { width: 56px !important; } .admin-main { margin-left: 56px; padding: 24px 16px; } .admin-brand, .admin-nav-item span:not(.nav-icon) { display: none !important; } }
       `}</style>
     </div>
