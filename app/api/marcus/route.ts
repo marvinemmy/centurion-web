@@ -4,6 +4,51 @@ import { createClient } from '@/lib/supabase/server'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! })
 
+// ── Rate limiting ──────────────────────────────────────────────────────────────
+
+interface RateLimitEntry { count: number; reset: number }
+const rateLimitMap   = new Map<string, RateLimitEntry>()
+const TOKEN_BUDGET_MAP = new Map<string, number>()
+
+// Auto-cleanup: evict stale entries every 5 minutes
+setInterval(() => {
+  const now = Date.now()
+  for (const [key, entry] of rateLimitMap) {
+    if (now > entry.reset) rateLimitMap.delete(key)
+  }
+}, 5 * 60_000)
+
+function getRateLimitKey(req: NextRequest): string {
+  return (
+    req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
+    req.headers.get('x-real-ip') ||
+    'unknown'
+  )
+}
+
+/** Returns true if the request is allowed, false if rate-limited. */
+function checkRateLimit(key: string): boolean {
+  const now   = Date.now()
+  const entry = rateLimitMap.get(key)
+  if (!entry || now > entry.reset) {
+    rateLimitMap.set(key, { count: 1, reset: now + 60_000 })
+    return true
+  }
+  if (entry.count >= 20) return false
+  entry.count++
+  return true
+}
+
+const TOKEN_BUDGET_PER_SESSION = 50_000
+
+/** Accumulates token usage; returns true when budget is exceeded. */
+function addTokensAndCheckBudget(key: string, tokens: number): boolean {
+  const current = TOKEN_BUDGET_MAP.get(key) ?? 0
+  const total   = current + tokens
+  TOKEN_BUDGET_MAP.set(key, total)
+  return total > TOKEN_BUDGET_PER_SESSION
+}
+
 const BASE_SYSTEM = `You are MARCUS, the AI assistant for Marcus Vance — a premium online education platform (marcusvance.com).
 You are efficient, direct, and professional. No fluff.
 
@@ -471,6 +516,21 @@ async function executeTool(
 // ── SSE stream handler ─────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
+  // ── Rate limit check ─────────────────────────────────────────────────────────
+  const rlKey = getRateLimitKey(req)
+  if (!checkRateLimit(rlKey)) {
+    return new Response(
+      JSON.stringify({ error: 'Trop de requêtes. Attendez 1 minute.' }),
+      { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '60' } }
+    )
+  }
+  if ((TOKEN_BUDGET_MAP.get(rlKey) ?? 0) >= TOKEN_BUDGET_PER_SESSION) {
+    return new Response(
+      JSON.stringify({ error: 'Quota journalier atteint. Revenez demain.' }),
+      { status: 429, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
   const body = (await req.json()) as {
     messages: Anthropic.MessageParam[]
     attachment?: { type: 'image'; data: string; mediaType: string }
@@ -549,6 +609,16 @@ export async function POST(req: NextRequest) {
             tools:      TOOLS,
             messages:   history,
           })
+
+          // Accumulate token usage toward budget
+          if (response.usage) {
+            const tokensUsed = (response.usage.input_tokens ?? 0) + (response.usage.output_tokens ?? 0)
+            if (addTokensAndCheckBudget(rlKey, tokensUsed)) {
+              send({ type: 'error', message: 'Quota journalier atteint. Revenez demain.' })
+              send({ type: 'done' })
+              break
+            }
+          }
 
           if (response.stop_reason === 'tool_use') {
             const toolResults: Anthropic.ToolResultBlockParam[] = []
