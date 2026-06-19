@@ -44,9 +44,11 @@ async function handler(req: NextRequest, path: string) {
   })
 }
 
-export async function GET(req: NextRequest, { params }: { params: { path: string[] } }) {
-  return handler(req, params.path.join('/'))
+export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const { path } = await params
+  return handler(req, path.join('/'))
 }
-export async function POST(req: NextRequest, { params }: { params: { path: string[] } }) {
-  return handler(req, params.path.join('/'))
+export async function POST(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const { path } = await params
+  return handler(req, path.join('/'))
 }
