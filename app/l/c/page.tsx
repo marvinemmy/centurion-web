@@ -106,7 +106,7 @@ export default function LandingCPage() {
             </p>
             <div className="lc-hero-actions">
               <DownloadButtons size="lg" />
-              <Link href="/intelligence" className="btn-outline" style={{ fontSize: 14 }}>Meet ELISE →</Link>
+              <Link href="/download" className="btn-outline" style={{ fontSize: 14 }}>Download Free →</Link>
             </div>
             <div className="lc-hero-trust">
               {['Free download', 'No credit card required', 'Instant access', 'Android APK'].map((item, i) => (
@@ -191,7 +191,7 @@ export default function LandingCPage() {
               </p>
               <div className="lc-stmt-actions">
                 <DownloadButtons size="lg" />
-                <Link href="/intelligence" className="btn-outline" style={{ fontSize: 13 }}>Explore ELISE Intelligence →</Link>
+                <Link href="/download" className="btn-outline" style={{ fontSize: 13 }}>Download Free →</Link>
               </div>
             </ClipReveal>
           </div>
@@ -200,7 +200,7 @@ export default function LandingCPage() {
 
       {/* ── INTELLIGENCE STRIP ──────────── */}
       <ClipReveal direction="fade">
-        <Link href="/intelligence" className="lc-intel-strip">
+        <Link href="/download" className="lc-intel-strip">
           <div className="lc-intel-live">
             <span className="lc-intel-dot" />
             <span className="cat-num">LIVE — 30+ AI AGENTS OPERATIONAL</span>

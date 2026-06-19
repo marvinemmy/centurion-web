@@ -87,11 +87,13 @@ export async function proxy(request: NextRequest) {
       if (utm === 'google')         rewriteTo = '/l/b'
       else if (utm === 'linkedin')  rewriteTo = '/l/c'
       else {
-        // Cycle: 1→A, 2→B, 3→C, 4→D, 5→A, 6→B ...
-        const cycle = ((next - 1) % 4) + 1
+        // Cycle: 1→A(/), 2→B, 3→C, 4→D, 5→E, 6→F, 7→A ...
+        const cycle = ((next - 1) % 6) + 1
         if      (cycle === 2) rewriteTo = '/l/b'
         else if (cycle === 3) rewriteTo = '/l/c'
         else if (cycle === 4) rewriteTo = '/l/d'
+        else if (cycle === 5) rewriteTo = '/l/e'
+        else if (cycle === 6) rewriteTo = '/l/f'
       }
     }
 
