@@ -16,10 +16,9 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 MESSAGES_DIR = Path(__file__).parent / "messages"
-ANTHROPIC_KEY = os.getenv(
-    "ANTHROPIC_API_KEY",
-    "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"
-)
+ANTHROPIC_KEY = os.getenv("ANTHROPIC_API_KEY")
+if not ANTHROPIC_KEY:
+    sys.exit("ANTHROPIC_API_KEY non défini (export la variable d'environnement avant de lancer)")
 
 LANGUAGES = [
     ("ar", "Arabic"),

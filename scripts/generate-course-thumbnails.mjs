@@ -22,7 +22,7 @@ import { writeFileSync, readFileSync, existsSync } from 'fs'
 // ── Config ────────────────────────────────────────────────────────────────────
 
 const SUPABASE_URL = 'https://vymqilweddwdsqqoyqaq.supabase.co'
-const SUPABASE_SK  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5bXFpbHdlZGR3ZHNxcW95cWFxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODA4ODQ5MCwiZXhwIjoyMDkzNjY0NDkwfQ.98lOK0w29LT2F8gHVBpSHFawizePF-K-Dc7PudjGH0o'
+const SUPABASE_SK  = process.env.SUPABASE_SERVICE_ROLE_KEY
 const OPENAI_KEY   = process.env.OPENAI_API_KEY
 const BUCKET       = 'thumbnails'
 const PROGRESS_FILE = './scripts/.thumbnail-progress.json'
